@@ -44,6 +44,7 @@ function useModelAnimation(
   feminine = false,
 ) {
   const phaseRef = useRef(0)
+  const savedRotRef = useRef<[Object3D, number, number, number][]>([])
   const femBones = useMemo(() => {
     if (!feminine) return null
     const root = mixer.getRoot() as Object3D
@@ -119,32 +120,44 @@ function useModelAnimation(
 
   useFrame((_, dt) => {
     if (!playing) return
+    // Always restore any previous frame's additive posture offsets BEFORE mixer.update()
+    // so bone rotations NEVER accumulate/spin across frames (even on unkeyed sitting clips)!
+    const prev = savedRotRef.current
+    if (prev.length > 0) {
+      for (let i = 0; i < prev.length; i++) {
+        const [bone, rx, ry, rz] = prev[i]
+        bone.rotation.set(rx, ry, rz)
+      }
+      prev.length = 0
+    }
+
     const step = Math.min(dt, 0.05)
     mixer.update(step)
+
     if (feminine && femBones) {
-      const isWalk = /walk/i.test(animation)
-      const isIdle = /idle/i.test(animation)
-      // Tuck elbows & relax wide Quaternius male shoulder stance into a soft, poised feminine posture
-      if (femBones.clavicleL) femBones.clavicleL.rotation.z += 0.07
-      if (femBones.clavicleR) femBones.clavicleR.rotation.z -= 0.07
-      if (femBones.upperArmL) femBones.upperArmL.rotation.z += 0.14
-      if (femBones.upperArmR) femBones.upperArmR.rotation.z -= 0.14
-      if (isWalk) {
-        phaseRef.current += step * 5.2
-        const sway = Math.sin(phaseRef.current)
-        if (femBones.pelvis) {
-          femBones.pelvis.rotation.z += sway * 0.065
-          femBones.pelvis.rotation.y += sway * 0.055
+      const isSitting = /sit/i.test(animation)
+      const isWalk = /walk/i.test(animation) && !isSitting
+      if (!isSitting) {
+        const applyOffset = (bone: Object3D | undefined, dx: number, dy: number, dz: number) => {
+          if (!bone) return
+          prev.push([bone, bone.rotation.x, bone.rotation.y, bone.rotation.z])
+          bone.rotation.x += dx
+          bone.rotation.y += dy
+          bone.rotation.z += dz
         }
-        if (femBones.spine) {
-          femBones.spine.rotation.z -= sway * 0.045
+        // Subtle relaxed shoulders & tucked arms while standing/walking (never applied while seated)
+        applyOffset(femBones.clavicleL, 0, 0, 0.06)
+        applyOffset(femBones.clavicleR, 0, 0, -0.06)
+        applyOffset(femBones.upperArmL, 0, 0, 0.12)
+        applyOffset(femBones.upperArmR, 0, 0, -0.12)
+        if (isWalk) {
+          phaseRef.current += step * 5.0
+          const sway = Math.sin(phaseRef.current)
+          applyOffset(femBones.pelvis, 0, sway * 0.05, sway * 0.055)
+          applyOffset(femBones.spine, 0, 0, -sway * 0.04)
+          applyOffset(femBones.lowerArmL, -0.14, 0, 0)
+          applyOffset(femBones.lowerArmR, -0.14, 0, 0)
         }
-        // Softer gentler elbow bend instead of stiff swinging fists
-        if (femBones.lowerArmL) femBones.lowerArmL.rotation.x -= 0.18
-        if (femBones.lowerArmR) femBones.lowerArmR.rotation.x -= 0.18
-      } else if (isIdle) {
-        phaseRef.current += step * 1.4
-        if (femBones.pelvis) femBones.pelvis.rotation.z += 0.025 * Math.sin(phaseRef.current * 0.5)
       }
     }
   })
