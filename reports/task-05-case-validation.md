@@ -1,0 +1,5 @@
+# Case validation
+
+The structural validator checks duplicate people, evidence, location and deduction IDs; question IDs per person; referenced people/locations/evidence; known culprit/victim; at least four mandatory-fact labels; required evidence IDs; record references; rule references; source-rule parameters; and cycles among deduction dependencies. It does not currently prove full reachability, timeline consistency, unique source provenance, score safety for arbitrary custom configurations, missing dialogue fallbacks, command dependency reachability, or hidden-information exposure for all possible content. It is not an exhaustive validator.
+
+Four scenario tests execute engine actions rather than directly editing state or injecting evidence. The test suite checks the required alternatives and selected evidence, including one explicit distinct-source rule. It covers some negative and persistence cases, but does not constitute a complete search over possible actions. See `task-05-test-results.md` for executed paths and omissions.

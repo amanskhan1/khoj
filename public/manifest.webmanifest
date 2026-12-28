@@ -1,0 +1,11 @@
+{
+  "name": "KHOJ — An Indian Investigation",
+  "short_name": "KHOJ",
+  "description": "3D Indian police investigation game set in Dehradun.",
+  "start_url": "/?mode=game",
+  "scope": "/",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0e1d19",
+  "theme_color": "#0e1d19"
+}

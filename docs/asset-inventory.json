@@ -1,0 +1,1130 @@
+{
+  "notes": [
+    "Startup means default normal play with one male character, animations enabled, hair disabled. Safe mode and cached requests differ. Images listed in glTF may include unused images.",
+    "Triangle count covers triangle primitives, not lines or strips. Keyframes sum animation input key counts over channels; shared input accessors are counted per channel.",
+    "Texture memory is an uncompressed RGBA8 estimate per image; driver formats, mipmaps, sharing and actual GPU allocation may differ."
+  ],
+  "assets": [
+    {
+      "file": "public/assets/quaternius/Hair_Buns.bin",
+      "bytes": 205916,
+      "startup": false
+    },
+    {
+      "file": "public/assets/quaternius/Hair_Buns.gltf",
+      "bytes": 23807,
+      "startup": false,
+      "triangles": 3284,
+      "materials": 1,
+      "skins": 1,
+      "bones_per_skin": [
+        65
+      ],
+      "animation_clips": 0,
+      "animation_channel_keyframes": 0
+    },
+    {
+      "file": "public/assets/quaternius/Hair_Buzzed.bin",
+      "bytes": 33372,
+      "startup": false
+    },
+    {
+      "file": "public/assets/quaternius/Hair_Buzzed.gltf",
+      "bytes": 23108,
+      "startup": false,
+      "triangles": 830,
+      "materials": 1,
+      "skins": 1,
+      "bones_per_skin": [
+        65
+      ],
+      "animation_clips": 0,
+      "animation_channel_keyframes": 0
+    },
+    {
+      "file": "public/assets/quaternius/Hair_BuzzedFemale.bin",
+      "bytes": 33372,
+      "startup": false
+    },
+    {
+      "file": "public/assets/quaternius/Hair_BuzzedFemale.gltf",
+      "bytes": 23779,
+      "startup": false,
+      "triangles": 830,
+      "materials": 1,
+      "skins": 1,
+      "bones_per_skin": [
+        65
+      ],
+      "animation_clips": 0,
+      "animation_channel_keyframes": 0
+    },
+    {
+      "file": "public/assets/quaternius/Hair_Long.bin",
+      "bytes": 181756,
+      "startup": false
+    },
+    {
+      "file": "public/assets/quaternius/Hair_Long.gltf",
+      "bytes": 23813,
+      "startup": false,
+      "triangles": 2906,
+      "materials": 1,
+      "skins": 1,
+      "bones_per_skin": [
+        65
+      ],
+      "animation_clips": 0,
+      "animation_channel_keyframes": 0
+    },
+    {
+      "file": "public/assets/quaternius/Hair_SimpleParted.bin",
+      "bytes": 51332,
+      "startup": false
+    },
+    {
+      "file": "public/assets/quaternius/Hair_SimpleParted.gltf",
+      "bytes": 23114,
+      "startup": false,
+      "triangles": 1301,
+      "materials": 1,
+      "skins": 1,
+      "bones_per_skin": [
+        65
+      ],
+      "animation_clips": 0,
+      "animation_channel_keyframes": 0
+    },
+    {
+      "file": "public/assets/quaternius/LICENSE-animations.txt",
+      "bytes": 332,
+      "startup": false
+    },
+    {
+      "file": "public/assets/quaternius/LICENSE-characters.txt",
+      "bytes": 806,
+      "startup": false
+    },
+    {
+      "file": "public/assets/quaternius/Superhero_Female_FullBody.bin",
+      "bytes": 990808,
+      "startup": false
+    },
+    {
+      "file": "public/assets/quaternius/Superhero_Female_FullBody.gltf",
+      "bytes": 24870,
+      "startup": false,
+      "triangles": 15060,
+      "materials": 3,
+      "skins": 1,
+      "bones_per_skin": [
+        65
+      ],
+      "animation_clips": 0,
+      "animation_channel_keyframes": 0
+    },
+    {
+      "file": "public/assets/quaternius/Superhero_Male_FullBody.bin",
+      "bytes": 720076,
+      "startup": true
+    },
+    {
+      "file": "public/assets/quaternius/Superhero_Male_FullBody.gltf",
+      "bytes": 24276,
+      "startup": false,
+      "triangles": 14318,
+      "materials": 3,
+      "skins": 1,
+      "bones_per_skin": [
+        65
+      ],
+      "animation_clips": 0,
+      "animation_channel_keyframes": 0
+    },
+    {
+      "file": "public/assets/quaternius/T_Eye_Brown.png",
+      "bytes": 35958,
+      "startup": false,
+      "width": 256,
+      "height": 256,
+      "rgba8_base_bytes": 262144,
+      "rgba8_with_mipmaps_bytes": 349525
+    },
+    {
+      "file": "public/assets/quaternius/T_Eye_Normal.png",
+      "bytes": 15099,
+      "startup": false,
+      "width": 256,
+      "height": 256,
+      "rgba8_base_bytes": 262144,
+      "rgba8_with_mipmaps_bytes": 349525
+    },
+    {
+      "file": "public/assets/quaternius/T_Hair_1_BaseColor.png",
+      "bytes": 1570376,
+      "startup": false,
+      "width": 2048,
+      "height": 2048,
+      "rgba8_base_bytes": 16777216,
+      "rgba8_with_mipmaps_bytes": 22369621
+    },
+    {
+      "file": "public/assets/quaternius/T_Hair_1_Normal.png",
+      "bytes": 4326126,
+      "startup": false,
+      "width": 2048,
+      "height": 2048,
+      "rgba8_base_bytes": 16777216,
+      "rgba8_with_mipmaps_bytes": 22369621
+    },
+    {
+      "file": "public/assets/quaternius/T_Hair_2_BaseColor.png",
+      "bytes": 1729467,
+      "startup": false,
+      "width": 2048,
+      "height": 2048,
+      "rgba8_base_bytes": 16777216,
+      "rgba8_with_mipmaps_bytes": 22369621
+    },
+    {
+      "file": "public/assets/quaternius/T_Hair_2_Normal.png",
+      "bytes": 4710013,
+      "startup": false,
+      "width": 2048,
+      "height": 2048,
+      "rgba8_base_bytes": 16777216,
+      "rgba8_with_mipmaps_bytes": 22369621
+    },
+    {
+      "file": "public/assets/quaternius/T_Superhero_Female_Dark_BaseColor.png",
+      "bytes": 1319410,
+      "startup": false,
+      "width": 2048,
+      "height": 2048,
+      "rgba8_base_bytes": 16777216,
+      "rgba8_with_mipmaps_bytes": 22369621
+    },
+    {
+      "file": "public/assets/quaternius/T_Superhero_Female_Normal.png",
+      "bytes": 3940537,
+      "startup": false,
+      "width": 2048,
+      "height": 2048,
+      "rgba8_base_bytes": 16777216,
+      "rgba8_with_mipmaps_bytes": 22369621
+    },
+    {
+      "file": "public/assets/quaternius/T_Superhero_Female_Roughness.png",
+      "bytes": 3277022,
+      "startup": false,
+      "width": 2048,
+      "height": 2048,
+      "rgba8_base_bytes": 16777216,
+      "rgba8_with_mipmaps_bytes": 22369621
+    },
+    {
+      "file": "public/assets/quaternius/T_Superhero_Male_Dark.png",
+      "bytes": 1384380,
+      "startup": false,
+      "width": 2048,
+      "height": 2048,
+      "rgba8_base_bytes": 16777216,
+      "rgba8_with_mipmaps_bytes": 22369621
+    },
+    {
+      "file": "public/assets/quaternius/T_Superhero_Male_Normal.png",
+      "bytes": 4252937,
+      "startup": false,
+      "width": 2048,
+      "height": 2048,
+      "rgba8_base_bytes": 16777216,
+      "rgba8_with_mipmaps_bytes": 22369621
+    },
+    {
+      "file": "public/assets/quaternius/T_Superhero_Male_Roughness.png",
+      "bytes": 3152049,
+      "startup": false,
+      "width": 2048,
+      "height": 2048,
+      "rgba8_base_bytes": 16777216,
+      "rgba8_with_mipmaps_bytes": 22369621
+    },
+    {
+      "file": "public/assets/quaternius/UAL1_Standard.glb",
+      "bytes": 7618436,
+      "startup": false,
+      "triangles": 13744,
+      "materials": 2,
+      "skins": 1,
+      "bones_per_skin": [
+        65
+      ],
+      "animation_clips": 43,
+      "animation_channel_keyframes": 395655
+    },
+    {
+      "file": "public/assets/quaternius/UAL1_playground.glb",
+      "bytes": 1607068,
+      "startup": false,
+      "triangles": 0,
+      "materials": 0,
+      "skins": 0,
+      "bones_per_skin": [],
+      "animation_clips": 9,
+      "animation_channel_keyframes": 91260
+    },
+    {
+      "file": "public/assets/quaternius/clips/Idle_Loop.glb",
+      "bytes": 253500,
+      "startup": true,
+      "triangles": 0,
+      "materials": 0,
+      "skins": 0,
+      "bones_per_skin": [],
+      "animation_clips": 1,
+      "animation_channel_keyframes": 14820
+    },
+    {
+      "file": "public/assets/quaternius/clips/Idle_Talking_Loop.glb",
+      "bytes": 287204,
+      "startup": false,
+      "triangles": 0,
+      "materials": 0,
+      "skins": 0,
+      "bones_per_skin": [],
+      "animation_clips": 1,
+      "animation_channel_keyframes": 17355
+    },
+    {
+      "file": "public/assets/quaternius/clips/Interact.glb",
+      "bytes": 214704,
+      "startup": false,
+      "triangles": 0,
+      "materials": 0,
+      "skins": 0,
+      "bones_per_skin": [],
+      "animation_clips": 1,
+      "animation_channel_keyframes": 11895
+    },
+    {
+      "file": "public/assets/quaternius/clips/Jog_Fwd_Loop.glb",
+      "bytes": 133008,
+      "startup": false,
+      "triangles": 0,
+      "materials": 0,
+      "skins": 0,
+      "bones_per_skin": [],
+      "animation_clips": 1,
+      "animation_channel_keyframes": 5655
+    },
+    {
+      "file": "public/assets/quaternius/clips/Sitting_Enter.glb",
+      "bytes": 161652,
+      "startup": false,
+      "triangles": 0,
+      "materials": 0,
+      "skins": 0,
+      "bones_per_skin": [],
+      "animation_clips": 1,
+      "animation_channel_keyframes": 7800
+    },
+    {
+      "file": "public/assets/quaternius/clips/Sitting_Exit.glb",
+      "bytes": 140820,
+      "startup": false,
+      "triangles": 0,
+      "materials": 0,
+      "skins": 0,
+      "bones_per_skin": [],
+      "animation_clips": 1,
+      "animation_channel_keyframes": 6240
+    },
+    {
+      "file": "public/assets/quaternius/clips/Sitting_Idle_Loop.glb",
+      "bytes": 187240,
+      "startup": false,
+      "triangles": 0,
+      "materials": 0,
+      "skins": 0,
+      "bones_per_skin": [],
+      "animation_clips": 1,
+      "animation_channel_keyframes": 9945
+    },
+    {
+      "file": "public/assets/quaternius/clips/Sitting_Talking_Loop.glb",
+      "bytes": 285668,
+      "startup": false,
+      "triangles": 0,
+      "materials": 0,
+      "skins": 0,
+      "bones_per_skin": [],
+      "animation_clips": 1,
+      "animation_channel_keyframes": 17355
+    },
+    {
+      "file": "public/assets/quaternius/clips/Sprint_Loop.glb",
+      "bytes": 112160,
+      "startup": false,
+      "triangles": 0,
+      "materials": 0,
+      "skins": 0,
+      "bones_per_skin": [],
+      "animation_clips": 1,
+      "animation_channel_keyframes": 4095
+    },
+    {
+      "file": "public/assets/quaternius/clips/Walk_Loop.glb",
+      "bytes": 164272,
+      "startup": false,
+      "triangles": 0,
+      "materials": 0,
+      "skins": 0,
+      "bones_per_skin": [],
+      "animation_clips": 1,
+      "animation_channel_keyframes": 7995
+    },
+    {
+      "file": "public/assets/quaternius/fast/Hair_Buns.gltf",
+      "bytes": 17125,
+      "startup": false,
+      "triangles": 3284,
+      "materials": 1,
+      "skins": 1,
+      "bones_per_skin": [
+        65
+      ],
+      "animation_clips": 0,
+      "animation_channel_keyframes": 0
+    },
+    {
+      "file": "public/assets/quaternius/fast/Hair_Buzzed.gltf",
+      "bytes": 16546,
+      "startup": false,
+      "triangles": 830,
+      "materials": 1,
+      "skins": 1,
+      "bones_per_skin": [
+        65
+      ],
+      "animation_clips": 0,
+      "animation_channel_keyframes": 0
+    },
+    {
+      "file": "public/assets/quaternius/fast/Hair_BuzzedFemale.gltf",
+      "bytes": 17102,
+      "startup": false,
+      "triangles": 830,
+      "materials": 1,
+      "skins": 1,
+      "bones_per_skin": [
+        65
+      ],
+      "animation_clips": 0,
+      "animation_channel_keyframes": 0
+    },
+    {
+      "file": "public/assets/quaternius/fast/Hair_Long.gltf",
+      "bytes": 17131,
+      "startup": false,
+      "triangles": 2906,
+      "materials": 1,
+      "skins": 1,
+      "bones_per_skin": [
+        65
+      ],
+      "animation_clips": 0,
+      "animation_channel_keyframes": 0
+    },
+    {
+      "file": "public/assets/quaternius/fast/Hair_SimpleParted.gltf",
+      "bytes": 17802,
+      "startup": false,
+      "triangles": 1301,
+      "materials": 1,
+      "skins": 1,
+      "bones_per_skin": [
+        65
+      ],
+      "animation_clips": 0,
+      "animation_channel_keyframes": 0
+    },
+    {
+      "file": "public/assets/quaternius/fast/Superhero_Female_FullBody.gltf",
+      "bytes": 24873,
+      "startup": false,
+      "triangles": 15060,
+      "materials": 3,
+      "skins": 1,
+      "bones_per_skin": [
+        65
+      ],
+      "animation_clips": 0,
+      "animation_channel_keyframes": 0
+    },
+    {
+      "file": "public/assets/quaternius/fast/Superhero_Female_Geometry.gltf",
+      "bytes": 21950,
+      "startup": false,
+      "triangles": 15060,
+      "materials": 3,
+      "skins": 1,
+      "bones_per_skin": [
+        65
+      ],
+      "animation_clips": 0,
+      "animation_channel_keyframes": 0
+    },
+    {
+      "file": "public/assets/quaternius/fast/Superhero_Male_FullBody.gltf",
+      "bytes": 24279,
+      "startup": true,
+      "triangles": 14318,
+      "materials": 3,
+      "skins": 1,
+      "bones_per_skin": [
+        65
+      ],
+      "animation_clips": 0,
+      "animation_channel_keyframes": 0
+    },
+    {
+      "file": "public/assets/quaternius/fast/Superhero_Male_Geometry.gltf",
+      "bytes": 21446,
+      "startup": false,
+      "triangles": 14318,
+      "materials": 3,
+      "skins": 1,
+      "bones_per_skin": [
+        65
+      ],
+      "animation_clips": 0,
+      "animation_channel_keyframes": 0
+    },
+    {
+      "file": "public/assets/quaternius/fast/T_Eye_Brown.png",
+      "bytes": 35537,
+      "startup": true,
+      "width": 256,
+      "height": 256,
+      "rgba8_base_bytes": 262144,
+      "rgba8_with_mipmaps_bytes": 349525
+    },
+    {
+      "file": "public/assets/quaternius/fast/T_Eye_Normal.png",
+      "bytes": 14887,
+      "startup": true,
+      "width": 256,
+      "height": 256,
+      "rgba8_base_bytes": 262144,
+      "rgba8_with_mipmaps_bytes": 349525
+    },
+    {
+      "file": "public/assets/quaternius/fast/T_Hair_1_BaseColor.png",
+      "bytes": 258397,
+      "startup": true,
+      "width": 512,
+      "height": 512,
+      "rgba8_base_bytes": 1048576,
+      "rgba8_with_mipmaps_bytes": 1398101
+    },
+    {
+      "file": "public/assets/quaternius/fast/T_Hair_1_Normal.png",
+      "bytes": 323536,
+      "startup": true,
+      "width": 512,
+      "height": 512,
+      "rgba8_base_bytes": 1048576,
+      "rgba8_with_mipmaps_bytes": 1398101
+    },
+    {
+      "file": "public/assets/quaternius/fast/T_Hair_2_BaseColor.png",
+      "bytes": 283238,
+      "startup": false,
+      "width": 512,
+      "height": 512,
+      "rgba8_base_bytes": 1048576,
+      "rgba8_with_mipmaps_bytes": 1398101
+    },
+    {
+      "file": "public/assets/quaternius/fast/T_Hair_2_Normal.png",
+      "bytes": 413644,
+      "startup": false,
+      "width": 512,
+      "height": 512,
+      "rgba8_base_bytes": 1048576,
+      "rgba8_with_mipmaps_bytes": 1398101
+    },
+    {
+      "file": "public/assets/quaternius/fast/T_Superhero_Female_Dark_BaseColor.png",
+      "bytes": 196306,
+      "startup": false,
+      "width": 512,
+      "height": 512,
+      "rgba8_base_bytes": 1048576,
+      "rgba8_with_mipmaps_bytes": 1398101
+    },
+    {
+      "file": "public/assets/quaternius/fast/T_Superhero_Female_Normal.png",
+      "bytes": 257979,
+      "startup": false,
+      "width": 512,
+      "height": 512,
+      "rgba8_base_bytes": 1048576,
+      "rgba8_with_mipmaps_bytes": 1398101
+    },
+    {
+      "file": "public/assets/quaternius/fast/T_Superhero_Female_Roughness.png",
+      "bytes": 162420,
+      "startup": false,
+      "width": 512,
+      "height": 512,
+      "rgba8_base_bytes": 1048576,
+      "rgba8_with_mipmaps_bytes": 1398101
+    },
+    {
+      "file": "public/assets/quaternius/fast/T_Superhero_Male_Dark.png",
+      "bytes": 196867,
+      "startup": true,
+      "width": 512,
+      "height": 512,
+      "rgba8_base_bytes": 1048576,
+      "rgba8_with_mipmaps_bytes": 1398101
+    },
+    {
+      "file": "public/assets/quaternius/fast/T_Superhero_Male_Normal.png",
+      "bytes": 311911,
+      "startup": true,
+      "width": 512,
+      "height": 512,
+      "rgba8_base_bytes": 1048576,
+      "rgba8_with_mipmaps_bytes": 1398101
+    },
+    {
+      "file": "public/assets/quaternius/fast/T_Superhero_Male_Roughness.png",
+      "bytes": 153917,
+      "startup": true,
+      "width": 512,
+      "height": 512,
+      "rgba8_base_bytes": 1048576,
+      "rgba8_with_mipmaps_bytes": 1398101
+    },
+    {
+      "file": "public/assets/quaternius/low/Hair_SimpleParted.gltf",
+      "bytes": 17802,
+      "startup": false,
+      "triangles": 1301,
+      "materials": 1,
+      "skins": 1,
+      "bones_per_skin": [
+        65
+      ],
+      "animation_clips": 0,
+      "animation_channel_keyframes": 0
+    },
+    {
+      "file": "public/assets/quaternius/low/Superhero_Female_FullBody.gltf",
+      "bytes": 24873,
+      "startup": false,
+      "triangles": 15060,
+      "materials": 3,
+      "skins": 1,
+      "bones_per_skin": [
+        65
+      ],
+      "animation_clips": 0,
+      "animation_channel_keyframes": 0
+    },
+    {
+      "file": "public/assets/quaternius/low/Superhero_Male_FullBody.gltf",
+      "bytes": 24279,
+      "startup": false,
+      "triangles": 14318,
+      "materials": 3,
+      "skins": 1,
+      "bones_per_skin": [
+        65
+      ],
+      "animation_clips": 0,
+      "animation_channel_keyframes": 0
+    },
+    {
+      "file": "public/assets/quaternius/low/T_Eye_Brown.png",
+      "bytes": 35537,
+      "startup": false,
+      "width": 256,
+      "height": 256,
+      "rgba8_base_bytes": 262144,
+      "rgba8_with_mipmaps_bytes": 349525
+    },
+    {
+      "file": "public/assets/quaternius/low/T_Eye_Normal.png",
+      "bytes": 14887,
+      "startup": false,
+      "width": 256,
+      "height": 256,
+      "rgba8_base_bytes": 262144,
+      "rgba8_with_mipmaps_bytes": 349525
+    },
+    {
+      "file": "public/assets/quaternius/low/T_Hair_1_BaseColor.png",
+      "bytes": 808119,
+      "startup": false,
+      "width": 1024,
+      "height": 1024,
+      "rgba8_base_bytes": 4194304,
+      "rgba8_with_mipmaps_bytes": 5592405
+    },
+    {
+      "file": "public/assets/quaternius/low/T_Hair_1_Normal.png",
+      "bytes": 982789,
+      "startup": false,
+      "width": 1024,
+      "height": 1024,
+      "rgba8_base_bytes": 4194304,
+      "rgba8_with_mipmaps_bytes": 5592405
+    },
+    {
+      "file": "public/assets/quaternius/low/T_Hair_2_BaseColor.png",
+      "bytes": 896843,
+      "startup": false,
+      "width": 1024,
+      "height": 1024,
+      "rgba8_base_bytes": 4194304,
+      "rgba8_with_mipmaps_bytes": 5592405
+    },
+    {
+      "file": "public/assets/quaternius/low/T_Hair_2_Normal.png",
+      "bytes": 1278889,
+      "startup": false,
+      "width": 1024,
+      "height": 1024,
+      "rgba8_base_bytes": 4194304,
+      "rgba8_with_mipmaps_bytes": 5592405
+    },
+    {
+      "file": "public/assets/quaternius/low/T_Superhero_Female_Dark_BaseColor.png",
+      "bytes": 640501,
+      "startup": false,
+      "width": 1024,
+      "height": 1024,
+      "rgba8_base_bytes": 4194304,
+      "rgba8_with_mipmaps_bytes": 5592405
+    },
+    {
+      "file": "public/assets/quaternius/low/T_Superhero_Female_Normal.png",
+      "bytes": 838545,
+      "startup": false,
+      "width": 1024,
+      "height": 1024,
+      "rgba8_base_bytes": 4194304,
+      "rgba8_with_mipmaps_bytes": 5592405
+    },
+    {
+      "file": "public/assets/quaternius/low/T_Superhero_Female_Roughness.png",
+      "bytes": 609940,
+      "startup": false,
+      "width": 1024,
+      "height": 1024,
+      "rgba8_base_bytes": 4194304,
+      "rgba8_with_mipmaps_bytes": 5592405
+    },
+    {
+      "file": "public/assets/quaternius/low/T_Superhero_Male_Dark.png",
+      "bytes": 644968,
+      "startup": false,
+      "width": 1024,
+      "height": 1024,
+      "rgba8_base_bytes": 4194304,
+      "rgba8_with_mipmaps_bytes": 5592405
+    },
+    {
+      "file": "public/assets/quaternius/low/T_Superhero_Male_Normal.png",
+      "bytes": 982519,
+      "startup": false,
+      "width": 1024,
+      "height": 1024,
+      "rgba8_base_bytes": 4194304,
+      "rgba8_with_mipmaps_bytes": 5592405
+    },
+    {
+      "file": "public/assets/quaternius/low/T_Superhero_Male_Roughness.png",
+      "bytes": 580940,
+      "startup": false,
+      "width": 1024,
+      "height": 1024,
+      "rgba8_base_bytes": 4194304,
+      "rgba8_with_mipmaps_bytes": 5592405
+    },
+    {
+      "file": "public/assets/quaternius/outfits/Female_Peasant_Arms.bin",
+      "bytes": 412844,
+      "startup": false
+    },
+    {
+      "file": "public/assets/quaternius/outfits/Female_Peasant_Arms.gltf",
+      "bytes": 24389,
+      "startup": false,
+      "triangles": 6248,
+      "materials": 1,
+      "skins": 1,
+      "bones_per_skin": [
+        65
+      ],
+      "animation_clips": 0,
+      "animation_channel_keyframes": 0
+    },
+    {
+      "file": "public/assets/quaternius/outfits/Female_Peasant_Body.bin",
+      "bytes": 173080,
+      "startup": false
+    },
+    {
+      "file": "public/assets/quaternius/outfits/Female_Peasant_Body.gltf",
+      "bytes": 24642,
+      "startup": false,
+      "triangles": 2252,
+      "materials": 1,
+      "skins": 1,
+      "bones_per_skin": [
+        65
+      ],
+      "animation_clips": 0,
+      "animation_channel_keyframes": 0
+    },
+    {
+      "file": "public/assets/quaternius/outfits/Female_Peasant_Feet.bin",
+      "bytes": 182744,
+      "startup": false
+    },
+    {
+      "file": "public/assets/quaternius/outfits/Female_Peasant_Feet.gltf",
+      "bytes": 24827,
+      "startup": false,
+      "triangles": 2588,
+      "materials": 1,
+      "skins": 1,
+      "bones_per_skin": [
+        65
+      ],
+      "animation_clips": 0,
+      "animation_channel_keyframes": 0
+    },
+    {
+      "file": "public/assets/quaternius/outfits/Female_Peasant_Legs.bin",
+      "bytes": 103312,
+      "startup": false
+    },
+    {
+      "file": "public/assets/quaternius/outfits/Female_Peasant_Legs.gltf",
+      "bytes": 24204,
+      "startup": false,
+      "triangles": 1984,
+      "materials": 1,
+      "skins": 1,
+      "bones_per_skin": [
+        65
+      ],
+      "animation_clips": 0,
+      "animation_channel_keyframes": 0
+    },
+    {
+      "file": "public/assets/quaternius/outfits/Female_Ranger_Arms.bin",
+      "bytes": 121624,
+      "startup": false
+    },
+    {
+      "file": "public/assets/quaternius/outfits/Female_Ranger_Arms.gltf",
+      "bytes": 24197,
+      "startup": false,
+      "triangles": 2224,
+      "materials": 1,
+      "skins": 1,
+      "bones_per_skin": [
+        65
+      ],
+      "animation_clips": 0,
+      "animation_channel_keyframes": 0
+    },
+    {
+      "file": "public/assets/quaternius/outfits/Female_Ranger_Body.bin",
+      "bytes": 279680,
+      "startup": false
+    },
+    {
+      "file": "public/assets/quaternius/outfits/Female_Ranger_Body.gltf",
+      "bytes": 24858,
+      "startup": false,
+      "triangles": 2864,
+      "materials": 1,
+      "skins": 1,
+      "bones_per_skin": [
+        65
+      ],
+      "animation_clips": 0,
+      "animation_channel_keyframes": 0
+    },
+    {
+      "file": "public/assets/quaternius/outfits/Female_Ranger_Feet_Boots.bin",
+      "bytes": 779384,
+      "startup": false
+    },
+    {
+      "file": "public/assets/quaternius/outfits/Female_Ranger_Feet_Boots.gltf",
+      "bytes": 24881,
+      "startup": false,
+      "triangles": 6932,
+      "materials": 1,
+      "skins": 1,
+      "bones_per_skin": [
+        65
+      ],
+      "animation_clips": 0,
+      "animation_channel_keyframes": 0
+    },
+    {
+      "file": "public/assets/quaternius/outfits/Female_Ranger_Legs.bin",
+      "bytes": 97544,
+      "startup": false
+    },
+    {
+      "file": "public/assets/quaternius/outfits/Female_Ranger_Legs.gltf",
+      "bytes": 24830,
+      "startup": false,
+      "triangles": 1548,
+      "materials": 1,
+      "skins": 1,
+      "bones_per_skin": [
+        65
+      ],
+      "animation_clips": 0,
+      "animation_channel_keyframes": 0
+    },
+    {
+      "file": "public/assets/quaternius/outfits/Male_Peasant_Arms.bin",
+      "bytes": 95192,
+      "startup": false
+    },
+    {
+      "file": "public/assets/quaternius/outfits/Male_Peasant_Arms.gltf",
+      "bytes": 25872,
+      "startup": false,
+      "triangles": 1476,
+      "materials": 1,
+      "skins": 1,
+      "bones_per_skin": [
+        65
+      ],
+      "animation_clips": 0,
+      "animation_channel_keyframes": 0
+    },
+    {
+      "file": "public/assets/quaternius/outfits/Male_Peasant_Body.bin",
+      "bytes": 233880,
+      "startup": false
+    },
+    {
+      "file": "public/assets/quaternius/outfits/Male_Peasant_Body.gltf",
+      "bytes": 25691,
+      "startup": false,
+      "triangles": 3292,
+      "materials": 1,
+      "skins": 1,
+      "bones_per_skin": [
+        65
+      ],
+      "animation_clips": 0,
+      "animation_channel_keyframes": 0
+    },
+    {
+      "file": "public/assets/quaternius/outfits/Male_Peasant_Feet.bin",
+      "bytes": 178068,
+      "startup": false
+    },
+    {
+      "file": "public/assets/quaternius/outfits/Male_Peasant_Feet.gltf",
+      "bytes": 26039,
+      "startup": false,
+      "triangles": 2588,
+      "materials": 1,
+      "skins": 1,
+      "bones_per_skin": [
+        65
+      ],
+      "animation_clips": 0,
+      "animation_channel_keyframes": 0
+    },
+    {
+      "file": "public/assets/quaternius/outfits/Male_Peasant_Legs.bin",
+      "bytes": 71600,
+      "startup": false
+    },
+    {
+      "file": "public/assets/quaternius/outfits/Male_Peasant_Legs.gltf",
+      "bytes": 25678,
+      "startup": false,
+      "triangles": 1164,
+      "materials": 1,
+      "skins": 1,
+      "bones_per_skin": [
+        65
+      ],
+      "animation_clips": 0,
+      "animation_channel_keyframes": 0
+    },
+    {
+      "file": "public/assets/quaternius/outfits/Male_Ranger_Arms.bin",
+      "bytes": 144376,
+      "startup": false
+    },
+    {
+      "file": "public/assets/quaternius/outfits/Male_Ranger_Arms.gltf",
+      "bytes": 25861,
+      "startup": false,
+      "triangles": 2416,
+      "materials": 1,
+      "skins": 1,
+      "bones_per_skin": [
+        65
+      ],
+      "animation_clips": 0,
+      "animation_channel_keyframes": 0
+    },
+    {
+      "file": "public/assets/quaternius/outfits/Male_Ranger_Body.bin",
+      "bytes": 270748,
+      "startup": false
+    },
+    {
+      "file": "public/assets/quaternius/outfits/Male_Ranger_Body.gltf",
+      "bytes": 25689,
+      "startup": false,
+      "triangles": 2998,
+      "materials": 1,
+      "skins": 1,
+      "bones_per_skin": [
+        65
+      ],
+      "animation_clips": 0,
+      "animation_channel_keyframes": 0
+    },
+    {
+      "file": "public/assets/quaternius/outfits/Male_Ranger_Feet_Boots.bin",
+      "bytes": 683056,
+      "startup": false
+    },
+    {
+      "file": "public/assets/quaternius/outfits/Male_Ranger_Feet_Boots.gltf",
+      "bytes": 25906,
+      "startup": false,
+      "triangles": 7056,
+      "materials": 1,
+      "skins": 1,
+      "bones_per_skin": [
+        65
+      ],
+      "animation_clips": 0,
+      "animation_channel_keyframes": 0
+    },
+    {
+      "file": "public/assets/quaternius/outfits/Male_Ranger_Legs.bin",
+      "bytes": 87096,
+      "startup": false
+    },
+    {
+      "file": "public/assets/quaternius/outfits/Male_Ranger_Legs.gltf",
+      "bytes": 25679,
+      "startup": false,
+      "triangles": 1488,
+      "materials": 1,
+      "skins": 1,
+      "bones_per_skin": [
+        65
+      ],
+      "animation_clips": 0,
+      "animation_channel_keyframes": 0
+    },
+    {
+      "file": "public/assets/quaternius/outfits/T_Peasant_BaseColor.png",
+      "bytes": 257850,
+      "startup": false,
+      "width": 512,
+      "height": 512,
+      "rgba8_base_bytes": 1048576,
+      "rgba8_with_mipmaps_bytes": 1398101
+    },
+    {
+      "file": "public/assets/quaternius/outfits/T_Peasant_Normal.png",
+      "bytes": 297372,
+      "startup": false,
+      "width": 512,
+      "height": 512,
+      "rgba8_base_bytes": 1048576,
+      "rgba8_with_mipmaps_bytes": 1398101
+    },
+    {
+      "file": "public/assets/quaternius/outfits/T_Peasant_ORM.png",
+      "bytes": 202109,
+      "startup": false,
+      "width": 512,
+      "height": 512,
+      "rgba8_base_bytes": 1048576,
+      "rgba8_with_mipmaps_bytes": 1398101
+    },
+    {
+      "file": "public/assets/quaternius/outfits/T_Ranger_BaseColor.png",
+      "bytes": 297449,
+      "startup": false,
+      "width": 512,
+      "height": 512,
+      "rgba8_base_bytes": 1048576,
+      "rgba8_with_mipmaps_bytes": 1398101
+    },
+    {
+      "file": "public/assets/quaternius/outfits/T_Ranger_Normal.png",
+      "bytes": 318063,
+      "startup": false,
+      "width": 512,
+      "height": 512,
+      "rgba8_base_bytes": 1048576,
+      "rgba8_with_mipmaps_bytes": 1398101
+    },
+    {
+      "file": "public/assets/quaternius/outfits/T_Ranger_ORM.png",
+      "bytes": 237673,
+      "startup": false,
+      "width": 512,
+      "height": 512,
+      "rgba8_base_bytes": 1048576,
+      "rgba8_with_mipmaps_bytes": 1398101
+    },
+    {
+      "file": "public/assets/quaternius/outfits/empty.gltf",
+      "bytes": 62,
+      "startup": false,
+      "triangles": 0,
+      "materials": 0,
+      "skins": 0,
+      "bones_per_skin": [],
+      "animation_clips": 0,
+      "animation_channel_keyframes": 0
+    },
+    {
+      "file": "assets/Modular Character Outfits - Fantasy[Standard].zip",
+      "bytes": 268858174,
+      "startup": false,
+      "note": "Original downloaded archive; contents not enumerated here"
+    },
+    {
+      "file": "assets/Universal Animation Library[Standard].zip",
+      "bytes": 15904933,
+      "startup": false,
+      "note": "Original downloaded archive; contents not enumerated here"
+    },
+    {
+      "file": "assets/Universal Base Characters[Standard].zip",
+      "bytes": 128968391,
+      "startup": false,
+      "note": "Original downloaded archive; contents not enumerated here"
+    }
+  ]
+}

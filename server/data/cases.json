@@ -1,0 +1,2801 @@
+[
+  {
+    "id": "KHOJ-002",
+    "status": "published",
+    "prompt": "KHOJ-002-v1.1.0.json",
+    "caseDef": {
+      "id": "KHOJ-002",
+      "schemaVersion": 1,
+      "version": "1.1.0",
+      "title": "The Missing Coaching Laptop",
+      "hindiTitle": "गायब कोचिंग लैपटॉप",
+      "description": "A locked coaching laptop disappears during a rainy night at a cricket academy.",
+      "location": "Dehradun Cricket Academy",
+      "difficulty": "Medium",
+      "duration": "45-60 mins",
+      "complaint": "Sir, mera locked laptop bag canteen se gayab ho gaya hai. Usmein laptop aur Rs 50,000 ka sealed cash envelope tha. Laptop mein academy matches se judi confidential chats aur records bhi hain. Mujhe darr hai koi unhe delete ya misuse kar sakta hai.",
+      "locations": [
+        {
+          "id": "station",
+          "name": "Police Station",
+          "description": "Complaint registration and investigation headquarters"
+        },
+        {
+          "id": "cabin",
+          "name": "Inspector Cabin",
+          "description": "Case briefing and evidence review"
+        },
+        {
+          "id": "room",
+          "name": "Interrogation Room",
+          "description": "Questioning, alibi challenge and final confrontation"
+        },
+        {
+          "id": "canteen",
+          "name": "Academy Canteen",
+          "description": "Counter where the bag was left; CCTV and tea records"
+        },
+        {
+          "id": "nets",
+          "name": "Cricket Nets",
+          "description": "Practice area, jacket locker and receipt discovery point"
+        },
+        {
+          "id": "office",
+          "name": "Academy Office",
+          "description": "Asset records, equipment advance voucher, bag deposit and recovery"
+        },
+        {
+          "id": "desk",
+          "name": "Evidence Desk",
+          "description": "Evidence verification, serial matching and authorized digital examination"
+        }
+      ],
+      "persons": [
+        {
+          "id": "VIKRAM",
+          "name": "Vikram Rathore",
+          "role": "Complainant / Senior Player",
+          "startsKnown": true,
+          "aiFacts": [
+            "He placed his black laptop bag with a red tape strip at the canteen counter at 10:05 PM and last noticed it there at 10:12 PM.",
+            "He argued with Arjun near the nets at 10:15 PM and discovered his bag missing at 10:28 PM.",
+            "The laptop belongs to him; the Rs 50,000 sealed envelope is an academy equipment advance entrusted to him. The original records are independently verifiable.",
+            "He saved messages about an attempt to influence match results; he planned to report them. He does not know who took the bag and may identify only what he personally witnessed."
+          ],
+          "questions": [
+            {
+              "id": "Q_V1",
+              "label": "Bag aapne kab aur kahan rakha tha?",
+              "answer": "10:05 PM par canteen counter par rakha tha. 10:12 PM tak wahi tha. 10:28 PM par lauta toh nahi mila. Black bag par laal tape thi. Priya duty par thi.",
+              "showWhen": null,
+              "evidence": "E01"
+            },
+            {
+              "id": "Q_V2",
+              "label": "Arjun se aapka jhagda kis baat par hua?",
+              "answer": "10:15 PM par nets ke paas usne match-related messages delete karne ko kaha. Mana kiya toh bola ki mujhe bhi badnaam kar dega. Maine use bag lete hue nahi dekha.",
+              "showWhen": {
+                "evidence": "E01"
+              },
+              "evidence": "E02"
+            },
+            {
+              "id": "Q_V3",
+              "label": "Laptop aur cash ka proof de sakte hain?",
+              "answer": "Haan, laptop ka serial LT-2024-001 hai. Rs 50,000 equipment purchase ke liye academy ka advance tha; envelope EQ-017 par signature hai. Rajesh ke office mein purchase record aur advance voucher milenge.",
+              "showWhen": {
+                "evidence": "E01"
+              }
+            },
+            {
+              "id": "Q_V4",
+              "label": "Kya threat messages dikhayenge?",
+              "answer": "Haan sir, mere phone par Arjun ki chat abhi bhi hai. Usne messages delete karne ko kaha tha; aap original chat aur device/account details verify kar lijiye.",
+              "showWhen": {
+                "evidence": "E02"
+              },
+              "evidence": "E12"
+            },
+            {
+              "id": "Q_V5",
+              "label": "Aapne pehle match-fixing ka report kyun nahi kiya?",
+              "answer": "Main next morning coach ko records dene wala tha. Kuch messages suspicious the; maine final result fix hua ya nahi, uski confirmation nahi ki thi.",
+              "showWhen": {
+                "evidence": "E12"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ARJUN",
+          "name": "Arjun Mehta",
+          "role": "Junior Player / Suspect",
+          "startsKnown": false,
+          "aiFacts": [
+            "Before evidence is presented, he claims he practiced alone at the nets continuously between 10:00 PM and 10:30 PM and never entered the canteen.",
+            "After CCTV disproves this, he admits buying tea but denies theft. He must not volunteer hidden truth before the confrontation conditions are met.",
+            "He deposited his own tagged kit bag K-17 with Rajesh at 10:27 PM. He claims it contained only sports gear until confronted with recovery evidence.",
+            "After the required verified evidence and deductions are presented, he admits taking the laptop and cash to suppress compromising chats; the cash was taken along with the laptop."
+          ],
+          "questions": [
+            {
+              "id": "Q_A1",
+              "label": "10:00 PM se 10:30 PM tak kahan the?",
+              "answer": "Main poore time nets par akela practice kar raha tha. Canteen ya office nahi gaya.",
+              "showWhen": null,
+              "evidence": "E05",
+              "observation": "Arjun is confident about the uninterrupted alibi; record it before presenting contradictions."
+            },
+            {
+              "id": "Q_A2",
+              "label": "Kya aap canteen mein chai lene gaye the?",
+              "answer": "Nahi sir, main canteen gaya hi nahi tha.",
+              "showWhen": {
+                "evidence": "E04"
+              },
+              "alternate": [
+                {
+                  "requires": {
+                    "deduction": "D_1"
+                  },
+                  "answer": "Theek hai sir, 10:19 PM par chai lene gaya tha. Lekin laptop nahi liya."
+                }
+              ]
+            },
+            {
+              "id": "Q_A4",
+              "label": "Blue jacket par chai ka daag aur repaired sleeve kaise aaye?",
+              "answer": "Jacket meri hai, chai gir gayi thi. Baad mein wet jacket badal li. Isse chori prove nahi hoti.",
+              "showWhen": {
+                "allOf": [
+                  {
+                    "evidence": "E06"
+                  },
+                  {
+                    "deduction": "D_1"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "Q_A5",
+              "label": "Office mein 10:27 PM par K-17 bag kyun jama kiya?",
+              "answer": "Sir, sirf practice kit thi. Maine apna kit bag Rajesh ko diya tha.",
+              "showWhen": {
+                "evidence": "E08"
+              }
+            },
+            {
+              "id": "Q_A3",
+              "label": "CCTV, jacket, bag register, recovered items aur verified chats ko dekhkar kya kehna hai?",
+              "answer": "Haan sir, Vikram ka laptop aur cash maine liya. Mujhe darr tha ki coach ko meri chats mil jayengi. Maine jacket badli, items apne kit bag K-17 mein rakhe aur 10:27 PM par office mein jama kiya. Maine jhootha alibi diya tha.",
+              "showWhen": {
+                "allOf": [
+                  {
+                    "deduction": "D_1"
+                  },
+                  {
+                    "deduction": "D_2"
+                  },
+                  {
+                    "deduction": "D_3"
+                  },
+                  {
+                    "deduction": "D_4"
+                  },
+                  {
+                    "deduction": "D_5"
+                  },
+                  {
+                    "deduction": "D_6"
+                  }
+                ]
+              },
+              "evidence": "E11"
+            }
+          ]
+        },
+        {
+          "id": "PRIYA",
+          "name": "Priya Sharma",
+          "role": "Canteen Attendant / Witness",
+          "startsKnown": false,
+          "aiFacts": [
+            "She saw Vikram leave the red-taped bag unattended at 10:12 PM.",
+            "At 10:19 PM she served tea to someone in a blue team jacket, but did not see the person's face clearly.",
+            "Two team jackets look alike; Sunil also owns one. The customer collected order T-119. She did not witness the theft because she was in the kitchen from 10:20 PM to 10:24 PM."
+          ],
+          "questions": [
+            {
+              "id": "Q_P1",
+              "label": "10:19 PM par counter par kya hua?",
+              "answer": "Ek blue team jacket wala customer chai le gaya, order T-119 tha. Chehra clearly nahi dekha. Sunil ke paas bhi similar blue jacket hai; naam confirm nahi kar sakti.",
+              "showWhen": null,
+              "evidence": "E04"
+            },
+            {
+              "id": "Q_P2",
+              "label": "Vikram ka bag aakhri baar kab dekha?",
+              "answer": "10:12 PM par red tape wala black bag counter par tha. 10:20 se 10:24 tak main kitchen mein thi. Wapas aayi toh counter khaali tha.",
+              "showWhen": {
+                "evidence": "E04"
+              }
+            },
+            {
+              "id": "Q_P3",
+              "label": "Kya kisi ko bag uthate dekha?",
+              "answer": "Nahi sir. Counter aur entrance dono camera mein aate hain. Tea ka payment academy wallet se hua tha; transaction record check kar sakte hain.",
+              "showWhen": {
+                "evidence": "E04"
+              }
+            }
+          ]
+        },
+        {
+          "id": "SUNIL",
+          "name": "Sunil Verma",
+          "role": "Groundsman / Initial Suspect and Witness",
+          "startsKnown": false,
+          "aiFacts": [
+            "He owns a similar blue academy jacket, making him an initial suspect, but his jacket has no repaired sleeve or Arjun initials.",
+            "At 10:19–10:22 PM he was recording maintenance materials with Rajesh in the office; a signed duty entry and independent clerk statement corroborate this.",
+            "At 10:23 PM he saw Arjun change from a blue jacket into a grey sweatshirt at the nets locker. He did not see the theft.",
+            "At 10:25 PM he found discarded receipt T-119 near the nets gate and handed it to Rajesh at 10:26 PM."
+          ],
+          "questions": [
+            {
+              "id": "Q_S0",
+              "label": "Aapke paas bhi blue jacket hai. 10:19 PM par kahan the?",
+              "answer": "Haan sir, sabko similar jacket milti hai. Main 10:19 se 10:22 PM tak Rajesh ke saath office mein maintenance materials receive kar raha tha. Signed duty entry check kar lijiye.",
+              "showWhen": {
+                "evidence": "E04"
+              }
+            },
+            {
+              "id": "Q_S1",
+              "label": "Nets gate par aapko kya mila?",
+              "answer": "10:25 PM par chai ke daag wala receipt T-119 mila. 10:26 PM par Rajesh ko office mein de diya. Receipt par naam nahi tha.",
+              "showWhen": null,
+              "evidence": "E07"
+            },
+            {
+              "id": "Q_S2",
+              "label": "Locker ke paas kisi ko dekha tha?",
+              "answer": "10:23 PM par Arjun ko blue jacket utaar kar grey sweatshirt pehente dekha. Blue jacket uske assigned locker mein rakhi gayi. Main use bag churate hue nahi dekha.",
+              "showWhen": {
+                "evidence": "E07"
+              },
+              "evidence": "E16"
+            }
+          ]
+        },
+        {
+          "id": "RAJESH",
+          "name": "Rajesh Gupta",
+          "role": "Academy Office Clerk / Independent Witness",
+          "startsKnown": false,
+          "aiFacts": [
+            "He maintains the academy asset inventory, equipment advance vouchers, duty register, lost-item receipts and bag deposit record.",
+            "He and Sunil checked maintenance supplies together from 10:19 PM to 10:22 PM. At 10:26 PM Sunil handed him receipt T-119.",
+            "At 10:27 PM Arjun, wearing a grey sweatshirt, deposited his own black kit bag tagged K-17 for overnight storage; Rajesh did not inspect its contents. It remained in secured storage.",
+            "He will produce relevant records and assist authorized evidence recovery; he cannot identify the thief solely from the bag log."
+          ],
+          "questions": [
+            {
+              "id": "Q_R1",
+              "label": "10:27 PM ki bag deposit entry dikhaiye.",
+              "answer": "Arjun ne grey sweatshirt mein apna tag K-17 wala kit bag jama kiya. Bag ab bhi office ke secured storage mein hai. Yeh entry aur signed receipt hai.",
+              "showWhen": null,
+              "evidence": "E08"
+            },
+            {
+              "id": "Q_R2",
+              "label": "Kya bag kisi ne dobara collect kiya?",
+              "answer": "Nahi. Deposit ke baad bag secured storage mein raha. Release register khaali hai. Aap authorized search record bana sakte hain.",
+              "showWhen": {
+                "evidence": "E08"
+              }
+            },
+            {
+              "id": "Q_R3",
+              "label": "Vikram ke laptop aur cash advance ke records milenge?",
+              "answer": "Haan sir, purchase warranty par LT-2024-001 aur advance voucher EQ-017 par Rs 50,000 likha hai. Dono records complaint se match karte hain.",
+              "showWhen": {
+                "evidence": "E01"
+              }
+            },
+            {
+              "id": "Q_R4",
+              "label": "Sunil us waqt office mein tha?",
+              "answer": "Haan, 10:19 se 10:22 PM tak humne supplies jointly receive ki. Yeh signed duty register us baat ko corroborate karta hai.",
+              "showWhen": {
+                "evidence": "E04"
+              }
+            },
+            {
+              "id": "Q_R5",
+              "label": "Receipt T-119 aapko kab mila?",
+              "answer": "10:26 PM par Sunil ne diya. Maine lost-item log mein entry ki aur receipt preserve kar liya.",
+              "showWhen": {
+                "evidence": "E07"
+              }
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E01",
+          "title": "Vikram's Complaint",
+          "description": "Vikram reports leaving his red-taped laptop bag at 10:05 PM, last seeing it at 10:12 PM, and discovering it missing at 10:28 PM. He reports a laptop and marked Rs 50,000 envelope; ownership and contents must be independently verified.",
+          "category": "statement",
+          "source": "VIKRAM",
+          "time": "10:05 PM",
+          "location": "canteen",
+          "characters": [
+            "VIKRAM",
+            "PRIYA"
+          ],
+          "visual": {
+            "kind": "document",
+            "header": "Complainant Statement",
+            "fields": [
+              {
+                "label": "Bag",
+                "value": "Black laptop bag with red tape",
+                "highlight": true
+              },
+              {
+                "label": "Last seen",
+                "value": "10:12 PM",
+                "highlight": false
+              },
+              {
+                "label": "Missing noticed",
+                "value": "10:28 PM",
+                "highlight": false
+              },
+              {
+                "label": "Claimed items",
+                "value": "Locked laptop; Rs 50,000",
+                "highlight": false
+              },
+              {
+                "label": "Witness lead",
+                "value": "Priya Sharma",
+                "highlight": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "E02",
+          "title": "Argument Statement",
+          "description": "Vikram reports Arjun demanded deletion of compromising match-related messages at 10:15 PM. This is a lead, not independent proof of motive or theft.",
+          "category": "statement",
+          "source": "VIKRAM",
+          "time": "10:15 PM",
+          "location": "nets",
+          "characters": [
+            "VIKRAM",
+            "ARJUN"
+          ],
+          "visual": {
+            "kind": "document",
+            "header": "Argument Statement",
+            "fields": [
+              {
+                "label": "Time",
+                "value": "10:15 PM",
+                "highlight": true
+              },
+              {
+                "label": "Person named",
+                "value": "Arjun Mehta",
+                "highlight": false
+              },
+              {
+                "label": "Demand",
+                "value": "Delete saved match-related messages",
+                "highlight": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "E03",
+          "title": "Verified Ownership and Cash Advance",
+          "description": "Academy records independently match Vikram's claimed laptop serial LT-2024-001 and sealed advance envelope EQ-017 containing Rs 50,000 for equipment purchase. The cash is not established as match-fixing proceeds.",
+          "category": "register",
+          "source": "Academy asset record and advance voucher",
+          "time": "09:30 PM",
+          "location": "office",
+          "characters": [
+            "VIKRAM",
+            "RAJESH"
+          ],
+          "visual": {
+            "kind": "document",
+            "header": "Verified Asset and Advance Records",
+            "fields": [
+              {
+                "label": "Laptop serial",
+                "value": "LT-2024-001",
+                "highlight": true
+              },
+              {
+                "label": "Registered custodian",
+                "value": "Vikram Rathore",
+                "highlight": false
+              },
+              {
+                "label": "Advance voucher",
+                "value": "EQ-017",
+                "highlight": false
+              },
+              {
+                "label": "Amount",
+                "value": "INR 50,000",
+                "highlight": false
+              },
+              {
+                "label": "Purpose",
+                "value": "Equipment purchase",
+                "highlight": false
+              },
+              {
+                "label": "Seal",
+                "value": "EQ-017; accounts and custodian signatures",
+                "highlight": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "E04",
+          "title": "Tea Service Witness",
+          "description": "Priya served order T-119 at 10:19 PM to a customer wearing a blue academy jacket. She could not identify the face. Sunil owns a similar jacket.",
+          "category": "witness",
+          "source": "PRIYA",
+          "time": "10:19 PM",
+          "location": "canteen",
+          "characters": [
+            "PRIYA",
+            "SUNIL"
+          ],
+          "visual": {
+            "kind": "chat",
+            "contact": "Priya Sharma",
+            "subtitle": "Witness statement",
+            "messages": [
+              {
+                "from": "them",
+                "text": "10:19 PM: Order T-119, blue team jacket. Face not clear. Sunil also has a similar jacket.",
+                "time": "10:19 PM"
+              }
+            ]
+          }
+        },
+        {
+          "id": "E05",
+          "title": "Arjun's Initial Alibi",
+          "description": "Arjun states he remained at the nets from 10:00 PM to 10:30 PM and went to neither canteen nor office. Preserve his initial statement even if he later changes it.",
+          "category": "alibi",
+          "source": "ARJUN",
+          "time": "10:00 PM",
+          "location": "nets",
+          "characters": [
+            "ARJUN"
+          ],
+          "visual": {
+            "kind": "document",
+            "header": "Initial Alibi Statement",
+            "fields": [
+              {
+                "label": "Claimed time",
+                "value": "10:00–10:30 PM",
+                "highlight": true
+              },
+              {
+                "label": "Claimed location",
+                "value": "Cricket nets",
+                "highlight": false
+              },
+              {
+                "label": "Canteen / office visit",
+                "value": "Denied",
+                "highlight": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "E06",
+          "title": "Jacket Inspection Photographs",
+          "description": "Authorized inspection of Arjun's assigned nets locker documents a blue jacket with stitched initials A.M., a distinctive white repair on the left sleeve and a fresh tea stain. Compare with the CCTV; a stain alone does not establish identity. The photographs collected at the locker are reviewed together with the canteen CCTV.",
+          "category": "physical",
+          "source": "Scene photographs",
+          "time": "10:40 PM",
+          "location": "nets",
+          "characters": [
+            "ARJUN"
+          ],
+          "visual": {
+            "kind": "document",
+            "header": "Jacket Inspection",
+            "fields": [
+              {
+                "label": "Identifier",
+                "value": "A.M. initials; left sleeve white repair",
+                "highlight": true
+              },
+              {
+                "label": "Recovery location",
+                "value": "Arjun's assigned locker",
+                "highlight": false
+              },
+              {
+                "label": "Condition",
+                "value": "Fresh tea stain",
+                "highlight": false
+              },
+              {
+                "label": "Collection",
+                "value": "Photographed and logged after complaint",
+                "highlight": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "E07",
+          "title": "Tea-Stained Receipt",
+          "description": "Receipt T-119 was found near the nets at 10:25 PM and delivered to Rajesh at 10:26 PM. It contains a transaction reference but no customer name; payment verification is needed.",
+          "category": "physical",
+          "source": "SUNIL",
+          "time": "10:25 PM",
+          "location": "nets",
+          "characters": [
+            "SUNIL",
+            "RAJESH"
+          ],
+          "visual": {
+            "kind": "document",
+            "header": "Preserved Receipt",
+            "fields": [
+              {
+                "label": "Order",
+                "value": "T-119",
+                "highlight": true
+              },
+              {
+                "label": "Sale time",
+                "value": "10:19 PM",
+                "highlight": false
+              },
+              {
+                "label": "Transaction reference",
+                "value": "W-7319",
+                "highlight": false
+              },
+              {
+                "label": "Found",
+                "value": "10:25 PM, nets gate",
+                "highlight": false
+              },
+              {
+                "label": "Office handover",
+                "value": "10:26 PM",
+                "highlight": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "E08",
+          "title": "Office Bag Deposit Log",
+          "description": "At 10:27 PM, after the bag disappeared from the canteen, Rajesh recorded Arjun depositing his own kit bag K-17. No release is recorded; the bag remained in secured storage. Its contents were unknown until search.",
+          "category": "register",
+          "source": "RAJESH",
+          "time": "10:27 PM",
+          "location": "office",
+          "characters": [
+            "RAJESH",
+            "ARJUN"
+          ],
+          "visual": {
+            "kind": "register",
+            "header": "Secured Bag Deposit Register",
+            "columns": [
+              "Time",
+              "Depositor",
+              "Bag tag",
+              "Status"
+            ],
+            "rows": [
+              [
+                "10:27 PM",
+                "Arjun Mehta",
+                "K-17",
+                "Deposited; no release"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "E09",
+          "title": "Two-Angle CCTV Record",
+          "description": "Synchronized canteen cameras show Arjun's face and distinctive left sleeve repair at 10:19 PM. At 10:21 PM the same repaired jacket and continuous footage show that customer lifting the red-taped bag from the counter; the face in the pickup view is partially obscured. Footage establishes presence and pickup, corroborated by jacket and recovery.",
+          "category": "cctv",
+          "source": "Academy CCTV System",
+          "time": "10:21 PM",
+          "location": "canteen",
+          "characters": [
+            "ARJUN",
+            "VIKRAM"
+          ],
+          "visual": {
+            "kind": "document",
+            "header": "CCTV Review",
+            "fields": [
+              {
+                "label": "Frame 1",
+                "value": "10:19 PM: Arjun's face visible; white repair on left sleeve",
+                "highlight": true
+              },
+              {
+                "label": "Frame 2",
+                "value": "10:21 PM: same customer lifts red-taped bag; pickup",
+                "highlight": false
+              },
+              {
+                "label": "Frame 3",
+                "value": "10:21 PM: customer leaves; bag no longer on counter",
+                "highlight": false
+              },
+              {
+                "label": "Continuity",
+                "value": "Synchronized entrance and counter views",
+                "highlight": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "E10",
+          "title": "Recovered Laptop and Cash",
+          "description": "Authorized search of secured kit bag K-17 recovered Vikram's red-taped laptop bag, laptop serial LT-2024-001 and intact marked cash envelope EQ-017. Recorded count Rs 50,000. Items and custody were documented before any confession.",
+          "category": "recovery",
+          "source": "Office search and seizure record",
+          "time": "10:55 PM",
+          "location": "office",
+          "characters": [
+            "ARJUN",
+            "VIKRAM",
+            "RAJESH"
+          ],
+          "visual": {
+            "kind": "document",
+            "header": "Recovery Inventory",
+            "fields": [
+              {
+                "label": "Storage bag",
+                "value": "K-17; deposited by Arjun",
+                "highlight": true
+              },
+              {
+                "label": "Laptop serial",
+                "value": "LT-2024-001",
+                "highlight": false
+              },
+              {
+                "label": "Original bag",
+                "value": "Black with red tape",
+                "highlight": false
+              },
+              {
+                "label": "Cash envelope",
+                "value": "EQ-017; markings and signatures match",
+                "highlight": false
+              },
+              {
+                "label": "Cash count",
+                "value": "INR 50,000",
+                "highlight": false
+              },
+              {
+                "label": "Custody",
+                "value": "Recovery photographed, witnessed and sealed",
+                "highlight": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "E11",
+          "title": "Arjun's Confession",
+          "description": "After confrontation with the independently verified evidence, Arjun admits taking the laptop and cash, changing his jacket, depositing the items in K-17 and giving a false alibi. Confession corroborates the earlier physical evidence; it is not the source of recovery.",
+          "category": "statement",
+          "source": "ARJUN",
+          "time": "11:20 PM",
+          "location": "room",
+          "characters": [
+            "ARJUN"
+          ],
+          "visual": {
+            "kind": "document",
+            "header": "Recorded Confession",
+            "fields": [
+              {
+                "label": "Admission",
+                "value": "Laptop and cash theft",
+                "highlight": true
+              },
+              {
+                "label": "False alibi",
+                "value": "Denied leaving nets",
+                "highlight": false
+              },
+              {
+                "label": "Motive",
+                "value": "Prevent reporting of incriminating chats",
+                "highlight": false
+              },
+              {
+                "label": "Recovery",
+                "value": "Already documented in E10",
+                "highlight": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "E12",
+          "title": "Threat Messages from Vikram's Phone",
+          "description": "With Vikram's consent, the investigator reviews the original conversation on his device. Arjun's account demanded deletion of saved match-related chats and threatened Vikram if he reported them. The messages need corroboration.",
+          "category": "digital",
+          "source": "VIKRAM",
+          "time": "09:52 PM",
+          "location": "station",
+          "characters": [
+            "VIKRAM",
+            "ARJUN"
+          ],
+          "visual": {
+            "kind": "chat",
+            "contact": "Arjun Mehta",
+            "subtitle": "Original conversation reviewed with consent",
+            "messages": [
+              {
+                "from": "them",
+                "text": "Jo match wali chats save ki hain, delete kar do.",
+                "time": "09:52 PM"
+              },
+              {
+                "from": "me",
+                "text": "Kal coach ko dikhaunga. Delete nahi karunga.",
+                "time": "09:54 PM"
+              },
+              {
+                "from": "them",
+                "text": "Agar report ki toh tumhe bhi phansa dunga.",
+                "time": "09:55 PM"
+              }
+            ]
+          }
+        },
+        {
+          "id": "E13",
+          "title": "Authorized Digital Examination",
+          "description": "After recovery and owner-authorized unlocking, examination of the recovered laptop documents archived original chat exports; sender account and message details match E12. An additional conversation shows Arjun acknowledging an inducement for sharing confidential team information and pressure concerning a future match. This corroborates his motive to suppress evidence; actual match-fixing remains a separate inquiry.",
+          "category": "digital",
+          "source": "Evidence Desk examination",
+          "time": "11:10 PM",
+          "location": "desk",
+          "characters": [
+            "VIKRAM",
+            "ARJUN"
+          ],
+          "visual": {
+            "kind": "document",
+            "header": "Digital Examination Summary",
+            "fields": [
+              {
+                "label": "Device",
+                "value": "LT-2024-001; owner-authorized unlock",
+                "highlight": true
+              },
+              {
+                "label": "Integrity",
+                "value": "Read-only evidence copy and recorded integrity check",
+                "highlight": false
+              },
+              {
+                "label": "Threat chat",
+                "value": "Account and message details match Vikram's phone",
+                "highlight": false
+              },
+              {
+                "label": "Additional lead",
+                "value": "Inducement for confidential team information; pressure regarding future match",
+                "highlight": false
+              },
+              {
+                "label": "Finding",
+                "value": "Supports suppression motive; match-fixing outcome not established",
+                "highlight": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "E14",
+          "title": "Maintenance Duty Register",
+          "description": "Signed joint receipt and Rajesh's independent account corroborate Sunil's office presence from 10:19 PM through 10:22 PM, reducing suspicion raised by his similar jacket. This does not replace CCTV and recovery evidence.",
+          "category": "register",
+          "source": "RAJESH",
+          "time": "10:19 PM",
+          "location": "office",
+          "characters": [
+            "RAJESH",
+            "SUNIL"
+          ],
+          "visual": {
+            "kind": "register",
+            "header": "Maintenance Duty Log",
+            "columns": [
+              "From",
+              "To",
+              "Staff",
+              "Activity"
+            ],
+            "rows": [
+              [
+                "10:19 PM",
+                "10:22 PM",
+                "Sunil Verma / Rajesh Gupta",
+                "Joint supplies receipt; signed"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "E15",
+          "title": "Verified Tea Payment",
+          "description": "Academy wallet records match T-119 and W-7319 to Arjun's registered player account at 10:19 PM. The payment link corroborates presence when combined with CCTV, but an account record alone cannot prove who physically collected tea.",
+          "category": "register",
+          "source": "Academy wallet transaction record",
+          "time": "10:19 PM",
+          "location": "canteen",
+          "characters": [
+            "ARJUN",
+            "PRIYA"
+          ],
+          "visual": {
+            "kind": "document",
+            "header": "Tea Payment Verification",
+            "fields": [
+              {
+                "label": "Transaction",
+                "value": "W-7319",
+                "highlight": true
+              },
+              {
+                "label": "Order",
+                "value": "T-119",
+                "highlight": false
+              },
+              {
+                "label": "Time",
+                "value": "10:19 PM",
+                "highlight": false
+              },
+              {
+                "label": "Registered account",
+                "value": "Arjun Mehta",
+                "highlight": false
+              },
+              {
+                "label": "Result",
+                "value": "Matched exact receipt reference",
+                "highlight": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "E16",
+          "title": "Jacket Change Witness",
+          "description": "Sunil states he saw Arjun replace his blue jacket with a grey sweatshirt at the assigned nets locker at 10:23 PM. He did not see the theft. This account corroborates inspected jacket and office deposit clothing.",
+          "category": "witness",
+          "source": "SUNIL",
+          "time": "10:23 PM",
+          "location": "nets",
+          "characters": [
+            "SUNIL",
+            "ARJUN"
+          ],
+          "visual": {
+            "kind": "document",
+            "header": "Jacket Change Statement",
+            "fields": [
+              {
+                "label": "Time",
+                "value": "10:23 PM",
+                "highlight": true
+              },
+              {
+                "label": "Person",
+                "value": "Arjun Mehta",
+                "highlight": false
+              },
+              {
+                "label": "Change",
+                "value": "Blue team jacket to grey sweatshirt",
+                "highlight": false
+              },
+              {
+                "label": "Location",
+                "value": "Assigned nets locker",
+                "highlight": false
+              }
+            ]
+          }
+        }
+      ],
+      "records": [
+        {
+          "id": "cctv",
+          "label": "Review Two-Angle CCTV",
+          "location": "canteen",
+          "evidence": "E09",
+          "showWhen": {
+            "evidence": "E04"
+          }
+        },
+        {
+          "id": "photographs",
+          "label": "Review Jacket Inspection Photographs (Nets Locker)",
+          "location": "canteen",
+          "evidence": "E06",
+          "showWhen": {
+            "allOf": [
+              {
+                "evidence": "E09"
+              },
+              {
+                "evidence": "E16"
+              }
+            ]
+          }
+        },
+        {
+          "id": "asset_records",
+          "label": "Verify Laptop Serial and Cash Advance",
+          "location": "office",
+          "evidence": "E03",
+          "showWhen": {
+            "evidence": "E01"
+          }
+        },
+        {
+          "id": "duty_register",
+          "label": "Verify Sunil's Maintenance Duty Log",
+          "location": "office",
+          "evidence": "E14",
+          "showWhen": {
+            "evidence": "E04"
+          }
+        },
+        {
+          "id": "tea_payment",
+          "label": "Verify Tea Receipt Against Wallet Record",
+          "location": "canteen",
+          "evidence": "E15",
+          "showWhen": {
+            "allOf": [
+              {
+                "evidence": "E04"
+              },
+              {
+                "evidence": "E07"
+              }
+            ]
+          }
+        },
+        {
+          "id": "office_search",
+          "label": "Authorize and Document Search of Kit Bag K-17",
+          "location": "office",
+          "evidence": "E10",
+          "showWhen": {
+            "allOf": [
+              {
+                "deduction": "D_1"
+              },
+              {
+                "deduction": "D_2"
+              },
+              {
+                "deduction": "D_3"
+              },
+              {
+                "deduction": "D_4"
+              },
+              {
+                "evidence": "E03"
+              }
+            ]
+          }
+        },
+        {
+          "id": "digital_exam",
+          "label": "Examine Recovered Laptop With Owner's Consent",
+          "location": "desk",
+          "evidence": "E13",
+          "showWhen": {
+            "allOf": [
+              {
+                "evidence": "E10"
+              },
+              {
+                "evidence": "E12"
+              }
+            ]
+          }
+        }
+      ],
+      "deductions": [
+        {
+          "id": "D_1",
+          "label": "CCTV contradicts Arjun's uninterrupted nets alibi",
+          "relation": "CONTRADICTS",
+          "requires": {
+            "allOf": [
+              {
+                "evidence": "E05"
+              },
+              {
+                "evidence": "E09"
+              }
+            ]
+          },
+          "evidence": [
+            "E05",
+            "E09"
+          ]
+        },
+        {
+          "id": "D_2",
+          "label": "CCTV, distinctive jacket and locker witness identify Arjun and corroborate the clothing change",
+          "relation": "IDENTIFIES",
+          "requires": {
+            "allOf": [
+              {
+                "evidence": "E04"
+              },
+              {
+                "evidence": "E06"
+              },
+              {
+                "evidence": "E09"
+              },
+              {
+                "evidence": "E16"
+              }
+            ]
+          },
+          "evidence": [
+            "E04",
+            "E06",
+            "E09",
+            "E16"
+          ]
+        },
+        {
+          "id": "D_3",
+          "label": "Receipt reference and wallet record corroborate Arjun's canteen visit",
+          "relation": "SUPPORTS",
+          "requires": {
+            "allOf": [
+              {
+                "evidence": "E07"
+              },
+              {
+                "evidence": "E15"
+              },
+              {
+                "evidence": "E09"
+              }
+            ]
+          },
+          "evidence": [
+            "E07",
+            "E15",
+            "E09"
+          ]
+        },
+        {
+          "id": "D_4",
+          "label": "Pickup footage and subsequent office deposit link Arjun to the suspected storage bag",
+          "relation": "SUPPORTS",
+          "requires": {
+            "allOf": [
+              {
+                "evidence": "E09"
+              },
+              {
+                "evidence": "E08"
+              },
+              {
+                "evidence": "E16"
+              }
+            ]
+          },
+          "evidence": [
+            "E09",
+            "E08",
+            "E16"
+          ]
+        },
+        {
+          "id": "D_5",
+          "label": "Verified threat and recovered digital records establish a motive to suppress evidence",
+          "relation": "ESTABLISHES_MOTIVE",
+          "requires": {
+            "allOf": [
+              {
+                "evidence": "E12"
+              },
+              {
+                "evidence": "E13"
+              }
+            ]
+          },
+          "evidence": [
+            "E12",
+            "E13"
+          ]
+        },
+        {
+          "id": "D_6",
+          "label": "Recovery matches independently verified laptop serial and cash envelope",
+          "relation": "IDENTIFIES",
+          "requires": {
+            "allOf": [
+              {
+                "evidence": "E03"
+              },
+              {
+                "evidence": "E08"
+              },
+              {
+                "evidence": "E10"
+              }
+            ]
+          },
+          "evidence": [
+            "E03",
+            "E08",
+            "E10"
+          ]
+        },
+        {
+          "id": "D_7",
+          "label": "Duty records corroborate Sunil's account; generic jacket color is not identification",
+          "relation": "SUPPORTS",
+          "requires": {
+            "allOf": [
+              {
+                "evidence": "E04"
+              },
+              {
+                "evidence": "E14"
+              },
+              {
+                "evidence": "E09"
+              }
+            ]
+          },
+          "evidence": [
+            "E04",
+            "E14",
+            "E09"
+          ]
+        }
+      ],
+      "confrontations": [
+        {
+          "allOf": [
+            {
+              "evidence": "E03"
+            },
+            {
+              "evidence": "E05"
+            },
+            {
+              "evidence": "E06"
+            },
+            {
+              "evidence": "E08"
+            },
+            {
+              "evidence": "E09"
+            },
+            {
+              "evidence": "E10"
+            },
+            {
+              "evidence": "E12"
+            },
+            {
+              "evidence": "E13"
+            },
+            {
+              "evidence": "E15"
+            },
+            {
+              "evidence": "E16"
+            },
+            {
+              "deduction": "D_1"
+            },
+            {
+              "deduction": "D_2"
+            },
+            {
+              "deduction": "D_3"
+            },
+            {
+              "deduction": "D_4"
+            },
+            {
+              "deduction": "D_5"
+            },
+            {
+              "deduction": "D_6"
+            },
+            {
+              "evidence": "E04"
+            },
+            {
+              "evidence": "E07"
+            }
+          ]
+        }
+      ],
+      "proofs": [
+        {
+          "allOf": [
+            {
+              "deduction": "D_1"
+            },
+            {
+              "deduction": "D_2"
+            },
+            {
+              "deduction": "D_3"
+            },
+            {
+              "evidence": "E09"
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "deduction": "D_4"
+            },
+            {
+              "deduction": "D_6"
+            },
+            {
+              "evidence": "E10"
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "deduction": "D_5"
+            },
+            {
+              "evidence": "E12"
+            },
+            {
+              "evidence": "E13"
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "deduction": "D_7"
+            },
+            {
+              "evidence": "E14"
+            }
+          ]
+        }
+      ],
+      "mandatoryFacts": [
+        "Arjun's claim of continuous nets practice is contradicted by synchronized canteen CCTV and the verified tea payment.",
+        "CCTV continuity, the matching repaired sleeve and Sunil's jacket-change account identify Arjun; jacket color alone does not identify anyone.",
+        "Arjun deposited kit bag K-17 at 10:27 PM, after the 10:21 PM pickup; no subsequent release was recorded.",
+        "Laptop serial LT-2024-001 and sealed envelope EQ-017 containing INR 50,000 were recovered from K-17 and matched independent records.",
+        "Verified threat messages and recovered laptop records support Arjun's motive to prevent reporting; match-fixing itself remains a separate inquiry.",
+        "Sunil's similar blue jacket is a red herring; the duty log and CCTV corroborate his account."
+      ],
+      "offences": [
+        {
+          "code": "theft",
+          "label": "Theft (laptop and cash)"
+        }
+      ],
+      "confrontationChains": [
+        {
+          "target": "ARJUN",
+          "requiredEvidence": [
+            "E03",
+            "E05",
+            "E06",
+            "E08",
+            "E09",
+            "E10",
+            "E12",
+            "E13",
+            "E15",
+            "E16",
+            "E04",
+            "E07"
+          ],
+          "deductionId": "D_2",
+          "breakdownLine": "Haan sir, laptop aur cash maine liya. Mujhe darr tha coach meri chats dekh lega. Maine jacket badli, items apne kit bag K-17 mein rakhe aur office mein jama kiya. Nets wala alibi jhootha tha."
+        }
+      ],
+      "objectives": [
+        {
+          "textHinglish": "Vikram se complaint lein aur FIR register karein.",
+          "textEnglish": "Take Vikram's complaint and register the case.",
+          "waypoint": [
+            0,
+            0.2,
+            -8.5
+          ],
+          "priority": 10
+        },
+        {
+          "textHinglish": "Priya se poochhein; Vikram ka ownership record aur threat messages verify karein.",
+          "textEnglish": "Interview Priya and obtain ownership records and threat messages.",
+          "waypoint": [
+            -7.65,
+            0,
+            -3.15
+          ],
+          "priority": 20,
+          "when": {
+            "evidence": "E01"
+          }
+        },
+        {
+          "textHinglish": "Arjun ka initial alibi record karein; CCTV footage review karein.",
+          "textEnglish": "Record Arjun's initial alibi and review CCTV.",
+          "waypoint": [
+            -8.95,
+            0,
+            -5.85
+          ],
+          "priority": 30,
+          "when": {
+            "evidence": "E04"
+          }
+        },
+        {
+          "textHinglish": "Sunil se receipt aur jacket change ki information lein; jacket aur tea payment verify karein.",
+          "textEnglish": "Interview Sunil, examine the jacket, and verify the receipt payment.",
+          "waypoint": [
+            -7.65,
+            0,
+            -3.15
+          ],
+          "priority": 40,
+          "when": {
+            "allOf": [
+              {
+                "evidence": "E05"
+              },
+              {
+                "evidence": "E09"
+              }
+            ]
+          }
+        },
+        {
+          "textHinglish": "Rajesh se K-17 deposit aur Sunil ka duty record verify karein; evidence connect karein.",
+          "textEnglish": "Verify K-17 deposit and Sunil's duty record, then make deductions.",
+          "waypoint": [
+            1.2,
+            0,
+            -8.5
+          ],
+          "priority": 50,
+          "when": {
+            "allOf": [
+              {
+                "deduction": "D_1"
+              },
+              {
+                "deduction": "D_2"
+              },
+              {
+                "deduction": "D_3"
+              }
+            ]
+          }
+        },
+        {
+          "textHinglish": "Authorized search mein laptop aur cash recover karke serial aur envelope match karein.",
+          "textEnglish": "Document authorized recovery and match the laptop serial and cash envelope.",
+          "waypoint": [
+            1.2,
+            0,
+            -8.5
+          ],
+          "priority": 60,
+          "when": {
+            "allOf": [
+              {
+                "deduction": "D_4"
+              },
+              {
+                "evidence": "E03"
+              }
+            ]
+          }
+        },
+        {
+          "textHinglish": "Owner ki permission se recovered laptop ki chat records examine karein; motive establish karein.",
+          "textEnglish": "Examine the recovered laptop with owner authorization and establish motive.",
+          "waypoint": [
+            1.2,
+            0,
+            -8.5
+          ],
+          "priority": 70,
+          "when": {
+            "allOf": [
+              {
+                "evidence": "E10"
+              },
+              {
+                "evidence": "E12"
+              }
+            ]
+          }
+        },
+        {
+          "textHinglish": "Verified evidence se Arjun ko confront karein. Sunil ke account ko bhi verify karna na bhoolein.",
+          "textEnglish": "Confront Arjun with independently verified evidence; verify Sunil's account as well.",
+          "waypoint": [
+            0,
+            0.2,
+            -8.5
+          ],
+          "priority": 80,
+          "when": {
+            "allOf": [
+              {
+                "deduction": "D_1"
+              },
+              {
+                "deduction": "D_2"
+              },
+              {
+                "deduction": "D_3"
+              },
+              {
+                "deduction": "D_4"
+              },
+              {
+                "deduction": "D_5"
+              },
+              {
+                "deduction": "D_6"
+              }
+            ]
+          }
+        },
+        {
+          "textHinglish": "Evidence summary submit karein; theft case close karein aur match-fixing lead alag inquiry ke liye forward karein.",
+          "textEnglish": "Submit the evidence summary, resolve the theft case and refer the match-fixing lead separately.",
+          "waypoint": [
+            1.2,
+            0,
+            -8.5
+          ],
+          "priority": 90,
+          "when": {
+            "allOf": [
+              {
+                "evidence": "E11"
+              },
+              {
+                "deduction": "D_7"
+              }
+            ]
+          }
+        }
+      ],
+      "briefing": [
+        {
+          "id": "B1",
+          "speaker": "Inspector",
+          "role": "Lead Investigator",
+          "text": "Vikram ka laptop aur Rs 50,000 cash gayab hai. Complaint verify karo; bina evidence kisi ko guilty mat samjho.",
+          "priority": 1
+        },
+        {
+          "id": "B2",
+          "speaker": "Inspector",
+          "role": "Lead Investigator",
+          "text": "Arjun se jhagda hua tha, lekin motive ka independent proof chahiye.",
+          "when": {
+            "evidence": "E02"
+          },
+          "priority": 2
+        },
+        {
+          "id": "B3",
+          "speaker": "Inspector",
+          "role": "Lead Investigator",
+          "text": "CCTV mein 10:19 PM par Arjun ka chehra aur 10:21 PM par matching jacket wala customer bag uthata dikha. Continuity aur jacket verify karo.",
+          "when": {
+            "evidence": "E09"
+          },
+          "priority": 3
+        },
+        {
+          "id": "B4",
+          "speaker": "Inspector",
+          "role": "Lead Investigator",
+          "text": "Alibi contradict ho raha hai. Ab office deposit, serial, cash aur motive ki independent verification karo.",
+          "when": {
+            "deduction": "D_2"
+          },
+          "priority": 4
+        },
+        {
+          "id": "B5",
+          "speaker": "Inspector",
+          "role": "Lead Investigator",
+          "text": "Laptop aur cash recover ho gaye. Verified chats motive explain karti hain; match-fixing allegations ko separately investigate karna hai.",
+          "when": {
+            "allOf": [
+              {
+                "deduction": "D_5"
+              },
+              {
+                "deduction": "D_6"
+              }
+            ]
+          },
+          "priority": 5
+        }
+      ],
+      "truth": {
+        "culprit": "ARJUN",
+        "victim": "VIKRAM",
+        "victims": [
+          "VIKRAM"
+        ],
+        "serial": "LT-2024-001",
+        "reconstruction": "At 9:52 PM Arjun demanded deletion of sensitive match-related messages. At 10:05 PM Vikram left his red-taped bag at the canteen counter; Priya last saw it there at 10:12 PM. At 10:15 PM Arjun argued with Vikram near the nets. Sunil was in the office with Rajesh from 10:19 to 10:22 PM despite owning a similar blue jacket. Arjun bought tea using his registered academy wallet at 10:19 PM. Continuous synchronized CCTV captured Arjun's face and repaired sleeve, then showed the same customer picking up Vikram's bag at 10:21 PM. Priya was in the kitchen from 10:20 to 10:24 PM. At 10:23 PM Sunil witnessed Arjun switch from the repaired blue jacket to a grey sweatshirt at his locker. Arjun discarded the tea receipt and placed Vikram's laptop bag and cash envelope inside his own kit bag K-17 before depositing it with Rajesh at 10:27 PM. Sunil discovered the receipt at 10:25 PM and handed it to Rajesh at 10:26 PM. Vikram noticed the loss at 10:28 PM and reported it. The investigator disproved the alibi, verified the receipt and jacket, and documented recovery of both the laptop LT-2024-001 and intact INR 50,000 envelope EQ-017 from K-17. Owner-authorized examination corroborated the threat messages and Arjun's motive to conceal his compromising chats before Vikram could report them. Arjun confessed only after these facts were established. The cash was an independently documented academy equipment advance, not proven match-fixing money. The theft is resolved; possible match manipulation is referred for separate investigation rather than declared proven."
+      },
+      "hints": [
+        {
+          "text": "Priya se exact order number aur last-seen time poochhein. Blue jacket ka color akela identity nahi batata.",
+          "alternatives": [
+            {
+              "when": {
+                "evidence": "E04"
+              },
+              "text": "CCTV ke dono views compare karein; 10:19 PM presence aur 10:21 PM pickup ko link karein."
+            }
+          ]
+        },
+        {
+          "text": "Arjun ka initial alibi pehle record karein, phir evidence se challenge karein.",
+          "alternatives": [
+            {
+              "when": {
+                "deduction": "D_1"
+              },
+              "text": "Sunil se locker aur discarded receipt ke baare mein poochhein."
+            }
+          ]
+        },
+        {
+          "text": "Receipt T-119 aur W-7319 ka payment record compare karein; patched sleeve aur locker witness ko connect karein.",
+          "alternatives": [
+            {
+              "when": {
+                "deduction": "D_2"
+              },
+              "text": "Rajesh ke office register mein 10:27 PM K-17 deposit aur release status dekhein."
+            }
+          ]
+        },
+        {
+          "text": "Sunil ke paas bhi blue jacket hai; duty register aur CCTV se uske account ko test karein.",
+          "alternatives": [
+            {
+              "when": {
+                "evidence": "E14"
+              },
+              "text": "Sunil ki office presence ko CCTV pickup ke saath compare karein."
+            }
+          ]
+        },
+        {
+          "text": "Bag search se pehle original ownership aur cash advance record verify karein.",
+          "alternatives": [
+            {
+              "when": {
+                "evidence": "E10"
+              },
+              "text": "Recovered serial aur sealed envelope ko original records se match karein; owner ki permission se laptop examine karein."
+            }
+          ]
+        },
+        {
+          "text": "Vikram ke phone ki threat chat ko recovered laptop ke original records se corroborate karein.",
+          "alternatives": [
+            {
+              "when": {
+                "deduction": "D_5"
+              },
+              "text": "Ab independently verified recovery, identity aur motive ke saath Arjun ko confront karein."
+            }
+          ]
+        }
+      ],
+      "mechanics": {
+        "cctvRecord": "cctv",
+        "cctvEvidence": "E09",
+        "pickupFrame": 2,
+        "photoRecord": "photographs",
+        "photoEvidence": "E06",
+        "recoveryEvidence": "E10",
+        "invoiceEvidence": "E01",
+        "verifiedEvidence": "E03",
+        "searchLocation": "office",
+        "challengeCharacter": "ARJUN",
+        "challengeDeduction": "D_2",
+        "confessionEvidence": "E11",
+        "confessionQuestion": "Q_A3",
+        "challengeObservation": "challenged-alibi",
+        "recoveryTarget": "ARJUN",
+        "crimeCode": "theft",
+        "optionalScores": []
+      },
+      "tours": [
+        {
+          "id": "tour_canteen",
+          "label": "Canteen Investigation",
+          "guide": "PRIYA",
+          "scene": "academy",
+          "triggerKeywords": [
+            "canteen",
+            "priya",
+            "tea"
+          ],
+          "stops": [
+            {
+              "position": [
+                -5.15,
+                0,
+                -2
+              ],
+              "lookAt": [
+                -7.65,
+                0,
+                -3.15
+              ],
+              "line": "Canteen ka main entrance yahan hai sir. Blue jacket bahut players aur staff ke paas hai.",
+              "durationSec": 5
+            },
+            {
+              "position": [
+                -7.65,
+                0,
+                -3.15
+              ],
+              "lookAt": [
+                -8.95,
+                0,
+                -5.85
+              ],
+              "line": "10:12 PM par yahi counter par Vikram ka red tape wala bag tha. 10:20 se 10:24 PM tak main kitchen mein thi.",
+              "durationSec": 6,
+              "observation": "Red-taped bag was last seen by Priya on the counter."
+            },
+            {
+              "position": [
+                -8.95,
+                0,
+                -5.85
+              ],
+              "lookAt": [
+                -3.95,
+                0,
+                -1.35
+              ],
+              "line": "CCTV monitor yahan hai. Entrance aur counter view mein 10:19 aur 10:21 PM ko compare kijiye.",
+              "durationSec": 6,
+              "requestRecord": "cctv"
+            }
+          ]
+        }
+      ]
+    },
+    "audit": {
+      "errors": [],
+      "warnings": []
+    },
+    "createdBy": "admin@khoj.local (JSON upload)",
+    "createdAt": "2026-12-28T13:15:32.793Z",
+    "updatedAt": "2026-12-28T13:15:38.728Z",
+    "publishedAt": "2026-12-28T13:15:38.728Z"
+  },
+  {
+    "id": "KHOJ-003",
+    "status": "published",
+    "prompt": "Blueprint demo: Rich Society Flat + Pine Forest + Gaon Village",
+    "caseDef": {
+      "id": "KHOJ-003",
+      "schemaVersion": 1,
+      "version": "1.0.0",
+      "title": "The Pine Ridge Murder",
+      "hindiTitle": "पाइन रिज हत्याकांड",
+      "description": "A wealthy heir vanishes from his society flat before a body marker turns up on a foggy forest trail.",
+      "location": "Dehradun Society, Pine Forest & Gaon",
+      "difficulty": "Medium",
+      "duration": "35-45 mins",
+      "complaint": "Sir, mere bete Aman ki body Pine Forest mein mili hai — raat ko woh hamare society flat mein akela tha.",
+      "worldBlueprint": {
+        "locations": [
+          {
+            "id": "forest",
+            "name": "Pine Forest Clearing",
+            "blueprint": "forest",
+            "atmosphere": "fog_forest",
+            "subtitle": "PINE FOREST",
+            "description": "Foggy reserve forest trail where the body and tyre marks were found.",
+            "props": [
+              {
+                "id": "forest-body",
+                "label": "Victim Crime Marker",
+                "asset": "body_outline",
+                "zone": "clearing",
+                "observation": "found-forest-body",
+                "revealsEvidence": "E01"
+              },
+              {
+                "id": "forest-tyres",
+                "label": "Fresh Muddy Tyre Marks",
+                "asset": "tyre_marks",
+                "zone": "trail",
+                "observation": "found-tyre-marks",
+                "revealsEvidence": "E02"
+              },
+              {
+                "id": "forest-blood",
+                "label": "Blood Trail in Clearing",
+                "asset": "blood_marks",
+                "zone": "clearing",
+                "observation": "found-forest-blood"
+              }
+            ]
+          },
+          {
+            "id": "society_flat",
+            "name": "Kapoor Society Flat",
+            "blueprint": "society_flat",
+            "atmosphere": "rain_dusk",
+            "subtitle": "SOCIETY FLAT",
+            "description": "Luxury family apartment with living room, bedrooms and modular kitchen.",
+            "props": [
+              {
+                "id": "flat-vase",
+                "label": "Broken Ceramic Vase",
+                "asset": "broken_vase",
+                "zone": "living",
+                "observation": "saw-broken-vase",
+                "revealsEvidence": "E03"
+              },
+              {
+                "id": "flat-blood",
+                "label": "Blood Marks on Rug",
+                "asset": "blood_marks",
+                "zone": "living",
+                "observation": "saw-flat-blood"
+              },
+              {
+                "id": "flat-photo",
+                "label": "Family Photo Frame",
+                "asset": "family_photo",
+                "zone": "living",
+                "observation": "saw-family-photo"
+              }
+            ]
+          },
+          {
+            "id": "village",
+            "name": "Raju's Village House",
+            "blueprint": "village",
+            "atmosphere": "warm_evening",
+            "subtitle": "GAON HOUSE",
+            "description": "Small village house with courtyard and parked sedan car.",
+            "props": [
+              {
+                "id": "raju-car",
+                "label": "Raju's Parked Sedan",
+                "asset": "car_sedan",
+                "zone": "parking",
+                "observation": "inspected-raju-car"
+              },
+              {
+                "id": "car-cloth",
+                "label": "Bloodstained Cloth",
+                "asset": "car_blood_cloth",
+                "zone": "parking",
+                "observation": "found-blood-cloth",
+                "revealsEvidence": "E04"
+              }
+            ]
+          }
+        ]
+      },
+      "locations": [
+        {
+          "id": "station",
+          "name": "Police Station",
+          "description": "Investigation HQ"
+        },
+        {
+          "id": "forest",
+          "name": "Pine Forest Clearing",
+          "description": "Body & tyre marks"
+        },
+        {
+          "id": "society_flat",
+          "name": "Kapoor Society Flat",
+          "description": "Rich family home"
+        },
+        {
+          "id": "village",
+          "name": "Raju's Village House",
+          "description": "Driver home & car"
+        },
+        {
+          "id": "desk",
+          "name": "Forensic Desk",
+          "description": "Verification & report"
+        }
+      ],
+      "persons": [
+        {
+          "id": "SUNITA",
+          "name": "Sunita Kapoor",
+          "role": "Mother / Complainant",
+          "startsKnown": true,
+          "homeLocation": "society_flat",
+          "location": "society_flat",
+          "aiFacts": [
+            "Aman was home alone last night.",
+            "Family driver Raju took the white sedan late at night."
+          ],
+          "questions": [
+            {
+              "id": "q_complaint",
+              "label": "Kal raat flat mein kya hua?",
+              "answer": "Main shaadi mein gayi thi sir. Subah broken vase aur blood marks mile.",
+              "evidence": "E05",
+              "revealPeople": [
+                "RAJU"
+              ]
+            },
+            {
+              "id": "q_driver",
+              "label": "Raju ke baare mein batayein?",
+              "answer": "Raju hamara driver hai, woh gaon mein rehta hai aur gaadi uske paas hi thi.",
+              "evidence": "E06",
+              "revealPeople": [
+                "RAJU"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RAJU",
+          "name": "Raju Verma",
+          "role": "Family Driver / Suspect",
+          "startsKnown": false,
+          "homeLocation": "village",
+          "location": "village",
+          "aiFacts": [
+            "I live in the village.",
+            "I drove the sedan last night for an errand."
+          ],
+          "questions": [
+            {
+              "id": "q_alibi",
+              "label": "Kal raat aap kahan the?",
+              "answer": "Main seedha gaon chala gaya tha sir, forest ki taraf kabhi nahi gaya."
+            },
+            {
+              "id": "q_confess",
+              "label": "Bloodstained cloth aur tyre marks kaise mile?",
+              "answer": "Mujhse jhagda ho gaya tha sir… vase toot gaya. Dar kar main unhe forest trail par chhod aaya. Main aapko spot dikha deta hoon.",
+              "evidence": "E08",
+              "requires": {
+                "deduction": "D_CONFRONT"
+              }
+            }
+          ]
+        },
+        {
+          "id": "RANGER",
+          "name": "Harish Negi",
+          "role": "Forest Guard / Witness",
+          "startsKnown": false,
+          "homeLocation": "forest",
+          "location": "forest",
+          "aiFacts": [
+            "Saw sedan headlights entering Trail 4 after midnight."
+          ],
+          "questions": [
+            {
+              "id": "q_sight",
+              "label": "Raat ko koi gaadi dekhi?",
+              "answer": "Ji sir, 12:30 AM par ek white sedan trail ke andar gayi thi.",
+              "evidence": "E07",
+              "revealPeople": [
+                "RAJU"
+              ]
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E01",
+          "title": "Forest Body Marker",
+          "description": "Victim identified as Aman Kapoor, blunt trauma consistent with ceramic shards.",
+          "category": "forensic",
+          "source": "forest",
+          "location": "forest",
+          "characters": [
+            "SUNITA"
+          ]
+        },
+        {
+          "id": "E02",
+          "title": "Muddy Tyre Marks",
+          "description": "Wide sedan tyre pattern leading into clearing matches family car.",
+          "category": "physical",
+          "source": "forest",
+          "location": "forest",
+          "characters": [
+            "RAJU"
+          ]
+        },
+        {
+          "id": "E03",
+          "title": "Broken Ceramic Vase",
+          "description": "Shattered vase beside blood marks inside Kapoor living room.",
+          "category": "physical",
+          "source": "society_flat",
+          "location": "society_flat",
+          "characters": [
+            "SUNITA"
+          ]
+        },
+        {
+          "id": "E04",
+          "title": "Bloodstained Cloth",
+          "description": "Cloth found inside Raju's parked sedan at his village house.",
+          "category": "forensic",
+          "source": "village",
+          "location": "village",
+          "characters": [
+            "RAJU"
+          ]
+        },
+        {
+          "id": "E05",
+          "title": "Mother's Statement",
+          "description": "Sunita confirms Aman was alone at the flat and returns to find struggle signs.",
+          "category": "statement",
+          "source": "SUNITA",
+          "location": "society_flat",
+          "characters": [
+            "SUNITA"
+          ]
+        },
+        {
+          "id": "E06",
+          "title": "Driver Identity & Vehicle",
+          "description": "Raju had sole access to the family sedan and lives in the village.",
+          "category": "statement",
+          "source": "SUNITA",
+          "location": "society_flat",
+          "characters": [
+            "RAJU"
+          ]
+        },
+        {
+          "id": "E07",
+          "title": "Forest Guard Sighting",
+          "description": "White sedan entered Trail 4 around 12:30 AM.",
+          "category": "statement",
+          "source": "RANGER",
+          "location": "forest",
+          "characters": [
+            "RANGER",
+            "RAJU"
+          ]
+        },
+        {
+          "id": "E08",
+          "title": "Raju's Confession",
+          "description": "Raju admits the altercation in the flat and dumping the body in Pine Forest.",
+          "category": "statement",
+          "source": "RAJU",
+          "location": "village",
+          "characters": [
+            "RAJU"
+          ]
+        },
+        {
+          "id": "E09",
+          "title": "Vehicle Logbook",
+          "description": "Entry log matching sedan exit at 12:05 AM.",
+          "category": "document",
+          "source": "record",
+          "location": "society_flat",
+          "characters": [
+            "RAJU"
+          ]
+        },
+        {
+          "id": "E10",
+          "title": "Forensic Match Tag",
+          "description": "Lab tag matching sedan cloth & vase blood sample (ID: PR-8821).",
+          "category": "forensic",
+          "source": "desk",
+          "location": "desk",
+          "characters": [
+            "RAJU"
+          ]
+        },
+        {
+          "id": "E11",
+          "title": "Flat Gate Photo",
+          "description": "Gate photo confirming white sedan leaving society.",
+          "category": "photo",
+          "source": "record",
+          "location": "society_flat",
+          "characters": [
+            "RAJU"
+          ]
+        }
+      ],
+      "records": [
+        {
+          "id": "cctv",
+          "label": "Society Gate CCTV",
+          "location": "society_flat",
+          "evidence": "E09"
+        },
+        {
+          "id": "photographs",
+          "label": "Society Gate Photos",
+          "location": "society_flat",
+          "evidence": "E11"
+        }
+      ],
+      "deductions": [
+        {
+          "id": "D_SCENE",
+          "label": "Struggle happened inside flat",
+          "relation": "Broken vase & blood confirm assault at flat",
+          "requires": {
+            "allOf": [
+              {
+                "evidence": "E03"
+              },
+              {
+                "evidence": "E01"
+              }
+            ]
+          },
+          "evidence": [
+            "E03",
+            "E01"
+          ]
+        },
+        {
+          "id": "D_CONFRONT",
+          "label": "Raju used sedan to dump body",
+          "relation": "Tyre marks + car cloth tie Raju to forest",
+          "requires": {
+            "allOf": [
+              {
+                "evidence": "E02"
+              },
+              {
+                "evidence": "E04"
+              }
+            ]
+          },
+          "evidence": [
+            "E02",
+            "E04"
+          ]
+        }
+      ],
+      "confrontations": [
+        {
+          "allOf": [
+            {
+              "evidence": "E02"
+            },
+            {
+              "evidence": "E04"
+            }
+          ]
+        }
+      ],
+      "proofs": [
+        {
+          "allOf": [
+            {
+              "evidence": "E01"
+            },
+            {
+              "evidence": "E02"
+            },
+            {
+              "evidence": "E03"
+            },
+            {
+              "evidence": "E04"
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "evidence": "E02"
+            },
+            {
+              "evidence": "E04"
+            },
+            {
+              "evidence": "E07"
+            },
+            {
+              "evidence": "E08"
+            }
+          ]
+        }
+      ],
+      "mandatoryFacts": [
+        "Victim Aman was home alone in the society flat",
+        "Struggle with broken vase occurred inside society flat",
+        "Muddy sedan tyre marks lead into Pine Forest Trail 4",
+        "Bloodstained cloth recovered from driver Raju's sedan"
+      ],
+      "truth": {
+        "culprit": "RAJU",
+        "victim": "SUNITA",
+        "victims": [
+          "AMAN"
+        ],
+        "serial": "PR-8821",
+        "reconstruction": "After an argument in Kapoor's society flat, Raju struck Aman (breaking the vase), wiped blood with a cloth, drove the sedan to Pine Forest Trail 4, and returned to his village home."
+      },
+      "offences": [
+        {
+          "code": "murder",
+          "label": "Culpable Homicide / Murder"
+        }
+      ],
+      "confrontationChains": [
+        {
+          "target": "RAJU",
+          "requiredEvidence": [
+            "E02",
+            "E04"
+          ],
+          "deductionId": "D_CONFRONT",
+          "breakdownLine": "Raju टूट gaya — confess karke forest spot dikhane ko taiyaar hai."
+        }
+      ],
+      "objectives": [
+        {
+          "priority": 10,
+          "textHinglish": "Police Jeep (M) se Pine Forest ya Kapoor Society Flat jayein.",
+          "textEnglish": "Take the Police Jeep (M) to Pine Forest or Kapoor Society Flat."
+        },
+        {
+          "when": {
+            "allOf": [
+              {
+                "evidence": "E02"
+              },
+              {
+                "evidence": "E04"
+              }
+            ]
+          },
+          "priority": 40,
+          "textHinglish": "Raju ko Gaon House mein confront karein aur Final Report file karein.",
+          "textEnglish": "Confront Raju at his village house and submit the Final Report."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Visit Pine Forest for body & tyre marks, Society Flat for broken vase, and Gaon House for Raju's car."
+        }
+      ],
+      "mechanics": {
+        "cctvRecord": "cctv",
+        "cctvEvidence": "E09",
+        "pickupFrame": 1,
+        "photoRecord": "photographs",
+        "photoEvidence": "E11",
+        "recoveryEvidence": "E04",
+        "invoiceEvidence": "E05",
+        "verifiedEvidence": "E10",
+        "searchLocation": "village",
+        "challengeCharacter": "RAJU",
+        "challengeDeduction": "D_CONFRONT",
+        "confessionEvidence": "E08",
+        "confessionQuestion": "q_confess",
+        "challengeObservation": "challenged-alibi",
+        "recoveryTarget": "RAJU",
+        "crimeCode": "murder",
+        "optionalScores": []
+      },
+      "tours": [
+        {
+          "id": "tour_forest_body",
+          "guide": "RAJU",
+          "scene": "forest",
+          "label": "Forest Dumping Spot Walkthrough",
+          "triggerKeywords": [
+            "spot dikhao",
+            "forest walkthrough",
+            "kahan chhoda"
+          ],
+          "stops": [
+            {
+              "position": [
+                0,
+                0,
+                4
+              ],
+              "lookAt": [
+                0,
+                0,
+                0.2
+              ],
+              "line": "Raat ko maine yahin mud trail se gaadi andar li thi.",
+              "durationSec": 4
+            },
+            {
+              "position": [
+                0.4,
+                0,
+                -2.5
+              ],
+              "lookAt": [
+                0.4,
+                0,
+                -5.4
+              ],
+              "line": "Yahan clearing mein maine Aman ko chhoda tha sir.",
+              "durationSec": 5,
+              "observation": "raju-showed-forest-spot"
+            }
+          ]
+        }
+      ]
+    },
+    "audit": {
+      "errors": [],
+      "warnings": [],
+      "designer": {
+        "usesBlueprintEngine": true,
+        "sceneCount": 3,
+        "scenes": [
+          {
+            "id": "forest",
+            "name": "Pine Forest Clearing",
+            "blueprint": "forest",
+            "propCount": 3,
+            "npcCount": 1
+          },
+          {
+            "id": "society_flat",
+            "name": "Kapoor Society Flat",
+            "blueprint": "society_flat",
+            "propCount": 3,
+            "npcCount": 1
+          },
+          {
+            "id": "village",
+            "name": "Raju's Village House",
+            "blueprint": "village",
+            "propCount": 2,
+            "npcCount": 1
+          }
+        ],
+        "characters": [
+          {
+            "id": "SUNITA",
+            "name": "Sunita Kapoor",
+            "homeLocation": "society_flat",
+            "initialLocation": "society_flat"
+          },
+          {
+            "id": "RAJU",
+            "name": "Raju Verma",
+            "homeLocation": "village",
+            "initialLocation": "village"
+          },
+          {
+            "id": "RANGER",
+            "name": "Harish Negi",
+            "homeLocation": "forest",
+            "initialLocation": "forest"
+          }
+        ],
+        "missingAssets": [],
+        "unreachableTargets": [],
+        "walkthroughs": [
+          {
+            "id": "tour_forest_body",
+            "guide": "RAJU",
+            "scene": "forest",
+            "label": "Forest Dumping Spot Walkthrough",
+            "stops": 2
+          }
+        ],
+        "warnings": [],
+        "errors": []
+      }
+    },
+    "createdBy": "Case Designer Blueprint",
+    "createdAt": "2026-12-28T18:27:09.999Z",
+    "updatedAt": "2026-12-28T18:27:09.999Z",
+    "publishedAt": "2026-12-28T18:27:09.999Z"
+  },
+  {
+    "id": "KHOJ-004",
+    "status": "published",
+    "prompt": "Blueprint demo: Shanti Chawl + Simple Family Home",
+    "caseDef": {
+      "id": "KHOJ-004",
+      "schemaVersion": 1,
+      "version": "1.0.0",
+      "title": "The Shanti Chawl Disappearance",
+      "hindiTitle": "शांति चॉल गुमशुदगी",
+      "description": "A tenant vanishes overnight from a crowded chawl corridor leaving behind a note and a locked bag.",
+      "location": "Shanti Chawl & Family Home",
+      "difficulty": "Easy",
+      "duration": "25-35 mins",
+      "complaint": "Sir, Room 101 ke Meera raat se gayab hai — uska phone aur chai cup corridor mein pada tha.",
+      "worldBlueprint": {
+        "locations": [
+          {
+            "id": "chawl",
+            "name": "Shanti Chawl Corridor",
+            "blueprint": "chawl",
+            "atmosphere": "rain_dusk",
+            "subtitle": "SHANTI CHAWL",
+            "description": "Shared corridor with three tenements, benches and hand pump.",
+            "props": [
+              {
+                "id": "chawl-note",
+                "label": "Torn Handwritten Note",
+                "asset": "note_paper",
+                "zone": "room",
+                "observation": "found-note",
+                "revealsEvidence": "E01"
+              },
+              {
+                "id": "chawl-chai",
+                "label": "Spilled Chai Cup",
+                "asset": "chai_stain",
+                "zone": "corridor",
+                "observation": "found-chai"
+              },
+              {
+                "id": "chawl-phone",
+                "label": "Cracked Phone",
+                "asset": "phone_prop",
+                "zone": "corridor",
+                "observation": "found-phone",
+                "revealsEvidence": "E02"
+              }
+            ]
+          },
+          {
+            "id": "simple_home",
+            "name": "Suresh's Family Home",
+            "blueprint": "simple_home",
+            "atmosphere": "warm_evening",
+            "subtitle": "SIMPLE HOME",
+            "description": "Modest family house where a packed duffel bag was hidden.",
+            "props": [
+              {
+                "id": "home-bag",
+                "label": "Packed Duffel Bag",
+                "asset": "cricket_bag",
+                "zone": "room",
+                "observation": "found-bag",
+                "revealsEvidence": "E03"
+              },
+              {
+                "id": "home-register",
+                "label": "Debt Ledger",
+                "asset": "register_book",
+                "zone": "bedroom",
+                "observation": "found-ledger"
+              }
+            ]
+          }
+        ]
+      },
+      "locations": [
+        {
+          "id": "station",
+          "name": "Police Station",
+          "description": "HQ"
+        },
+        {
+          "id": "chawl",
+          "name": "Shanti Chawl Corridor",
+          "description": "Shared rooms & corridor"
+        },
+        {
+          "id": "simple_home",
+          "name": "Suresh's Family Home",
+          "description": "Suspect house"
+        },
+        {
+          "id": "desk",
+          "name": "Evidence Desk",
+          "description": "Verification"
+        }
+      ],
+      "persons": [
+        {
+          "id": "KIRAN",
+          "name": "Kiran Patil",
+          "role": "Neighbour / Complainant",
+          "startsKnown": true,
+          "homeLocation": "chawl",
+          "location": "chawl",
+          "aiFacts": [
+            "Meera argued with Suresh about unpaid rent ledger."
+          ],
+          "questions": [
+            {
+              "id": "q_k1",
+              "label": "Aakhiri baar Meera kab dikhi?",
+              "answer": "Raat 9 baje Suresh Room 101 ke bahar khada tha.",
+              "evidence": "E04",
+              "revealPeople": [
+                "SURESH"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SURESH",
+          "name": "Suresh Joshi",
+          "role": "Broker / Suspect",
+          "startsKnown": false,
+          "homeLocation": "simple_home",
+          "location": "simple_home",
+          "aiFacts": [
+            "I run a small rental brokerage from my home."
+          ],
+          "questions": [
+            {
+              "id": "q_s1",
+              "label": "Bag aapke ghar mein kaise aaya?",
+              "answer": "Maine darr kar uska bag rakh liya aur usse station ke paas bhej diya sir — woh zinda hai!",
+              "evidence": "E06",
+              "requires": {
+                "deduction": "D_BAG"
+              }
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E01",
+          "title": "Torn Note",
+          "description": "Mentions urgent meeting with broker Suresh at 9:30 PM.",
+          "category": "document",
+          "source": "chawl",
+          "location": "chawl",
+          "characters": [
+            "SURESH"
+          ]
+        },
+        {
+          "id": "E02",
+          "title": "Cracked Phone",
+          "description": "Last call from Suresh's landline at 9:22 PM.",
+          "category": "digital",
+          "source": "chawl",
+          "location": "chawl",
+          "characters": [
+            "SURESH"
+          ]
+        },
+        {
+          "id": "E03",
+          "title": "Meera's Duffel Bag",
+          "description": "Recovered inside Suresh's living room with ID tag SC-402.",
+          "category": "physical",
+          "source": "simple_home",
+          "location": "simple_home",
+          "characters": [
+            "SURESH"
+          ]
+        },
+        {
+          "id": "E04",
+          "title": "Neighbour Statement",
+          "description": "Kiran saw Suresh outside Room 101 at 9 PM.",
+          "category": "statement",
+          "source": "KIRAN",
+          "location": "chawl",
+          "characters": [
+            "KIRAN",
+            "SURESH"
+          ]
+        },
+        {
+          "id": "E05",
+          "title": "Chawl Gate Log",
+          "description": "Exit entry showing Suresh carrying a large bag.",
+          "category": "document",
+          "source": "record",
+          "location": "chawl",
+          "characters": [
+            "SURESH"
+          ]
+        },
+        {
+          "id": "E06",
+          "title": "Suresh's Admission",
+          "description": "Admits hiding Meera's bag and pressuring her to leave.",
+          "category": "statement",
+          "source": "SURESH",
+          "location": "simple_home",
+          "characters": [
+            "SURESH"
+          ]
+        },
+        {
+          "id": "E07",
+          "title": "ID Verification",
+          "description": "Matches Meera's ID tag SC-402.",
+          "category": "forensic",
+          "source": "desk",
+          "location": "desk",
+          "characters": [
+            "SURESH"
+          ]
+        },
+        {
+          "id": "E08",
+          "title": "Corridor Photo",
+          "description": "Photo confirming Suresh carried the duffel bag.",
+          "category": "photo",
+          "source": "record",
+          "location": "chawl",
+          "characters": [
+            "SURESH"
+          ]
+        }
+      ],
+      "records": [
+        {
+          "id": "cctv",
+          "label": "Chawl Entry Log",
+          "location": "chawl",
+          "evidence": "E05"
+        },
+        {
+          "id": "photographs",
+          "label": "Corridor Photos",
+          "location": "chawl",
+          "evidence": "E08"
+        }
+      ],
+      "deductions": [
+        {
+          "id": "D_BAG",
+          "label": "Suresh moved Meera's bag",
+          "relation": "Note + phone + bag link Suresh directly",
+          "requires": {
+            "allOf": [
+              {
+                "evidence": "E01"
+              },
+              {
+                "evidence": "E03"
+              }
+            ]
+          },
+          "evidence": [
+            "E01",
+            "E03"
+          ]
+        }
+      ],
+      "confrontations": [
+        {
+          "allOf": [
+            {
+              "evidence": "E01"
+            },
+            {
+              "evidence": "E03"
+            }
+          ]
+        }
+      ],
+      "proofs": [
+        {
+          "allOf": [
+            {
+              "evidence": "E01"
+            },
+            {
+              "evidence": "E02"
+            },
+            {
+              "evidence": "E03"
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "evidence": "E03"
+            },
+            {
+              "evidence": "E04"
+            },
+            {
+              "evidence": "E06"
+            }
+          ]
+        }
+      ],
+      "mandatoryFacts": [
+        "Meera vanished overnight from Room 101 in Shanti Chawl",
+        "Torn note confirms 9:30 PM meeting with broker Suresh",
+        "Cracked phone shows last call from Suresh at 9:22 PM",
+        "Meera's duffel bag was recovered inside Suresh's home"
+      ],
+      "truth": {
+        "culprit": "SURESH",
+        "victim": "KIRAN",
+        "victims": [
+          "MEERA"
+        ],
+        "serial": "SC-402",
+        "reconstruction": "Suresh pressured Meera over debt, seized her duffel bag and hid it at his family home."
+      },
+      "offences": [
+        {
+          "code": "missing_person",
+          "label": "Wrongful Confinement / Missing Person"
+        }
+      ],
+      "objectives": [
+        {
+          "priority": 10,
+          "textHinglish": "Police Jeep (M) se Shanti Chawl Corridor aur Suresh ke ghar jayein.",
+          "textEnglish": "Visit Shanti Chawl Corridor and Suresh's home via Police Jeep (M)."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Inspect the torn note and phone in Shanti Chawl, then check the bag at Suresh's home."
+        }
+      ],
+      "mechanics": {
+        "cctvRecord": "cctv",
+        "cctvEvidence": "E05",
+        "pickupFrame": 1,
+        "photoRecord": "photographs",
+        "photoEvidence": "E08",
+        "recoveryEvidence": "E03",
+        "invoiceEvidence": "E04",
+        "verifiedEvidence": "E07",
+        "searchLocation": "simple_home",
+        "challengeCharacter": "SURESH",
+        "challengeDeduction": "D_BAG",
+        "confessionEvidence": "E06",
+        "confessionQuestion": "q_s1",
+        "challengeObservation": "challenged-alibi",
+        "recoveryTarget": "SURESH",
+        "crimeCode": "missing_person",
+        "optionalScores": []
+      }
+    },
+    "audit": {
+      "errors": [],
+      "warnings": [
+        "Missing confrontationChains[]"
+      ],
+      "designer": {
+        "usesBlueprintEngine": true,
+        "sceneCount": 2,
+        "scenes": [
+          {
+            "id": "chawl",
+            "name": "Shanti Chawl Corridor",
+            "blueprint": "chawl",
+            "propCount": 3,
+            "npcCount": 1
+          },
+          {
+            "id": "simple_home",
+            "name": "Suresh's Family Home",
+            "blueprint": "simple_home",
+            "propCount": 2,
+            "npcCount": 1
+          }
+        ],
+        "characters": [
+          {
+            "id": "KIRAN",
+            "name": "Kiran Patil",
+            "homeLocation": "chawl",
+            "initialLocation": "chawl"
+          },
+          {
+            "id": "SURESH",
+            "name": "Suresh Joshi",
+            "homeLocation": "simple_home",
+            "initialLocation": "simple_home"
+          }
+        ],
+        "missingAssets": [],
+        "unreachableTargets": [],
+        "walkthroughs": [],
+        "warnings": [],
+        "errors": []
+      }
+    },
+    "createdBy": "Case Designer Blueprint",
+    "createdAt": "2026-12-28T18:27:09.999Z",
+    "updatedAt": "2026-12-28T18:27:09.999Z",
+    "publishedAt": "2026-12-28T18:27:09.999Z"
+  }
+]

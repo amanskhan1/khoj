@@ -1,0 +1,239 @@
+{
+  "id": "KHOJ-003",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "title": "The Pine Ridge Murder",
+  "hindiTitle": "पाइन रिज हत्याकांड",
+  "description": "A wealthy heir vanishes from his society flat before a body marker turns up on a foggy forest trail.",
+  "location": "Dehradun Society, Pine Forest & Gaon",
+  "difficulty": "Medium",
+  "duration": "35-45 mins",
+  "complaint": "Sir, mere bete Aman ki body Pine Forest mein mili hai — raat ko woh hamare society flat mein akela tha.",
+  "worldBlueprint": {
+    "locations": [
+      {
+        "id": "forest",
+        "name": "Pine Forest Clearing",
+        "blueprint": "forest",
+        "atmosphere": "fog_forest",
+        "subtitle": "PINE FOREST",
+        "description": "Foggy reserve forest trail where the body and tyre marks were found.",
+        "props": [
+          {
+            "id": "forest-body",
+            "label": "Victim Crime Marker",
+            "asset": "body_outline",
+            "zone": "clearing",
+            "observation": "found-forest-body",
+            "revealsEvidence": "E01"
+          },
+          {
+            "id": "forest-tyres",
+            "label": "Fresh Muddy Tyre Marks",
+            "asset": "tyre_marks",
+            "zone": "trail",
+            "observation": "found-tyre-marks",
+            "revealsEvidence": "E02"
+          },
+          {
+            "id": "forest-blood",
+            "label": "Blood Trail in Clearing",
+            "asset": "blood_marks",
+            "zone": "clearing",
+            "observation": "found-forest-blood"
+          }
+        ]
+      },
+      {
+        "id": "society_flat",
+        "name": "Kapoor Society Flat",
+        "blueprint": "society_flat",
+        "atmosphere": "rain_dusk",
+        "subtitle": "SOCIETY FLAT",
+        "description": "Luxury family apartment with living room, bedrooms and modular kitchen.",
+        "props": [
+          {
+            "id": "flat-vase",
+            "label": "Broken Ceramic Vase",
+            "asset": "broken_vase",
+            "zone": "living",
+            "observation": "saw-broken-vase",
+            "revealsEvidence": "E03"
+          },
+          {
+            "id": "flat-blood",
+            "label": "Blood Marks on Rug",
+            "asset": "blood_marks",
+            "zone": "living",
+            "observation": "saw-flat-blood"
+          },
+          {
+            "id": "flat-photo",
+            "label": "Family Photo Frame",
+            "asset": "family_photo",
+            "zone": "living",
+            "observation": "saw-family-photo"
+          }
+        ]
+      },
+      {
+        "id": "village",
+        "name": "Raju's Village House",
+        "blueprint": "village",
+        "atmosphere": "warm_evening",
+        "subtitle": "GAON HOUSE",
+        "description": "Small village house with courtyard and parked sedan car.",
+        "props": [
+          {
+            "id": "raju-car",
+            "label": "Raju's Parked Sedan",
+            "asset": "car_sedan",
+            "zone": "parking",
+            "observation": "inspected-raju-car"
+          },
+          {
+            "id": "car-cloth",
+            "label": "Bloodstained Cloth",
+            "asset": "car_blood_cloth",
+            "zone": "parking",
+            "observation": "found-blood-cloth",
+            "revealsEvidence": "E04"
+          }
+        ]
+      }
+    ]
+  },
+  "locations": [
+    { "id": "station", "name": "Police Station", "description": "Investigation HQ" },
+    { "id": "forest", "name": "Pine Forest Clearing", "description": "Body & tyre marks" },
+    { "id": "society_flat", "name": "Kapoor Society Flat", "description": "Rich family home" },
+    { "id": "village", "name": "Raju's Village House", "description": "Driver home & car" },
+    { "id": "desk", "name": "Forensic Desk", "description": "Verification & report" }
+  ],
+  "persons": [
+    {
+      "id": "SUNITA",
+      "name": "Sunita Kapoor",
+      "role": "Mother / Complainant",
+      "startsKnown": true,
+      "homeLocation": "society_flat",
+      "location": "society_flat",
+      "aiFacts": ["Aman was home alone last night.", "Family driver Raju took the white sedan late at night."],
+      "questions": [
+        { "id": "q_complaint", "label": "Kal raat flat mein kya hua?", "answer": "Main shaadi mein gayi thi sir. Subah broken vase aur blood marks mile.", "evidence": "E05", "revealPeople": ["RAJU"] },
+        { "id": "q_driver", "label": "Raju ke baare mein batayein?", "answer": "Raju hamara driver hai, woh gaon mein rehta hai aur gaadi uske paas hi thi.", "evidence": "E06", "revealPeople": ["RAJU"] }
+      ]
+    },
+    {
+      "id": "RAJU",
+      "name": "Raju Verma",
+      "role": "Family Driver / Suspect",
+      "startsKnown": false,
+      "homeLocation": "village",
+      "location": "village",
+      "aiFacts": ["I live in the village.", "I drove the sedan last night for an errand."],
+      "questions": [
+        { "id": "q_alibi", "label": "Kal raat aap kahan the?", "answer": "Main seedha gaon chala gaya tha sir, forest ki taraf kabhi nahi gaya." },
+        { "id": "q_confess", "label": "Bloodstained cloth aur tyre marks kaise mile?", "answer": "Mujhse jhagda ho gaya tha sir… vase toot gaya. Dar kar main unhe forest trail par chhod aaya. Main aapko spot dikha deta hoon.", "evidence": "E08", "requires": { "deduction": "D_CONFRONT" } }
+      ]
+    },
+    {
+      "id": "RANGER",
+      "name": "Harish Negi",
+      "role": "Forest Guard / Witness",
+      "startsKnown": false,
+      "homeLocation": "forest",
+      "location": "forest",
+      "aiFacts": ["Saw sedan headlights entering Trail 4 after midnight."],
+      "questions": [
+        { "id": "q_sight", "label": "Raat ko koi gaadi dekhi?", "answer": "Ji sir, 12:30 AM par ek white sedan trail ke andar gayi thi.", "evidence": "E07", "revealPeople": ["RAJU"] }
+      ]
+    }
+  ],
+  "evidence": [
+    { "id": "E01", "title": "Forest Body Marker", "description": "Victim identified as Aman Kapoor, blunt trauma consistent with ceramic shards.", "category": "forensic", "source": "forest", "location": "forest", "characters": ["SUNITA"] },
+    { "id": "E02", "title": "Muddy Tyre Marks", "description": "Wide sedan tyre pattern leading into clearing matches family car.", "category": "physical", "source": "forest", "location": "forest", "characters": ["RAJU"] },
+    { "id": "E03", "title": "Broken Ceramic Vase", "description": "Shattered vase beside blood marks inside Kapoor living room.", "category": "physical", "source": "society_flat", "location": "society_flat", "characters": ["SUNITA"] },
+    { "id": "E04", "title": "Bloodstained Cloth", "description": "Cloth found inside Raju's parked sedan at his village house.", "category": "forensic", "source": "village", "location": "village", "characters": ["RAJU"] },
+    { "id": "E05", "title": "Mother's Statement", "description": "Sunita confirms Aman was alone at the flat and returns to find struggle signs.", "category": "statement", "source": "SUNITA", "location": "society_flat", "characters": ["SUNITA"] },
+    { "id": "E06", "title": "Driver Identity & Vehicle", "description": "Raju had sole access to the family sedan and lives in the village.", "category": "statement", "source": "SUNITA", "location": "society_flat", "characters": ["RAJU"] },
+    { "id": "E07", "title": "Forest Guard Sighting", "description": "White sedan entered Trail 4 around 12:30 AM.", "category": "statement", "source": "RANGER", "location": "forest", "characters": ["RANGER", "RAJU"] },
+    { "id": "E08", "title": "Raju's Confession", "description": "Raju admits the altercation in the flat and dumping the body in Pine Forest.", "category": "statement", "source": "RAJU", "location": "village", "characters": ["RAJU"] },
+    { "id": "E09", "title": "Vehicle Logbook", "description": "Entry log matching sedan exit at 12:05 AM.", "category": "document", "source": "record", "location": "society_flat", "characters": ["RAJU"] },
+    { "id": "E10", "title": "Forensic Match Tag", "description": "Lab tag matching sedan cloth & vase blood sample (ID: PR-8821).", "category": "forensic", "source": "desk", "location": "desk", "characters": ["RAJU"] },
+    { "id": "E11", "title": "Flat Gate Photo", "description": "Gate photo confirming white sedan leaving society.", "category": "photo", "source": "record", "location": "society_flat", "characters": ["RAJU"] }
+  ],
+  "records": [
+    { "id": "cctv", "label": "Society Gate CCTV", "location": "society_flat", "evidence": "E09" },
+    { "id": "photographs", "label": "Society Gate Photos", "location": "society_flat", "evidence": "E11" }
+  ],
+  "deductions": [
+    { "id": "D_SCENE", "label": "Struggle happened inside flat", "relation": "Broken vase & blood confirm assault at flat", "requires": { "allOf": [{ "evidence": "E03" }, { "evidence": "E01" }] }, "evidence": ["E03", "E01"] },
+    { "id": "D_CONFRONT", "label": "Raju used sedan to dump body", "relation": "Tyre marks + car cloth tie Raju to forest", "requires": { "allOf": [{ "evidence": "E02" }, { "evidence": "E04" }] }, "evidence": ["E02", "E04"] }
+  ],
+  "confrontations": [
+    { "allOf": [{ "evidence": "E02" }, { "evidence": "E04" }] }
+  ],
+  "proofs": [
+    { "allOf": [{ "evidence": "E01" }, { "evidence": "E02" }, { "evidence": "E03" }, { "evidence": "E04" }] },
+    { "allOf": [{ "evidence": "E02" }, { "evidence": "E04" }, { "evidence": "E07" }, { "evidence": "E08" }] }
+  ],
+  "mandatoryFacts": [
+    "Victim Aman was home alone in the society flat",
+    "Struggle with broken vase occurred inside society flat",
+    "Muddy sedan tyre marks lead into Pine Forest Trail 4",
+    "Bloodstained cloth recovered from driver Raju's sedan"
+  ],
+  "truth": {
+    "culprit": "RAJU",
+    "victim": "SUNITA",
+    "victims": ["AMAN"],
+    "serial": "PR-8821",
+    "reconstruction": "After an argument in Kapoor's society flat, Raju struck Aman (breaking the vase), wiped blood with a cloth, drove the sedan to Pine Forest Trail 4, and returned to his village home."
+  },
+  "offences": [
+    { "code": "murder", "label": "Culpable Homicide / Murder" }
+  ],
+  "confrontationChains": [
+    { "target": "RAJU", "requiredEvidence": ["E02", "E04"], "deductionId": "D_CONFRONT", "breakdownLine": "Raju टूट gaya — confess karke forest spot dikhane ko taiyaar hai." }
+  ],
+  "objectives": [
+    { "priority": 10, "textHinglish": "Police Jeep (M) se Pine Forest ya Kapoor Society Flat jayein.", "textEnglish": "Take the Police Jeep (M) to Pine Forest or Kapoor Society Flat." },
+    { "when": { "allOf": [{ "evidence": "E02" }, { "evidence": "E04" }] }, "priority": 40, "textHinglish": "Raju ko Gaon House mein confront karein aur Final Report file karein.", "textEnglish": "Confront Raju at his village house and submit the Final Report." }
+  ],
+  "hints": [
+    { "text": "Visit Pine Forest for body & tyre marks, Society Flat for broken vase, and Gaon House for Raju's car." }
+  ],
+  "mechanics": {
+    "cctvRecord": "cctv",
+    "cctvEvidence": "E09",
+    "pickupFrame": 1,
+    "photoRecord": "photographs",
+    "photoEvidence": "E11",
+    "recoveryEvidence": "E04",
+    "invoiceEvidence": "E05",
+    "verifiedEvidence": "E10",
+    "searchLocation": "village",
+    "challengeCharacter": "RAJU",
+    "challengeDeduction": "D_CONFRONT",
+    "confessionEvidence": "E08",
+    "confessionQuestion": "q_confess",
+    "challengeObservation": "challenged-alibi",
+    "recoveryTarget": "RAJU",
+    "crimeCode": "murder",
+    "optionalScores": []
+  },
+  "tours": [
+    {
+      "id": "tour_forest_body",
+      "guide": "RAJU",
+      "scene": "forest",
+      "label": "Forest Dumping Spot Walkthrough",
+      "triggerKeywords": ["spot dikhao", "forest walkthrough", "kahan chhoda"],
+      "stops": [
+        { "position": [0, 0, 4.0], "lookAt": [0, 0, 0.2], "line": "Raat ko maine yahin mud trail se gaadi andar li thi.", "durationSec": 4 },
+        { "position": [0.4, 0, -2.5], "lookAt": [0.4, 0, -5.4], "line": "Yahan clearing mein maine Aman ko chhoda tha sir.", "durationSec": 5, "observation": "raju-showed-forest-spot" }
+      ]
+    }
+  ]
+}

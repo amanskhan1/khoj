@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.env
+.env.local
+.env.*.local
+assets/Modular Character Outfits - Fantasy\[Standard\].zip
+assets/Universal Base Characters\[Standard\].zip
+server/data/.secret
+server/data/users.json

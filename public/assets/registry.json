@@ -1,0 +1,58 @@
+{
+  "assets": [
+    {
+      "id": "quaternius-base-characters-standard",
+      "category": "character pack",
+      "localPath": "assets/Universal Base Characters[Standard].zip",
+      "source": "https://quaternius.itch.io/universal-base-characters",
+      "license": "CC0 1.0 (archive license)",
+      "attribution": "Not required",
+      "commercialUse": "Allowed under CC0",
+      "skeleton": "65 joints in inspected glTF or GLB",
+      "compatibleAnimations": [
+        "Idle_Loop (observed; full compatibility not yet verified)"
+      ],
+      "compatibleClothing": [],
+      "validation": "Models and hair rendered in preview; skinning and all animation poses need further verification",
+      "extractedPaths": [
+        "public/assets/quaternius/Superhero_Male_FullBody.gltf",
+        "public/assets/quaternius/Superhero_Female_FullBody.gltf",
+        "public/assets/quaternius/Hair_SimpleParted.gltf"
+      ],
+      "notes": "Two broken image references corrected in extracted GLTF copies. Hair uses a separately animated skeleton; fit needs validation for each model and clip."
+    },
+    {
+      "id": "quaternius-universal-animation-standard",
+      "category": "animation pack",
+      "localPath": "assets/Universal Animation Library[Standard].zip",
+      "source": "https://quaternius.itch.io/universal-animation-library",
+      "license": "CC0 1.0 (archive license)",
+      "attribution": "Not required",
+      "commercialUse": "Allowed under CC0",
+      "skeleton": "65 joints in inspected glTF or GLB",
+      "compatibleAnimations": [
+        "Idle_Loop (observed; full compatibility not yet verified)"
+      ],
+      "compatibleClothing": [],
+      "validation": "Clip metadata inspected; idle rendered; full compatibility not yet verified",
+      "extractedPaths": [
+        "public/assets/quaternius/UAL1_Standard.glb"
+      ],
+      "notes": "Joint names and parent relationships match both models; local rest transforms differ. Non-root-motion GLB selected."
+    },
+    {
+      "id": "quaternius-fantasy-outfits-standard",
+      "category": "modular clothing",
+      "localPath": "assets/Modular Character Outfits - Fantasy[Standard].zip",
+      "source": "https://quaternius.itch.io/modular-character-outfits-fantasy",
+      "license": "CC0 1.0 (archive license)",
+      "attribution": "Not required",
+      "commercialUse": "Allowed under CC0",
+      "skeleton": "65 named joints; hierarchy matches male base model; rest transforms differ",
+      "compatibleAnimations": [],
+      "compatibleClothing": [],
+      "validation": "Archive inspected only; skin binding, fit, clipping and animation unverified",
+      "notes": "Archive includes male and female peasant and ranger body, arm, leg, footwear and accessory parts. Its Legacy README says only the character head should remain; the current base character has a full-body mesh, so simply overlaying parts causes clipping."
+    }
+  ]
+}

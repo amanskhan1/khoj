@@ -1,0 +1,5 @@
+import type {State} from './types.ts'
+export interface InvestigationRepository {load():Promise<State|null>;save(state:State):Promise<void>;clear():Promise<void>}
+export class MemoryRepository implements InvestigationRepository {private state:State|null=null;async load(){return this.state?structuredClone(this.state):null}async save(state:State){this.state=structuredClone(state)}async clear(){this.state=null}}
+/** A single atomic localStorage value; incompatible saves are retained for recovery. */
+export class BrowserRepository implements InvestigationRepository {private key:string;constructor(key='khoj-investigation-v1'){this.key=key}async load(){const raw=localStorage.getItem(this.key);if(!raw)return null;const value=JSON.parse(raw) as {format:number;state:State};if(value.format!==1||!value.state)throw new Error('Unsupported or damaged save');return value.state}async save(state:State){localStorage.setItem(this.key,JSON.stringify({format:1,state}))}async clear(){localStorage.removeItem(this.key)}}

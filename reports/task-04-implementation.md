@@ -1,0 +1,9 @@
+# Task 04 implementation status
+
+Status: **partial; runtime acceptance outstanding**. The existing Ecctrl player uses an invisible physics collider and a human visual child. Controls are WASD/arrows, Shift for run, R for reset, and E for a nearby NPC test event. Jump is disabled. A joystick, run and interaction controls are present for touch; camera dragging uses pointer events on the right side. A desktop toggle permits touch UI testing, but multitouch and physical Android testing remain outstanding.
+
+The player picks idle, walk or sprint from horizontal velocity with hysteresis, and clips crossfade. Clips load on demand, are adjusted from source to target rest poses, and cached. Preview exposes idle, walk, jog, sprint, talk, sitting transitions, sitting idle/talk and interact; the structural check covered ten clips on each model, not visible correctness or foot sliding. One-shot transitions hold their last pose. Preview speed is adjustable.
+
+The follow camera uses pointer drag, wheel distance limits and a Rapier ray test for obstruction, with smoothing. Preview uses separate orbit controls. Walls, floor and obstacles have physics colliders. The four other characters have independent appearance/animation state; walking NPCs traverse a small test area. Proximity code emits the model-independent `khoj:interaction` CustomEvent with `{type:'INTERACTION_REQUESTED', actorId:'P01', targetId}`. There is no dialogue or case logic.
+
+Pause stops physics and animation updates; focus loss clears inputs. Sustained movement, collisions, camera obstruction, live interaction, state preservation during model changes, repeated outfit changes, animation transitions and mobile gestures still require interactive verification. Structural assertions of proximity and event payload are not a runtime interaction test.

@@ -1,0 +1,5 @@
+# Task 06 gameplay
+
+The game route reuses the Ecctrl controller and follow camera; keyboard movement, drag/touch camera, interaction prompts, doors, chairs, NPC dialogue and notebook are wired into the 3D scene. Ramesh's intro uses a simple authored route and local animation clips, and can be skipped. Seating transitions are timed approximations. NPC dialogue freezes locomotion and uses a talking animation; the follow camera remains active. Touch controls reuse the existing joystick.
+
+Unverified: walking/running, collider movement, seating alignment, NPC route, door collision animation, mobile gestures and visuals. The intro currently returns Ramesh directly to reception on completion instead of animating a return route. Separate dialogue, sitting, inspection and introduction camera modes, player facing adjustments, interactive visitor chairs and locked doors remain to be implemented. The telephone and computer show placeholder contextual information. This does not meet the full Task 06 definition of done yet.

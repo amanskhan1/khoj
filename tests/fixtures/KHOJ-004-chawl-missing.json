@@ -1,0 +1,138 @@
+{
+  "id": "KHOJ-004",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "title": "The Shanti Chawl Disappearance",
+  "hindiTitle": "शांति चॉल गुमशुदगी",
+  "description": "A tenant vanishes overnight from a crowded chawl corridor leaving behind a note and a locked bag.",
+  "location": "Shanti Chawl & Family Home",
+  "difficulty": "Easy",
+  "duration": "25-35 mins",
+  "complaint": "Sir, Room 101 ke Meera raat se gayab hai — uska phone aur chai cup corridor mein pada tha.",
+  "worldBlueprint": {
+    "locations": [
+      {
+        "id": "chawl",
+        "name": "Shanti Chawl Corridor",
+        "blueprint": "chawl",
+        "atmosphere": "rain_dusk",
+        "subtitle": "SHANTI CHAWL",
+        "description": "Shared corridor with three tenements, benches and hand pump.",
+        "props": [
+          { "id": "chawl-note", "label": "Torn Handwritten Note", "asset": "note_paper", "zone": "room", "observation": "found-note", "revealsEvidence": "E01" },
+          { "id": "chawl-chai", "label": "Spilled Chai Cup", "asset": "chai_stain", "zone": "corridor", "observation": "found-chai" },
+          { "id": "chawl-phone", "label": "Cracked Phone", "asset": "phone_prop", "zone": "corridor", "observation": "found-phone", "revealsEvidence": "E02" }
+        ]
+      },
+      {
+        "id": "simple_home",
+        "name": "Suresh's Family Home",
+        "blueprint": "simple_home",
+        "atmosphere": "warm_evening",
+        "subtitle": "SIMPLE HOME",
+        "description": "Modest family house where a packed duffel bag was hidden.",
+        "props": [
+          { "id": "home-bag", "label": "Packed Duffel Bag", "asset": "cricket_bag", "zone": "room", "observation": "found-bag", "revealsEvidence": "E03" },
+          { "id": "home-register", "label": "Debt Ledger", "asset": "register_book", "zone": "bedroom", "observation": "found-ledger" }
+        ]
+      }
+    ]
+  },
+  "locations": [
+    { "id": "station", "name": "Police Station", "description": "HQ" },
+    { "id": "chawl", "name": "Shanti Chawl Corridor", "description": "Shared rooms & corridor" },
+    { "id": "simple_home", "name": "Suresh's Family Home", "description": "Suspect house" },
+    { "id": "desk", "name": "Evidence Desk", "description": "Verification" }
+  ],
+  "persons": [
+    {
+      "id": "KIRAN",
+      "name": "Kiran Patil",
+      "role": "Neighbour / Complainant",
+      "startsKnown": true,
+      "homeLocation": "chawl",
+      "location": "chawl",
+      "aiFacts": ["Meera argued with Suresh about unpaid rent ledger."],
+      "questions": [
+        { "id": "q_k1", "label": "Aakhiri baar Meera kab dikhi?", "answer": "Raat 9 baje Suresh Room 101 ke bahar khada tha.", "evidence": "E04", "revealPeople": ["SURESH"] }
+      ]
+    },
+    {
+      "id": "SURESH",
+      "name": "Suresh Joshi",
+      "role": "Broker / Suspect",
+      "startsKnown": false,
+      "homeLocation": "simple_home",
+      "location": "simple_home",
+      "aiFacts": ["I run a small rental brokerage from my home."],
+      "questions": [
+        { "id": "q_s1", "label": "Bag aapke ghar mein kaise aaya?", "answer": "Maine darr kar uska bag rakh liya aur usse station ke paas bhej diya sir — woh zinda hai!", "evidence": "E06", "requires": { "deduction": "D_BAG" } }
+      ]
+    }
+  ],
+  "evidence": [
+    { "id": "E01", "title": "Torn Note", "description": "Mentions urgent meeting with broker Suresh at 9:30 PM.", "category": "document", "source": "chawl", "location": "chawl", "characters": ["SURESH"] },
+    { "id": "E02", "title": "Cracked Phone", "description": "Last call from Suresh's landline at 9:22 PM.", "category": "digital", "source": "chawl", "location": "chawl", "characters": ["SURESH"] },
+    { "id": "E03", "title": "Meera's Duffel Bag", "description": "Recovered inside Suresh's living room with ID tag SC-402.", "category": "physical", "source": "simple_home", "location": "simple_home", "characters": ["SURESH"] },
+    { "id": "E04", "title": "Neighbour Statement", "description": "Kiran saw Suresh outside Room 101 at 9 PM.", "category": "statement", "source": "KIRAN", "location": "chawl", "characters": ["KIRAN", "SURESH"] },
+    { "id": "E05", "title": "Chawl Gate Log", "description": "Exit entry showing Suresh carrying a large bag.", "category": "document", "source": "record", "location": "chawl", "characters": ["SURESH"] },
+    { "id": "E06", "title": "Suresh's Admission", "description": "Admits hiding Meera's bag and pressuring her to leave.", "category": "statement", "source": "SURESH", "location": "simple_home", "characters": ["SURESH"] },
+    { "id": "E07", "title": "ID Verification", "description": "Matches Meera's ID tag SC-402.", "category": "forensic", "source": "desk", "location": "desk", "characters": ["SURESH"] },
+    { "id": "E08", "title": "Corridor Photo", "description": "Photo confirming Suresh carried the duffel bag.", "category": "photo", "source": "record", "location": "chawl", "characters": ["SURESH"] }
+  ],
+  "records": [
+    { "id": "cctv", "label": "Chawl Entry Log", "location": "chawl", "evidence": "E05" },
+    { "id": "photographs", "label": "Corridor Photos", "location": "chawl", "evidence": "E08" }
+  ],
+  "deductions": [
+    { "id": "D_BAG", "label": "Suresh moved Meera's bag", "relation": "Note + phone + bag link Suresh directly", "requires": { "allOf": [{ "evidence": "E01" }, { "evidence": "E03" }] }, "evidence": ["E01", "E03"] }
+  ],
+  "confrontations": [
+    { "allOf": [{ "evidence": "E01" }, { "evidence": "E03" }] }
+  ],
+  "proofs": [
+    { "allOf": [{ "evidence": "E01" }, { "evidence": "E02" }, { "evidence": "E03" }] },
+    { "allOf": [{ "evidence": "E03" }, { "evidence": "E04" }, { "evidence": "E06" }] }
+  ],
+  "mandatoryFacts": [
+    "Meera vanished overnight from Room 101 in Shanti Chawl",
+    "Torn note confirms 9:30 PM meeting with broker Suresh",
+    "Cracked phone shows last call from Suresh at 9:22 PM",
+    "Meera's duffel bag was recovered inside Suresh's home"
+  ],
+  "truth": {
+    "culprit": "SURESH",
+    "victim": "KIRAN",
+    "victims": ["MEERA"],
+    "serial": "SC-402",
+    "reconstruction": "Suresh pressured Meera over debt, seized her duffel bag and hid it at his family home."
+  },
+  "offences": [
+    { "code": "missing_person", "label": "Wrongful Confinement / Missing Person" }
+  ],
+  "objectives": [
+    { "priority": 10, "textHinglish": "Police Jeep (M) se Shanti Chawl Corridor aur Suresh ke ghar jayein.", "textEnglish": "Visit Shanti Chawl Corridor and Suresh's home via Police Jeep (M)." }
+  ],
+  "hints": [
+    { "text": "Inspect the torn note and phone in Shanti Chawl, then check the bag at Suresh's home." }
+  ],
+  "mechanics": {
+    "cctvRecord": "cctv",
+    "cctvEvidence": "E05",
+    "pickupFrame": 1,
+    "photoRecord": "photographs",
+    "photoEvidence": "E08",
+    "recoveryEvidence": "E03",
+    "invoiceEvidence": "E04",
+    "verifiedEvidence": "E07",
+    "searchLocation": "simple_home",
+    "challengeCharacter": "SURESH",
+    "challengeDeduction": "D_BAG",
+    "confessionEvidence": "E06",
+    "confessionQuestion": "q_s1",
+    "challengeObservation": "challenged-alibi",
+    "recoveryTarget": "SURESH",
+    "crimeCode": "missing_person",
+    "optionalScores": []
+  }
+}

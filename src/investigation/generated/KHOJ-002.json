@@ -1,0 +1,913 @@
+{
+  "id": "KHOJ-002",
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "title": "The Missing Coaching Laptop",
+  "hindiTitle": "गायब कोचिंग लैपटॉप",
+  "description": "A locked coaching laptop disappears during a rainy night at a cricket academy.",
+  "location": "Dehradun Cricket Academy",
+  "difficulty": "Medium",
+  "duration": "45-60 mins",
+  "complaint": "Mera locked laptop aur cash envelope chori ho gaya sir. Match-fixing data usmein tha.",
+  "locations": [
+    {
+      "id": "station",
+      "name": "Police Station",
+      "description": "HQ & interrogation"
+    },
+    {
+      "id": "cabin",
+      "name": "Inspector Cabin",
+      "description": "Briefing"
+    },
+    {
+      "id": "room",
+      "name": "Interrogation Room",
+      "description": "Questioning"
+    },
+    {
+      "id": "canteen",
+      "name": "Academy Canteen",
+      "description": "Scene spot"
+    },
+    {
+      "id": "nets",
+      "name": "Cricket Nets",
+      "description": "Practice area"
+    },
+    {
+      "id": "office",
+      "name": "Academy Office",
+      "description": "Records & bags"
+    },
+    {
+      "id": "desk",
+      "name": "Evidence Desk",
+      "description": "Forensic verification"
+    }
+  ],
+  "persons": [
+    {
+      "id": "VIKRAM",
+      "name": "Vikram Rathore",
+      "role": "Complainant / Senior Player",
+      "startsKnown": true,
+      "aiFacts": [
+        "Vikram says he left his locked laptop bag at the canteen counter around 10:05 PM.",
+        "He claims he saw Arjun arguing with him near the nets at 10:15 PM."
+      ],
+      "questions": [
+        {
+          "id": "Q_V1",
+          "label": "Aapne kab dekha ki laptop bag gaya?",
+          "answer": "10:10 PM tak bag canteen counter par tha sir.",
+          "evidence": "E01",
+          "observation": "Vikram looks nervous when asked about the cash envelope.",
+          "showWhen": null
+        },
+        {
+          "id": "Q_V2",
+          "label": "Arjun se kya jhagra hua tha?",
+          "answer": "Usne mere data ko leak karne ki dhammki di thi sir.",
+          "evidence": "E02",
+          "showWhen": {
+            "evidence": "E01"
+          }
+        },
+        {
+          "id": "Q_V3",
+          "label": "Kya laptop mein koi sensitive data tha?",
+          "answer": "Haan, match-fixing ka data aur cash ki list thi.",
+          "evidence": "E03",
+          "showWhen": {
+            "evidence": "E02"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ARJUN",
+      "name": "Arjun Mehta",
+      "role": "Junior Player / Suspect",
+      "startsKnown": false,
+      "aiFacts": [
+        "Arjun claims he was at the cricket nets practicing alone from 10:00 PM to 10:30 PM.",
+        "He says he never entered the canteen that evening."
+      ],
+      "questions": [
+        {
+          "id": "Q_A1",
+          "label": "Aap 10:00 se 10:30 PM ke beech kahan the?",
+          "answer": "Main nets par practice kar raha tha sir, akela.",
+          "evidence": "E05",
+          "observation": "His jacket is damp but dry near the collar, inconsistent with rain.",
+          "showWhen": null
+        },
+        {
+          "id": "Q_A2",
+          "label": "Kya aap canteen gaye the us raat?",
+          "answer": "Nahi sir, main wahan nahi gaya.",
+          "showWhen": {
+            "evidence": "E04"
+          },
+          "alternate": [
+            {
+              "requires": {
+                "evidence": "E05"
+              },
+              "answer": "Shayad main 10:20 PM par chai ke liye gaya tha sir."
+            }
+          ]
+        },
+        {
+          "id": "Q_A3",
+          "label": "Aapki jacket mein yeh chai ka daag kaise aaya?",
+          "answer": "Woh mera nahi ho sakta, maine pehni hi nahi thi sir.",
+          "evidence": "E06",
+          "showWhen": {
+            "evidence": "E04"
+          }
+        }
+      ]
+    },
+    {
+      "id": "PRIYA",
+      "name": "Priya Sharma",
+      "role": "Canteen Attendant / Witness",
+      "startsKnown": false,
+      "aiFacts": [
+        "Priya remembers serving tea to a person in a blue jacket at 10:19 PM near the counter.",
+        "She saw Vikram leave his bag unattended at 10:12 PM."
+      ],
+      "questions": [
+        {
+          "id": "Q_P1",
+          "label": "Aapne kab chai di ki kisi ko?",
+          "answer": "10:19 PM par ek neele jacket wale aadmi ko sir.",
+          "evidence": "E04",
+          "showWhen": null
+        },
+        {
+          "id": "Q_P2",
+          "label": "Kya Vikram ka bag wahan chhoda gaya tha?",
+          "answer": "Haan, 10:12 PM par counter par chhoda gaya tha sir.",
+          "showWhen": {
+            "evidence": "E04"
+          }
+        },
+        {
+          "id": "Q_P3",
+          "label": "Kya aapne kisi ko bag uthate dekha?",
+          "answer": "Nahi sir, lekin main 10:24 PM par wahan se chali gayi thi.",
+          "showWhen": {
+            "evidence": "E04"
+          }
+        }
+      ]
+    },
+    {
+      "id": "SUNIL",
+      "name": "Sunil Verma",
+      "role": "Groundsman / Suspect",
+      "startsKnown": false,
+      "aiFacts": [
+        "Sunil found a tea-stained receipt near the nets gate at 10:25 PM.",
+        "He says he handed it to the academy office immediately."
+      ],
+      "questions": [
+        {
+          "id": "Q_S1",
+          "label": "Aapne kya dhundha nets ke paas?",
+          "answer": "Ek tea-stained receipt mila tha 10:25 PM ko sir.",
+          "evidence": "E07",
+          "showWhen": null
+        },
+        {
+          "id": "Q_S2",
+          "label": "Kya aapne kisi ko suspicious dekha?",
+          "answer": "Ek aadmi jacket badal raha tha 10:20 PM ke aaspaas sir.",
+          "showWhen": {
+            "evidence": "E07"
+          }
+        }
+      ]
+    },
+    {
+      "id": "RAJESH",
+      "name": "Rajesh Gupta",
+      "role": "Academy Office Clerk",
+      "startsKnown": false,
+      "aiFacts": [
+        "Rajesh maintains the visitor register and bag log for the office.",
+        "He logged a bag drop at 10:18 PM under Arjun's name."
+      ],
+      "questions": [
+        {
+          "id": "Q_R1",
+          "label": "Office register mein kya entry hai?",
+          "answer": "10:18 PM ko Arjun ne apna bag jama karaya tha sir.",
+          "evidence": "E08",
+          "showWhen": null
+        },
+        {
+          "id": "Q_R2",
+          "label": "Kya Arjun ne wapas bag liya?",
+          "answer": "Nahi sir, woh wapas nahi aaya bag lene.",
+          "showWhen": {
+            "evidence": "E08"
+          }
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E01",
+      "title": "Vikram's Statement",
+      "description": "Vikram claims his locked laptop bag was at the canteen counter at 10:05 PM.",
+      "category": "statement",
+      "source": "VIKRAM",
+      "time": "10:05 PM",
+      "location": "canteen",
+      "characters": [
+        "VIKRAM"
+      ],
+      "visual": {
+        "kind": "document",
+        "header": "Complainant Statement",
+        "fields": [
+          {
+            "label": "Time",
+            "value": "10:05 PM",
+            "highlight": true
+          },
+          {
+            "label": "Location",
+            "value": "Canteen Counter",
+            "highlight": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "E02",
+      "title": "Argument Witness",
+      "description": "Vikram says Arjun threatened to leak his data at 10:15 PM near the nets.",
+      "category": "statement",
+      "source": "VIKRAM",
+      "time": "10:15 PM",
+      "location": "nets",
+      "characters": [
+        "VIKRAM",
+        "ARJUN"
+      ],
+      "visual": {
+        "kind": "document",
+        "header": "Threat Log",
+        "fields": [
+          {
+            "label": "Time",
+            "value": "10:15 PM",
+            "highlight": true
+          },
+          {
+            "label": "Person",
+            "value": "Arjun Mehta",
+            "highlight": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "E03",
+      "title": "Laptop Contents",
+      "description": "Locked laptop contained match-fixing data and cash list.",
+      "category": "digital",
+      "source": "VIKRAM",
+      "time": "10:00 PM",
+      "location": "office",
+      "characters": [
+        "VIKRAM"
+      ],
+      "visual": {
+        "kind": "document",
+        "header": "Laptop Inventory",
+        "fields": [
+          {
+            "label": "Data",
+            "value": "Match-fixing records",
+            "highlight": true
+          },
+          {
+            "label": "Cash",
+            "value": "Envelope with 50,000 INR",
+            "highlight": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "E04",
+      "title": "Tea Service Record",
+      "description": "Priya served tea to a person in a blue jacket at 10:19 PM.",
+      "category": "witness",
+      "source": "PRIYA",
+      "time": "10:19 PM",
+      "location": "canteen",
+      "characters": [
+        "PRIYA",
+        "ARJUN"
+      ],
+      "visual": {
+        "kind": "chat",
+        "contact": "Priya Sharma",
+        "subtitle": "10:19 PM",
+        "messages": [
+          {
+            "from": "them",
+            "text": "Blue jacket person took tea at counter.",
+            "time": "10:19 PM"
+          }
+        ]
+      }
+    },
+    {
+      "id": "E05",
+      "title": "Arjun's Alibi",
+      "description": "Arjun claims he was at the nets alone from 10:00 PM to 10:30 PM.",
+      "category": "alibi",
+      "source": "ARJUN",
+      "time": "10:00 PM",
+      "location": "nets",
+      "characters": [
+        "ARJUN"
+      ],
+      "visual": {
+        "kind": "document",
+        "header": "Alibi Statement",
+        "fields": [
+          {
+            "label": "Time",
+            "value": "10:00-10:30 PM",
+            "highlight": true
+          },
+          {
+            "label": "Location",
+            "value": "Cricket Nets",
+            "highlight": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "E06",
+      "title": "Switched Jacket",
+      "description": "Arjun's jacket has tea stains but collar is dry, indicating it was switched.",
+      "category": "physical",
+      "source": "ARJUN",
+      "time": "10:20 PM",
+      "location": "canteen",
+      "characters": [
+        "ARJUN"
+      ],
+      "visual": {
+        "kind": "document",
+        "header": "Jacket Forensics",
+        "fields": [
+          {
+            "label": "Stain",
+            "value": "Tea-stained",
+            "highlight": true
+          },
+          {
+            "label": "Collar",
+            "value": "Dry",
+            "highlight": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "E07",
+      "title": "Tea-Stained Receipt",
+      "description": "Sunil found a receipt near the nets gate at 10:25 PM.",
+      "category": "physical",
+      "source": "SUNIL",
+      "time": "10:25 PM",
+      "location": "nets",
+      "characters": [
+        "SUNIL"
+      ],
+      "visual": {
+        "kind": "document",
+        "header": "Receipt Log",
+        "fields": [
+          {
+            "label": "Time",
+            "value": "10:25 PM",
+            "highlight": true
+          },
+          {
+            "label": "Item",
+            "value": "Tea-stained receipt",
+            "highlight": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "E08",
+      "title": "Office Bag Log",
+      "description": "Rajesh logged Arjun's bag drop at 10:18 PM.",
+      "category": "register",
+      "source": "RAJESH",
+      "time": "10:18 PM",
+      "location": "office",
+      "characters": [
+        "RAJESH",
+        "ARJUN"
+      ],
+      "visual": {
+        "kind": "register",
+        "header": "Bag Drop Register",
+        "columns": [
+          "Time",
+          "Name",
+          "Item"
+        ],
+        "rows": [
+          [
+            "10:18 PM",
+            "Arjun Mehta",
+            "Bag"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "E09",
+      "title": "CCTV Footage",
+      "description": "Blurry CCTV shows a person in a blue jacket near the canteen at 10:19 PM.",
+      "category": "cctv",
+      "source": "CCTV System",
+      "time": "10:19 PM",
+      "location": "canteen",
+      "characters": [
+        "ARJUN"
+      ],
+      "visual": {
+        "kind": "document",
+        "header": "CCTV Log",
+        "fields": [
+          {
+            "label": "Time",
+            "value": "10:19 PM",
+            "highlight": true
+          },
+          {
+            "label": "Visual",
+            "value": "Blue jacket, blurry face",
+            "highlight": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "E10",
+      "title": "Recovered Laptop",
+      "description": "The locked laptop was recovered from Arjun's bag at the office.",
+      "category": "recovery",
+      "source": "ARJUN",
+      "time": "10:30 PM",
+      "location": "office",
+      "characters": [
+        "ARJUN"
+      ],
+      "visual": {
+        "kind": "document",
+        "header": "Recovery Log",
+        "fields": [
+          {
+            "label": "Time",
+            "value": "10:30 PM",
+            "highlight": true
+          },
+          {
+            "label": "Item",
+            "value": "Locked laptop",
+            "highlight": false
+          }
+        ]
+      }
+    }
+  ],
+  "records": [
+    {
+      "id": "cctv",
+      "label": "CCTV Footage",
+      "location": "canteen",
+      "evidence": "E09",
+      "showWhen": {
+        "evidence": "E04"
+      }
+    },
+    {
+      "id": "photographs",
+      "label": "Photographs of Scene",
+      "location": "canteen",
+      "evidence": "E06",
+      "showWhen": {
+        "evidence": "E04"
+      }
+    }
+  ],
+  "deductions": [
+    {
+      "id": "D_1",
+      "label": "Arjun's alibi contradicted by CCTV",
+      "relation": "CONTRADICTS",
+      "requires": {
+        "allOf": [
+          {
+            "evidence": "E05"
+          },
+          {
+            "evidence": "E09"
+          }
+        ]
+      },
+      "evidence": [
+        "E05",
+        "E09"
+      ]
+    },
+    {
+      "id": "D_2",
+      "label": "Jacket switch proves presence",
+      "relation": "IDENTIFIES",
+      "requires": {
+        "allOf": [
+          {
+            "evidence": "E04"
+          },
+          {
+            "evidence": "E06"
+          }
+        ]
+      },
+      "evidence": [
+        "E04",
+        "E06"
+      ]
+    },
+    {
+      "id": "D_3",
+      "label": "Receipt places Arjun at nets",
+      "relation": "SUPPORTS",
+      "requires": {
+        "evidence": "E07"
+      },
+      "evidence": [
+        "E07"
+      ]
+    },
+    {
+      "id": "D_4",
+      "label": "Bag log confirms Arjun handled bag",
+      "relation": "ESTABLISHES_MOTIVE",
+      "requires": {
+        "evidence": "E08"
+      },
+      "evidence": [
+        "E08"
+      ]
+    }
+  ],
+  "confrontations": [
+    {
+      "allOf": [
+        {
+          "evidence": "E09"
+        },
+        {
+          "evidence": "E06"
+        },
+        {
+          "deduction": "D_2"
+        }
+      ]
+    }
+  ],
+  "proofs": [
+    {
+      "allOf": [
+        {
+          "evidence": "E09"
+        },
+        {
+          "evidence": "E06"
+        },
+        {
+          "deduction": "D_2"
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "evidence": "E08"
+        },
+        {
+          "evidence": "E10"
+        },
+        {
+          "deduction": "D_4"
+        }
+      ]
+    }
+  ],
+  "mandatoryFacts": [
+    "Arjun was seen in a blue jacket at 10:19 PM.",
+    "Arjun's alibi of being at the nets is false.",
+    "The tea-stained jacket was switched to fake an alibi.",
+    "Arjun's bag log shows he handled the stolen bag at 10:18 PM."
+  ],
+  "offences": [
+    {
+      "code": "theft",
+      "label": "Theft"
+    },
+    {
+      "code": "forgery",
+      "label": "Forgery"
+    },
+    {
+      "code": "staged-alibi",
+      "label": "Staged Alibi"
+    }
+  ],
+  "confrontationChains": [
+    {
+      "target": "ARJUN",
+      "requiredEvidence": [
+        "E09",
+        "E06",
+        "E10"
+      ],
+      "deductionId": "D_2",
+      "breakdownLine": "Haan maine chori ki! Laptop aur cash mere bag mein the. Jacket switch karke alibi fake kiya tha main."
+    }
+  ],
+  "objectives": [
+    {
+      "textHinglish": "Vikram se complaint lein aur FIR register karein.",
+      "textEnglish": "Take complaint from Vikram and register FIR.",
+      "waypoint": [
+        0,
+        0.2,
+        -8.5
+      ],
+      "priority": 10
+    },
+    {
+      "when": {
+        "evidence": "E01"
+      },
+      "textHinglish": "Canteen jaayein aur Priya se baat karein.",
+      "textEnglish": "Visit canteen and talk to Priya.",
+      "waypoint": [
+        -7.65,
+        0,
+        -3.15
+      ],
+      "priority": 20
+    },
+    {
+      "when": {
+        "evidence": "E04"
+      },
+      "textHinglish": "Arjun se interrogation karein aur alibi check karein.",
+      "textEnglish": "Interrogate Arjun and verify his alibi.",
+      "waypoint": [
+        0,
+        0.2,
+        -8.5
+      ],
+      "priority": 30
+    },
+    {
+      "when": {
+        "deduction": "D_2"
+      },
+      "textHinglish": "CCTV footage aur jacket evidence confirm karein.",
+      "textEnglish": "Confirm CCTV footage and jacket evidence.",
+      "waypoint": [
+        -8.95,
+        0,
+        -5.85
+      ],
+      "priority": 40
+    },
+    {
+      "when": {
+        "allOf": [
+          {
+            "evidence": "E09"
+          },
+          {
+            "evidence": "E06"
+          }
+        ]
+      },
+      "textHinglish": "Arjun ko confront karein aur confession lo.",
+      "textEnglish": "Confront Arjun and obtain confession.",
+      "waypoint": [
+        0,
+        0.2,
+        -8.5
+      ],
+      "priority": 50
+    },
+    {
+      "when": {
+        "allOf": [
+          {
+            "evidence": "E10"
+          },
+          {
+            "deduction": "D_4"
+          }
+        ]
+      },
+      "textHinglish": "Laptop recover karein aur case close karein.",
+      "textEnglish": "Recover laptop and close the case.",
+      "waypoint": [
+        1.2,
+        0,
+        -8.5
+      ],
+      "priority": 60
+    }
+  ],
+  "briefing": [
+    {
+      "id": "B1",
+      "speaker": "Inspector",
+      "role": "Lead Investigator",
+      "text": "Dehradun Cricket Academy mein chori hui hai. Vikram ka laptop aur cash gaya hai.",
+      "priority": 1
+    },
+    {
+      "id": "B2",
+      "speaker": "Inspector",
+      "role": "Lead Investigator",
+      "text": "Arjun ne 10:15 PM par Vikram ko dhammki di thi.",
+      "when": {
+        "evidence": "E02"
+      },
+      "priority": 2
+    },
+    {
+      "id": "B3",
+      "speaker": "Inspector",
+      "role": "Lead Investigator",
+      "text": "CCTV mein blue jacket wala aadmi 10:19 PM par dikha.",
+      "when": {
+        "evidence": "E09"
+      },
+      "priority": 3
+    },
+    {
+      "id": "B4",
+      "speaker": "Inspector",
+      "role": "Lead Investigator",
+      "text": "Arjun ki jacket switched thi, alibi jhootha hai.",
+      "when": {
+        "deduction": "D_2"
+      },
+      "priority": 4
+    }
+  ],
+  "truth": {
+    "culprit": "ARJUN",
+    "victim": "VIKRAM",
+    "victims": [
+      "VIKRAM"
+    ],
+    "serial": "LT-2024-001",
+    "reconstruction": "Arjun switched jackets at the canteen to fake his presence at the nets. He stole Vikram's locked laptop and cash envelope containing match-fixing data. The tea-stained receipt and CCTV footage expose his false alibi."
+  },
+  "hints": [
+    {
+      "text": "Canteen mein CCTV footage check karein 10:19 PM ke liye.",
+      "alternatives": [
+        {
+          "when": {
+            "evidence": "E04"
+          },
+          "text": "Priya ne blue jacket wale ko chai di thi 10:19 PM par."
+        }
+      ]
+    },
+    {
+      "text": "Arjun ki jacket ki jaanch karein, chai ka daag suspicious hai.",
+      "alternatives": [
+        {
+          "when": {
+            "evidence": "E06"
+          },
+          "text": "Jacket ka collar sukh hai, yeh switched hai."
+        }
+      ]
+    },
+    {
+      "text": "Office register mein Arjun ki bag entry dekhein.",
+      "alternatives": [
+        {
+          "when": {
+            "evidence": "E08"
+          },
+          "text": "Arjun ne 10:18 PM par bag jama karaya tha."
+        }
+      ]
+    }
+  ],
+  "mechanics": {
+    "cctvRecord": "cctv",
+    "cctvEvidence": "E09",
+    "pickupFrame": 2,
+    "photoRecord": "photographs",
+    "photoEvidence": "E06",
+    "recoveryEvidence": "E10",
+    "invoiceEvidence": "E01",
+    "verifiedEvidence": "E03",
+    "searchLocation": "office",
+    "challengeCharacter": "ARJUN",
+    "challengeDeduction": "D_2",
+    "confessionEvidence": "E10",
+    "confessionQuestion": "Q_A3",
+    "challengeObservation": "challenged-alibi",
+    "recoveryTarget": "ARJUN",
+    "crimeCode": "theft",
+    "optionalScores": []
+  },
+  "tours": [
+    {
+      "id": "tour_canteen",
+      "label": "Canteen Investigation",
+      "guide": "PRIYA",
+      "scene": "academy",
+      "triggerKeywords": [
+        "canteen",
+        "priya",
+        "tea"
+      ],
+      "stops": [
+        {
+          "position": [
+            -5.15,
+            0,
+            -2
+          ],
+          "lookAt": [
+            -7.65,
+            0,
+            -3.15
+          ],
+          "line": "Canteen ka main entrance yahan hai sir.",
+          "durationSec": 5
+        },
+        {
+          "position": [
+            -7.65,
+            0,
+            -3.15
+          ],
+          "lookAt": [
+            -8.95,
+            0,
+            -5.85
+          ],
+          "line": "Counter par Vikram ka bag 10:05 PM par chhoda gaya tha.",
+          "durationSec": 5,
+          "observation": "Bag missing from counter."
+        },
+        {
+          "position": [
+            -8.95,
+            0,
+            -5.85
+          ],
+          "lookAt": [
+            -3.95,
+            0,
+            -1.35
+          ],
+          "line": "CCTV monitor yahan hai, 10:19 PM ka footage check karein.",
+          "durationSec": 5,
+          "requestRecord": "cctv"
+        }
+      ]
+    }
+  ]
+}
