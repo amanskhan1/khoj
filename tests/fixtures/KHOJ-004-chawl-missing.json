@@ -9,6 +9,14 @@
   "difficulty": "Easy",
   "duration": "25-35 mins",
   "complaint": "Sir, Room 101 ke Meera raat se gayab hai — uska phone aur chai cup corridor mein pada tha.",
+  "intro": {
+    "style": "station_call",
+    "callerLabel": "SHANTI CHAWL · ROOM 101",
+    "complainantLine": "Hello Thana? Main Shanti Chawl se Kiran bol rahi hoon — Room 101 ki Meera raat se gayab hai, phone corridor mein pada hai!",
+    "rameshLine": "Ji naam note kar liya… aap corridor mein kisi cheez ko chhuyiyega mat. Inspector sahab ko abhi batata hoon.",
+    "briefLine": "Sir, abhi landline par Shanti Chawl se call aaya tha — ek tenant raat se gayab hai, corridor mein phone aur chai cup mile hain.",
+    "complainantAtStationAfterIntro": false
+  },
   "worldBlueprint": {
     "locations": [
       {

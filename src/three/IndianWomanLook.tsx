@@ -15,6 +15,8 @@ import {
   Vector3,
 } from 'three'
 
+import type { FemaleWalkStyle } from '../game/gender'
+
 export type IndianWomanStyle = {
   kurti: string
   salwar: string
@@ -23,9 +25,12 @@ export type IndianWomanStyle = {
   gajra?: boolean
   skin: string
   hairColor: string
+  walkStyle: FemaleWalkStyle
+  simple?: boolean
 }
 
 export const INDIAN_FEMALE_PRESETS: Record<string, IndianWomanStyle> = {
+  // Rich society lady / matriarch (silk zari look, regal saree-glide walk)
   'female:bun_maroon': {
     kurti: '#8f293b',
     salwar: '#e9dfcb',
@@ -34,14 +39,31 @@ export const INDIAN_FEMALE_PRESETS: Record<string, IndianWomanStyle> = {
     gajra: true,
     skin: '#d9a47f',
     hairColor: '#191310',
+    walkStyle: 'rich',
   },
+  // Working-class / canteen attendant / cook (grounded purposeful walk)
   'female:teal': {
     kurti: '#1f706b',
     salwar: '#ebe3d0',
     dupatta: '#e2b75c',
     skin: '#dca884',
     hairColor: '#1a1410',
+    walkStyle: 'working',
+    simple: true,
   },
+  // Poor / domestic help / vendor (muted cotton saree/kurti, simple bun, grounded sturdy walk)
+  'female:working_cotton': {
+    kurti: '#8d5b3e',
+    salwar: '#d7cab0',
+    dupatta: '#b57b52',
+    juda: true,
+    gajra: false,
+    skin: '#c88e68',
+    hairColor: '#18120e',
+    walkStyle: 'working',
+    simple: true,
+  },
+  // Rich festive society lady (saffron silk & gajra, smooth saree-glide walk)
   'female:saffron': {
     kurti: '#c48625',
     salwar: '#ede5d4',
@@ -50,20 +72,34 @@ export const INDIAN_FEMALE_PRESETS: Record<string, IndianWomanStyle> = {
     gajra: true,
     skin: '#d59f79',
     hairColor: '#181310',
+    walkStyle: 'rich',
   },
+  // Young Indian girl / student / sister (bright casual kurti, flowing hair, lively youthful walk)
+  'female:girl_pink': {
+    kurti: '#d16d88',
+    salwar: '#f2ece0',
+    dupatta: '#f3d9a4',
+    skin: '#e0ad89',
+    hairColor: '#1b1512',
+    walkStyle: 'girl',
+  },
+  // Professional / office / educated woman (composed traditional walk)
   'female:navy': {
     kurti: '#2c487f',
     salwar: '#eae2d0',
     dupatta: '#df9aa6',
     skin: '#dba682',
     hairColor: '#1a1411',
+    walkStyle: 'traditional',
   },
+  // Traditional middle-class neighbour / housewife (balanced feminine walk)
   'female:maroon': {
     kurti: '#a83658',
     salwar: '#ece2ce',
     dupatta: '#e5c678',
     skin: '#daa580',
     hairColor: '#1a1410',
+    walkStyle: 'traditional',
   },
 }
 
@@ -251,11 +287,14 @@ export function IndianWomanAccessories({
       items.push({ bone, group: g })
     }
 
-    // 1. Pelvis bone: graceful flared Indian A-line Kurti/Kameez lower hem + gold zari border
+    // 1. Pelvis bone: graceful flared Indian A-line Kurti/Kameez lower hem (+ zari border for non-simple outfits)
     attachToBone('pelvis', g => {
       const skirt = new Mesh(kurtiSkirtGeo, kurtiMat)
-      const hem = new Mesh(zariHemGeo, goldMat)
-      g.add(skirt, hem)
+      g.add(skirt)
+      if (!style.simple) {
+        const hem = new Mesh(zariHemGeo, goldMat)
+        g.add(hem)
+      }
     })
 
     // 2. Head bone: full natural black hair scalp cap + bindi + flush gold jhumkas + juda/gajra OR long hair
@@ -298,22 +337,24 @@ export function IndianWomanAccessories({
       g.add(front)
     })
 
-    // 4. Delicate gold bangles on both wrists
-    for (const wristBone of ['hand_l', 'hand_r']) {
-      const bone = bodyMesh.skeleton.bones.find(b => b.name === wristBone)
-      if (!bone) continue
-      const g = new Group()
-      for (const dy of [-0.012, -0.023]) {
-        const b = new Mesh(bangleGeo, goldMat)
-        b.rotation.x = Math.PI / 2
-        b.position.y = dy
-        g.add(b)
+    // 4. Delicate gold bangles on both wrists (fewer/subtle on simple working attire)
+    if (!style.simple) {
+      for (const wristBone of ['hand_l', 'hand_r']) {
+        const bone = bodyMesh.skeleton.bones.find(b => b.name === wristBone)
+        if (!bone) continue
+        const g = new Group()
+        for (const dy of [-0.012, -0.023]) {
+          const b = new Mesh(bangleGeo, goldMat)
+          b.rotation.x = Math.PI / 2
+          b.position.y = dy
+          g.add(b)
+        }
+        items.push({ bone, group: g })
       }
-      items.push({ bone, group: g })
     }
 
     return { items, kurtiMat, dupMat, hairMat }
-  }, [body, style.kurti, style.dupatta, style.hairColor, style.juda, style.gajra])
+  }, [body, style.kurti, style.dupatta, style.hairColor, style.juda, style.gajra, style.simple])
 
   useEffect(() => {
     if (!attached) return

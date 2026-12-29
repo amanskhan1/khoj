@@ -420,8 +420,8 @@ export function DehradunMap({
             strokeDasharray="2.2 1.8"
             opacity={hasComplaintLead ? 0.95 : 0.25}
           />
-          <text x="5" y="7.5" fill="#89a196" fontSize="2.8" letterSpacing="0.8">DEHRADUN SECTOR · RAINY MORNING</text>
-          <text x="95" y="48.5" textAnchor="end" fill="#7da38a" fontSize="2.3">{(crimeSceneLabel || 'SECTOR').slice(0, 28).toUpperCase()}</text>
+          <text x="5" y="7.5" fill="#89a196" fontSize="2.8" letterSpacing="0.8">DEHRADUN SECTOR · DISPATCH MAP</text>
+          <text x="95" y="48.5" textAnchor="end" fill="#7da38a" fontSize="2.0">{(crimeSceneLabel || 'SECTOR').slice(0, 40).toUpperCase()}</text>
           <text x="91" y="53" fill="#c9b478" fontSize="3.1" fontWeight="700">N ↑</text>
         </svg>
 

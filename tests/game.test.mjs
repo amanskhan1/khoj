@@ -1,5 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import fs from 'node:fs'
 import {
  targets,
  academyTargets,
@@ -15,10 +16,14 @@ import {
  clipSegmentToWalls,
  findPath2D,
  hasClearLine2D,
+ isWalkablePoint,
 } from '../src/game/floorplan.ts'
+import { designCaseWorld } from '../src/designer/caseDesigner.ts'
+import { buildDynamicTours, findClearTourStart } from '../src/game/dynamicTours.ts'
 import { InvestigationEngine, LocalCaseProvider } from '../src/investigation/engine.ts'
 import { case001 } from '../src/investigation/case001.ts'
 import { MemoryRepository } from '../src/investigation/persistence.ts'
+import { isFemalePerson, pickFemalePreset } from '../src/game/gender.ts'
 
 test('station targets have stable unique IDs, positive ranges and finite coordinates',()=>{
  assert.equal(new Set(targets.map(x=>x.id)).size,targets.length)
@@ -155,4 +160,135 @@ test('A* pathfinding routes cleanly around jeep, canteen counter, nets and every
   px=wx;pz=wz
  }
  assert.ok(Math.hypot(px-7.8,pz+2.2)<0.25,`net path did not reach goal: (${px},${pz})`)
+})
+
+test('station back-wall file racks block clipping and preserve Ramesh-to-cabin route',()=>{
+ const obs=getSceneObstacles('station',{'cabin-door':true,'interview-door':true})
+ const cir=getSceneStaticCircles('station')
+ const bnd=getSceneBounds('station')
+ // Walking straight into the file rack behind Ramesh stops cleanly outside z=-0.28
+ const [,rz]=resolveMoveWithSliding(0.5,1.0,0.5,-0.7,CHARACTER_RADIUS,obs,cir,bnd)
+ assert.ok(rz>-0.28,`expected back-wall file rack to block, got z=${rz}`)
+ // Ramesh's walk route from reception ([-1.5, 1.4]) into Inspector cabin ([-7.05, -2.5]) stays clear
+ const path=findPath2D(-1.5,1.4,-7.05,-2.5,CHARACTER_RADIUS,obs,cir,bnd)
+ assert.ok(path.length>=1,'expected clear A* route from reception to cabin')
+ let px=-1.5,pz=1.4
+ for(const [wx,wz] of path){
+  assert.ok(hasClearLine2D(px,pz,wx,wz,CHARACTER_RADIUS*0.9,obs,cir,bnd),`station route (${px},${pz})->(${wx},${wz}) clips obstacle`)
+  px=wx;pz=wz
+ }
+ assert.ok(Math.hypot(px+7.05,pz+2.5)<0.25,`station route did not reach cabin: (${px},${pz})`)
+})
+
+test('case intro config validates supported styles and exposes intro in publicView',()=>{
+ const directCase={...structuredClone(case001),intro:{style:'direct_call',callerLabel:'VIP CALLER',complainantAtStationAfterIntro:false}}
+ const eng=new InvestigationEngine(new LocalCaseProvider([directCase]),directCase.id)
+ assert.equal(eng.publicView().intro?.style,'direct_call')
+ assert.equal(eng.publicView().intro?.callerLabel,'VIP CALLER')
+ assert.equal(eng.publicView().intro?.complainantAtStationAfterIntro,false)
+
+ const badCase={...structuredClone(case001),intro:{style:'helicopter_drop'}}
+ assert.throws(()=>new InvestigationEngine(new LocalCaseProvider([badCase]),badCase.id),/Invalid intro\.style/)
+
+ const briefCase={...structuredClone(case001),intro:{style:'constable_brief',briefLine:'Written complaint on desk.'}}
+ const engBrief=new InvestigationEngine(new LocalCaseProvider([briefCase]),briefCase.id)
+ assert.equal(engBrief.publicView().intro?.style,'constable_brief')
+})
+
+test('female presets classify rich, girl, working, and traditional Indian women distinctly',()=>{
+ assert.equal(isFemalePerson('SUNITA','Sunita Kapoor','Mother / Complainant'),true)
+ assert.equal(pickFemalePreset('SUNITA','Mother / Complainant'),'female:bun_maroon')
+ assert.equal(pickFemalePreset('ANJALI','College Student / Sister'),'female:girl_pink')
+ assert.equal(pickFemalePreset('KAMLA','Maid / Domestic Helper'),'female:working_cotton')
+ assert.equal(pickFemalePreset('PRIYA','Canteen Attendant / Witness'),'female:teal')
+ assert.equal(pickFemalePreset('DR_MEERA','Doctor / Wife'),'female:navy')
+ assert.equal(pickFemalePreset('KIRAN','Neighbour / Complainant'),'female:maroon')
+})
+
+test('dynamic tours empower every character across all cases without leaking hidden recovery clues',()=>{
+ const stored=JSON.parse(fs.readFileSync(new URL('../server/data/cases.json',import.meta.url),'utf8'))
+
+ // 1. KHOJ-001: keeps manual rahul-canteen-tour without duplicating, adds uncovered worldObjects & known NPCs
+ const e1=new InvestigationEngine(new LocalCaseProvider([case001]),'KHOJ-001')
+ const v1=e1.publicView()
+ const rahulTours=buildDynamicTours({
+  guideId:'RAHUL',
+  manualTours:v1.tours,
+  people:v1.people,
+  knownPeople:v1.knownPeople,
+  victimId:v1.victimId,
+  discoveredEvidence:v1.evidence,
+  discoveredEvidenceIds:v1.state.evidence,
+  canSurrender:v1.canSurrender,
+  mechanics:{confessionEvidence:v1.mechanics.confessionEvidence,recoveryEvidence:v1.mechanics.recoveryEvidence},
+  confrontationTargets:['AMIT'],
+  worldObjects:v1.worldObjects,
+ })
+ assert.equal(rahulTours.filter(t=>t.id==='rahul-canteen-tour').length,1)
+ assert.ok(rahulTours.some(t=>t.id.includes('obj-chai-stain')),'Rahul should auto-get spilled chai stain tour')
+ assert.ok(rahulTours.some(t=>t.id.includes('obj-office-register')),'Rahul should auto-get register tour')
+
+ // 2. KHOJ-003: Sunita gets flat props (NOT Raju's hidden village blood cloth!), Ranger gets forest props, Raju hides E04 until surrender/discovery
+ const k3=stored.find(c=>c.id==='KHOJ-003').caseDef
+ const wp3=designCaseWorld(k3)
+ const e3=new InvestigationEngine(new LocalCaseProvider([k3]),'KHOJ-003')
+ const v3=e3.publicView()
+ const makeK3Tours=(guideId,view)=>buildDynamicTours({
+  guideId,
+  manualTours:view.tours,
+  people:view.people,
+  knownPeople:view.knownPeople,
+  victimId:view.victimId,
+  discoveredEvidence:view.evidence,
+  discoveredEvidenceIds:view.state.evidence,
+  canSurrender:view.canSurrender,
+  mechanics:{confessionEvidence:view.mechanics.confessionEvidence,recoveryEvidence:view.mechanics.recoveryEvidence},
+  confrontationTargets:['RAJU'],
+  worldPlan:wp3,
+ })
+ const sunitaTours=makeK3Tours('SUNITA',v3)
+ assert.ok(sunitaTours.some(t=>t.id.includes('flat-vase')),'Sunita should show broken vase')
+ assert.ok(!sunitaTours.some(t=>t.id.includes('car-cloth')),'Sunita must NOT leak Raju bloodstained cloth')
+ const rangerTours=makeK3Tours('RANGER',v3)
+ assert.ok(rangerTours.some(t=>t.id.includes('forest-tyres')),'Ranger should show muddy tyre marks')
+ const rajuBefore=makeK3Tours('RAJU',v3)
+ assert.ok(!rajuBefore.some(t=>t.id.includes('car-cloth')),'Raju must NOT auto-expose secret E04 before discovery/surrender')
+ const rameshBefore3=makeK3Tours('RAMESH',v3)
+ assert.ok(!rameshBefore3.some(t=>t.id.includes('car-cloth')),'Ramesh must NOT leak undiscovered recoveryEvidence E04')
+
+ // 3. KHOJ-004 (ZERO manual tours!): Kiran gets chawl props, Suresh hides E03 duffel bag before discovery
+ const k4=stored.find(c=>c.id==='KHOJ-004').caseDef
+ const wp4=designCaseWorld(k4)
+ const e4=new InvestigationEngine(new LocalCaseProvider([k4]),'KHOJ-004')
+ const v4=e4.publicView()
+ const makeK4Tours=(guideId,view)=>buildDynamicTours({
+  guideId,
+  manualTours:view.tours,
+  people:view.people,
+  knownPeople:view.knownPeople,
+  victimId:view.victimId,
+  discoveredEvidence:view.evidence,
+  discoveredEvidenceIds:view.state.evidence,
+  canSurrender:view.canSurrender,
+  mechanics:{confessionEvidence:view.mechanics.confessionEvidence,recoveryEvidence:view.mechanics.recoveryEvidence},
+  confrontationTargets:['SURESH'],
+  worldPlan:wp4,
+ })
+ const kiranTours=makeK4Tours('KIRAN',v4)
+ assert.ok(kiranTours.some(t=>t.id.includes('chawl-note')),'Kiran should show torn note')
+ assert.ok(kiranTours.some(t=>t.id.includes('chawl-phone')),'Kiran should show cracked phone')
+ assert.ok(!kiranTours.some(t=>t.id.includes('home-bag')),'Kiran must NOT leak Suresh hidden duffel bag')
+ const sureshBefore=makeK4Tours('SURESH',v4)
+ assert.ok(sureshBefore.some(t=>t.id.includes('home-register')),'Suresh can show his debt ledger')
+ assert.ok(!sureshBefore.some(t=>t.id.includes('home-bag')),'Suresh must hide E03 duffel bag before discovery')
+ e4.dispatch({type:'OBSERVE',observation:'found-bag',evidence:'E03'})
+ const sureshAfter=makeK4Tours('SURESH',e4.publicView())
+ assert.ok(sureshAfter.some(t=>t.id.includes('home-bag')),'Suresh can show duffel bag once discovered')
+
+ // 4. findClearTourStart avoids walls and furniture near station desk
+ const stObs=getSceneObstacles('station',{'cabin-door':true})
+ const stCir=getSceneStaticCircles('station')
+ const stBnd=getSceneBounds('station')
+ const safeStart=findClearTourStart([-8.2,0,-6.05],stObs,stCir,stBnd)
+ assert.ok(isWalkablePoint(safeStart[0],safeStart[2],CHARACTER_RADIUS,stObs,stCir,stBnd),`expected clear tour start, got ${safeStart}`)
 })

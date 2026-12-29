@@ -39,9 +39,13 @@ function makeSurfaceTexture(baseHex: string, lineHex: string, repeat = 8) {
 export function ProceduralScene({
   plan,
   jeepDriving = false,
+  collectedEvidence = [],
+  observedKeys = [],
 }: {
   plan: CompiledScenePlan
   jeepDriving?: boolean
+  collectedEvidence?: string[]
+  observedKeys?: string[]
 }) {
   const tileTex = useMemo(() => makeSurfaceTexture('#c6baa4', '#9e927e', 6), [])
   const woodTex = useMemo(() => makeSurfaceTexture('#6f4f38', '#523927', 5), [])
@@ -126,22 +130,33 @@ export function ProceduralScene({
         </group>
       ))}
 
-      {/* Dynamic story & clue props (with glowing golden discovery ring!) */}
-      {plan.props.map(cp => (
-        <group key={cp.id} position={cp.position} rotation={[0, cp.rotationY || 0, 0]} scale={cp.scale}>
-          <AssetLibraryMesh kind={cp.asset} tint={cp.tint} highlight />
-          <mesh position={[0, 0.035, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-            <ringGeometry args={[0.48, 0.56, 20]} />
-            <meshBasicMaterial color="#f5c542" transparent opacity={0.55} />
-          </mesh>
-        </group>
-      ))}
+      {/* Dynamic story & clue props — collected evidence vanishes cleanly from the 3D scene! */}
+      {plan.props.map(cp => {
+        if (cp.revealsEvidence && collectedEvidence.includes(cp.revealsEvidence)) {
+          return null
+        }
+        const alreadyObserved =
+          !!cp.observation && observedKeys.includes(cp.observation) && !cp.revealsEvidence
+        return (
+          <group key={cp.id} position={cp.position} rotation={[0, cp.rotationY || 0, 0]} scale={cp.scale}>
+            <AssetLibraryMesh kind={cp.asset} tint={cp.tint} highlight={!alreadyObserved} />
+            <mesh position={[0, 0.035, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+              <ringGeometry args={[0.48, 0.56, 20]} />
+              <meshBasicMaterial
+                color={alreadyObserved ? '#3bd186' : '#f5c542'}
+                transparent
+                opacity={alreadyObserved ? 0.35 : 0.65}
+              />
+            </mesh>
+          </group>
+        )
+      })}
 
       {/* Parked Police Jeep */}
       <PoliceJeep position={plan.jeepPos} driving={jeepDriving} />
 
-      {/* Atmosphere rain */}
-      {isRain && <Rain3D />}
+      {/* Atmosphere rain — strictly outdoor only (never rain inside flats/homes!) */}
+      {isRain && plan.setting !== 'indoor' && <Rain3D />}
     </>
   )
 }

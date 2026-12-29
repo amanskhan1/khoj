@@ -98,7 +98,7 @@ export function CaseOverlay({
   initialTab: OverlayTab
   lastMessage: string
   qaLog?: QaLogEntry[]
-  onAction: (action: Action) => Outcome | undefined
+  onAction: (action: Action, options?: { silent?: boolean }) => Outcome | undefined
   onClose: () => void
   onRestart: () => void
 }) {
@@ -136,6 +136,25 @@ export function CaseOverlay({
 
   const actual = view.state
   const m = view.mechanics
+  const isCase001 = view.case.id === 'KHOJ-001'
+  const cctvRec = view.records.find(r => r.id === m.cctvRecord)
+  const cctvEv = view.evidence.find(e => e.id === m.cctvEvidence)
+  const photoRec = view.records.find(r => r.id === m.photoRecord)
+  const photoEv = view.evidence.find(e => e.id === m.photoEvidence)
+  const cctvTitle = isCase001
+    ? 'Canteen CCTV Feed · CAM 01'
+    : cctvEv?.title || cctvRec?.label || 'CCTV / Entry Record'
+  const photoTitle = isCase001
+    ? `Photo Sequence (${m.photoEvidence})`
+    : `${photoEv?.title || photoRec?.label || 'Case Photos'} (${m.photoEvidence})`
+  const extraMediaEvidence = isCase001
+    ? []
+    : view.evidence.filter(
+        ev =>
+          ev.id !== m.cctvEvidence &&
+          ev.id !== m.photoEvidence &&
+          /^(photo|photograph|cctv|video|image|media)/i.test(ev.category || ''),
+      )
   const victimIds = new Set(view.victimIds || [view.victimId])
   const toggle = (value: string, set: React.Dispatch<React.SetStateAction<string[]>>) => {
     sound.playClick()
@@ -268,7 +287,7 @@ export function CaseOverlay({
         {lastMessage && <div className="modal-status">{lastMessage}</div>}
 
         <div className="case-modal-body">
-          {actual.result ? (
+          {actual.result && tab === 'report' ? (
             <div className="modal-card paper-card">
               <div className="stamp-row">
                 <Stamp
@@ -366,7 +385,7 @@ export function CaseOverlay({
                                 {e.time ? ` · ${e.time}` : ''}
                               </small>
                               {e.visual && <EvidenceVisual visual={e.visual} />}
-                              {e.id === m.cctvEvidence && (
+                              {isCase001 && e.id === m.cctvEvidence && (
                                 <button
                                   type="button"
                                   className="media-thumb-btn"
@@ -376,7 +395,7 @@ export function CaseOverlay({
                                   <span className="zoom-hint">Click to zoom CCTV</span>
                                 </button>
                               )}
-                              {e.id === 'E05' && (
+                              {isCase001 && e.id === 'E05' && (
                                 <button
                                   type="button"
                                   className="media-thumb-btn"
@@ -386,7 +405,7 @@ export function CaseOverlay({
                                   <span className="zoom-hint">Click to zoom photograph</span>
                                 </button>
                               )}
-                              {e.id === m.photoEvidence && (
+                              {isCase001 && e.id === m.photoEvidence && (
                                 <button
                                   type="button"
                                   className="media-thumb-btn"
@@ -409,17 +428,28 @@ export function CaseOverlay({
                   {actual.evidence.includes(m.invoiceEvidence) && actual.evidence.includes(m.recoveryEvidence) && (
                     <div className="modal-card highlight-card">
                       <div className="panel-head">
-                        <h4>Verify Device Serial Match</h4>
+                        <h4>{isCase001 ? 'Verify Device Serial Match' : 'Verify Forensic Match Code'}</h4>
                         {actual.evidence.includes(m.verifiedEvidence) && <Stamp label="MATCHED" tone="green" />}
                       </div>
                       <p>
-                        Invoice serial: <b>{view.serialMatch || '—'}</b> · Recovered item: <b>{view.serialMatch || '—'}</b>
+                        {isCase001
+                          ? 'Invoice serial'
+                          : view.evidence.find(e => e.id === m.invoiceEvidence)?.title || m.invoiceEvidence}
+                        : <b>{view.serialMatch || '—'}</b> ·{' '}
+                        {isCase001
+                          ? 'Recovered item'
+                          : view.evidence.find(e => e.id === m.recoveryEvidence)?.title || m.recoveryEvidence}
+                        : <b>{view.serialMatch || '—'}</b>
                       </p>
                       <div className="row">
                         <input
                           value={serial}
                           onChange={e => setSerial(e.target.value)}
-                          placeholder={view.serialMatch ? `Enter serial (${view.serialMatch})` : 'Enter serial number'}
+                          placeholder={
+                            isCase001
+                              ? view.serialMatch ? `Enter serial (${view.serialMatch})` : 'Enter serial number'
+                              : view.serialMatch ? `Enter match code (${view.serialMatch})` : 'Enter verification code'
+                          }
                         />
                         <button
                           className="primary-btn"
@@ -466,20 +496,24 @@ export function CaseOverlay({
 
               {tab === 'media' && (
                 <>
-                  {/* 1. Canteen CCTV CAM 01 */}
+                  {/* 1. Primary CCTV / Log Record (fully dynamic per case!) */}
                   <div className="modal-card">
                     <div className="panel-head">
-                      <h4>Canteen CCTV Feed · CAM 01</h4>
+                      <h4>{cctvTitle}</h4>
                       <div className="row">
                         {actual.evidence.includes(m.cctvEvidence) && <Stamp label="CAPTURED" tone="green" />}
-                        {actual.observations.includes(`record:${m.cctvRecord}`) && (
+                        {isCase001 && actual.observations.includes(`record:${m.cctvRecord}`) && (
                           <button onClick={() => { sound.playShutter(); setLightbox('cctv') }}>Zoom</button>
                         )}
                       </div>
                     </div>
                     {!actual.observations.includes(`record:${m.cctvRecord}`) ? (
                       <>
-                        <p className="muted">CCTV recording unlock karne ke liye click karein (ya scene / constable se maangein).</p>
+                        <p className="muted">
+                          {isCase001
+                            ? 'CCTV recording unlock karne ke liye click karein (ya scene / constable se maangein).'
+                            : `${cctvRec?.label || 'Record'} unlock karne ke liye click karein (ya scene / constable se maangein).`}
+                        </p>
                         <div className="row">
                           <button
                             className="primary-btn"
@@ -488,11 +522,11 @@ export function CaseOverlay({
                               onAction({ type: 'REQUEST', record: m.cctvRecord })
                             }}
                           >
-                            Request & View CCTV
+                            {isCase001 ? 'Request & View CCTV' : `Request ${cctvRec?.label || 'Record'}`}
                           </button>
                         </div>
                       </>
-                    ) : (
+                    ) : isCase001 ? (
                       <>
                         <button
                           type="button"
@@ -517,48 +551,89 @@ export function CaseOverlay({
                           </button>
                         </div>
                       </>
-                    )}
-                  </div>
-
-                  {/* 2. Team Photograph (E05 from Mohan) */}
-                  <div className="modal-card">
-                    <div className="panel-head">
-                      <h4>Team Photograph · 10:21 AM (E05)</h4>
-                      <div className="row">
-                        {actual.evidence.includes('E05') && <Stamp label="COLLECTED" tone="green" />}
-                        {actual.evidence.includes('E05') && (
-                          <button onClick={() => { sound.playPaper(); setLightbox('team') }}>Zoom</button>
-                        )}
-                      </div>
-                    </div>
-                    {actual.evidence.includes('E05') ? (
-                      <button
-                        type="button"
-                        className="media-thumb-btn"
-                        onClick={() => { sound.playPaper(); setLightbox('team') }}
-                      >
-                        <TeamArt />
-                        <span className="zoom-hint">Click to inspect full photograph</span>
-                      </button>
                     ) : (
-                      <p className="muted">Cricket Academy Canteen ke paas <b>Mohan Joshi</b> se team photograph maangein.</p>
+                      <>
+                        {cctvEv?.visual && <EvidenceVisual visual={cctvEv.visual} />}
+                        {cctvEv ? (
+                          <p>{cctvEv.description}{cctvEv.time ? ` · ${cctvEv.time}` : ''}</p>
+                        ) : (
+                          <>
+                            <p className="muted">Record unlock ho chuka hai — evidence mein add karne ke liye capture karein.</p>
+                            {!actual.evidence.includes(m.cctvEvidence) && (
+                              <div className="row">
+                                <button
+                                  className="primary-btn"
+                                  onClick={() => {
+                                    sound.playShutter()
+                                    onAction({ type: 'CAPTURE_CCTV', frame: m.pickupFrame })
+                                  }}
+                                >
+                                  Capture Record ({m.cctvEvidence})
+                                </button>
+                              </div>
+                            )}
+                          </>
+                        )}
+                      </>
                     )}
                   </div>
 
-                  {/* 3. Original Photo Sequence */}
+                  {/* 2. Case-1 Team Photograph ONLY for KHOJ-001; other cases show their own collected media */}
+                  {isCase001 && (
+                    <div className="modal-card">
+                      <div className="panel-head">
+                        <h4>Team Photograph · 10:21 AM (E05)</h4>
+                        <div className="row">
+                          {actual.evidence.includes('E05') && <Stamp label="COLLECTED" tone="green" />}
+                          {actual.evidence.includes('E05') && (
+                            <button onClick={() => { sound.playPaper(); setLightbox('team') }}>Zoom</button>
+                          )}
+                        </div>
+                      </div>
+                      {actual.evidence.includes('E05') ? (
+                        <button
+                          type="button"
+                          className="media-thumb-btn"
+                          onClick={() => { sound.playPaper(); setLightbox('team') }}
+                        >
+                          <TeamArt />
+                          <span className="zoom-hint">Click to inspect full photograph</span>
+                        </button>
+                      ) : (
+                        <p className="muted">Cricket Academy Canteen ke paas <b>Mohan Joshi</b> se team photograph maangein.</p>
+                      )}
+                    </div>
+                  )}
+
+                  {extraMediaEvidence.map(ev => (
+                    <div className="modal-card" key={ev.id}>
+                      <div className="panel-head">
+                        <h4>{ev.title} ({ev.id})</h4>
+                        <Stamp label="COLLECTED" tone="green" />
+                      </div>
+                      {ev.visual && <EvidenceVisual visual={ev.visual} />}
+                      <p>{ev.description}{ev.time ? ` · ${ev.time}` : ''}</p>
+                    </div>
+                  ))}
+
+                  {/* 3. Original Photo Sequence / Case Photos */}
                   <div className="modal-card">
                     <div className="panel-head">
-                      <h4>Photo Sequence ({m.photoEvidence})</h4>
+                      <h4>{photoTitle}</h4>
                       <div className="row">
                         {actual.evidence.includes(m.photoEvidence) && <Stamp label="INSPECTED" tone="green" />}
-                        {actual.evidence.includes(m.photoEvidence) && (
+                        {isCase001 && actual.evidence.includes(m.photoEvidence) && (
                           <button onClick={() => { sound.playPaper(); setLightbox('sequence') }}>Zoom</button>
                         )}
                       </div>
                     </div>
                     {!actual.observations.includes(`record:${m.photoRecord}`) ? (
                       <>
-                        <p className="muted">Original frames unlock karne ke liye click karein (ya records check karein).</p>
+                        <p className="muted">
+                          {photoRec?.label
+                            ? `${photoRec.label} unlock karne ke liye click karein (ya scene / records check karein).`
+                            : 'Original frames unlock karne ke liye click karein (ya records check karein).'}
+                        </p>
                         <button
                           className="primary-btn"
                           onClick={() => {
@@ -567,7 +642,7 @@ export function CaseOverlay({
                             if (res?.ok) onAction({ type: 'INSPECT_PHOTO' })
                           }}
                         >
-                          Request & Inspect Photos
+                          Request &amp; Inspect {isCase001 ? 'Photos' : photoRec?.label || 'Photos'}
                         </button>
                       </>
                     ) : (
@@ -580,18 +655,25 @@ export function CaseOverlay({
                               onAction({ type: 'INSPECT_PHOTO' })
                             }}
                           >
-                            Inspect Sequence
+                            Inspect {isCase001 ? 'Sequence' : photoRec?.label || 'Photos'}
                           </button>
                         )}
                         {actual.evidence.includes(m.photoEvidence) && (
-                          <button
-                            type="button"
-                            className="media-thumb-btn"
-                            onClick={() => { sound.playPaper(); setLightbox('sequence') }}
-                          >
-                            <PhotoSequence />
-                            <span className="zoom-hint">Click to inspect full sequence</span>
-                          </button>
+                          isCase001 ? (
+                            <button
+                              type="button"
+                              className="media-thumb-btn"
+                              onClick={() => { sound.playPaper(); setLightbox('sequence') }}
+                            >
+                              <PhotoSequence />
+                              <span className="zoom-hint">Click to inspect full sequence</span>
+                            </button>
+                          ) : (
+                            <>
+                              {photoEv?.visual && <EvidenceVisual visual={photoEv.visual} />}
+                              {photoEv && <p>{photoEv.description}{photoEv.time ? ` · ${photoEv.time}` : ''}</p>}
+                            </>
+                          )
                         )}
                       </>
                     )}
@@ -909,35 +991,53 @@ export function CaseOverlay({
             <div className="panel-head">
               <strong>
                 {lightbox === 'cctv'
-                  ? `CAM 01 · ${cctvFrames[frame][0]} — Canteen CCTV`
+                  ? isCase001
+                    ? `CAM 01 · ${cctvFrames[frame][0]} — Canteen CCTV`
+                    : cctvTitle
                   : lightbox === 'team'
                     ? 'Team Photograph · 10:21 AM (E05)'
-                    : 'Academy Photo Sequence · 10:24 AM (E15)'}
+                    : photoTitle}
               </strong>
               <button onClick={() => setLightbox(null)}>Close</button>
             </div>
             {lightbox === 'cctv' && (
-              <>
-                <CctvArt frame={frame} />
-                <p>{cctvFrames[frame][1]}</p>
-                <div className="row">
-                  <button onClick={() => setFrame(f => (f + 3) % 4)}>← Prev</button>
-                  <button onClick={() => setPlaying(p => !p)}>{playing ? 'Pause' : 'Play'}</button>
-                  <button onClick={() => setFrame(f => (f + 1) % 4)}>Next →</button>
-                  <button
-                    className="primary-btn"
-                    onClick={() => {
-                      sound.playShutter()
-                      onAction({ type: 'CAPTURE_CCTV', frame })
-                    }}
-                  >
-                    Capture Frame
-                  </button>
-                </div>
-              </>
+              isCase001 ? (
+                <>
+                  <CctvArt frame={frame} />
+                  <p>{cctvFrames[frame][1]}</p>
+                  <div className="row">
+                    <button onClick={() => setFrame(f => (f + 3) % 4)}>← Prev</button>
+                    <button onClick={() => setPlaying(p => !p)}>{playing ? 'Pause' : 'Play'}</button>
+                    <button onClick={() => setFrame(f => (f + 1) % 4)}>Next →</button>
+                    <button
+                      className="primary-btn"
+                      onClick={() => {
+                        sound.playShutter()
+                        onAction({ type: 'CAPTURE_CCTV', frame })
+                      }}
+                    >
+                      Capture Frame
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <>
+                  {cctvEv?.visual && <EvidenceVisual visual={cctvEv.visual} />}
+                  <p>{cctvEv?.description || 'Record unlocked.'}</p>
+                </>
+              )
             )}
-            {lightbox === 'team' && <TeamArt />}
-            {lightbox === 'sequence' && <PhotoSequence />}
+            {lightbox === 'team' && isCase001 && <TeamArt />}
+            {lightbox === 'sequence' && (
+              isCase001 ? (
+                <PhotoSequence />
+              ) : (
+                <>
+                  {photoEv?.visual && <EvidenceVisual visual={photoEv.visual} />}
+                  <p>{photoEv?.description || 'Photo record unlocked.'}</p>
+                </>
+              )
+            )}
           </div>
         </div>
       )}
@@ -1002,14 +1102,20 @@ export function TravelOverlay({
 }
 
 function ProofArt({ ev, view }: { ev: CaseView['evidence'][number]; view: CaseView }) {
-  if (ev.id === view.mechanics.cctvEvidence) return <CctvArt frame={view.mechanics.pickupFrame} />
-  if (ev.id === 'E05') return <TeamArt />
-  if (ev.id === view.mechanics.photoEvidence) return <PhotoSequence />
   if (ev.visual) return <EvidenceVisual visual={ev.visual} />
+  if (view.case.id === 'KHOJ-001') {
+    if (ev.id === view.mechanics.cctvEvidence) return <CctvArt frame={view.mechanics.pickupFrame} />
+    if (ev.id === 'E05') return <TeamArt />
+    if (ev.id === view.mechanics.photoEvidence) return <PhotoSequence />
+  }
   return (
     <div className="proof-text-preview">
       <span className="proof-cat-tag">{ev.category}</span>
       <p>{ev.description}</p>
+      <small className="muted">
+        Source: {ev.source}
+        {ev.time ? ` · ${ev.time}` : ''}
+      </small>
     </div>
   )
 }
@@ -1026,13 +1132,15 @@ export function DialogueOverlay({
   onStopFollow,
   onStartTour,
   onSolveAfterSurrender,
+  qaLog = [],
   availableTours = [],
+  liveContext,
   extraActions,
 }: {
   personId: string
   view: CaseView
   answer: string
-  onAction: (action: Action) => Outcome | undefined
+  onAction: (action: Action, options?: { silent?: boolean }) => Outcome | undefined
   onClose: () => void
   onCustomReply?: (text: string, personId: string, question?: string) => void
   onDismiss?: () => void
@@ -1040,7 +1148,17 @@ export function DialogueOverlay({
   onStopFollow?: (personId: string, reply?: string) => void
   onStartTour?: (tourId: string, reply?: string) => void
   onSolveAfterSurrender?: () => void
+  qaLog?: QaLogEntry[]
   availableTours?: GuidedTour[]
+  liveContext?: {
+    currentSceneId: string
+    currentSceneName: string
+    atmosphere?: string
+    speakerSituation?: string
+    isFollowing?: boolean
+    presentPeople?: string[]
+    visitedLocations?: string[]
+  }
   extraActions?: React.ReactNode
 }) {
   const [showProofTray, setShowProofTray] = useState(false)
@@ -1126,7 +1244,10 @@ export function DialogueOverlay({
           onAction({ type: 'ASK', character: person.id, question: m.confessionQuestion })
         }
         onCustomReply?.(
-          activeChain?.breakdownLine || 'Bas sir… ab main jhoot nahi bol sakta. Neeche "Ask surrender & Recover Phone" dabayein.',
+          activeChain?.breakdownLine ||
+            (view.case.id === 'KHOJ-001'
+              ? 'Bas sir… ab main jhoot nahi bol sakta. Neeche "Ask surrender & Recover Phone" dabayein.'
+              : 'Bas sir… ab main jhoot nahi bol sakta. Neeche "Ask surrender & Record Confession" dabayein.'),
           person.id,
           raw,
         )
@@ -1139,10 +1260,12 @@ export function DialogueOverlay({
       return
     }
 
-    // Layer 1: instant local matcher (₹0, 0ms)
+    // Layer 1 (AI-first): only instant physical commands (follow, stop, dismiss, tour, greeting)
+    // run locally; EVERY real question goes straight to the AI with persona, gated facts & full memory!
     const match = matchNpcFreeText(raw, person, {
       allowDismiss: !!onDismiss,
       tours: availableTours,
+      mode: 'ai_first',
     })
     if (match.kind === 'ask') {
       onAction({ type: 'ASK', character: person.id, question: match.questionId })
@@ -1169,46 +1292,91 @@ export function DialogueOverlay({
       return
     }
 
-    // Layer 2: backend NVIDIA NIM fallback (cached + capped + anti-spoiler, aware of presented proofs!)
+    // Layer 2: backend AI (cached + capped + server-filtered guarded facts + REAL multi-turn memory!)
     setAiThinking(true)
-    const isComplainant = person.role.toLowerCase().includes('complainant')
+    const isComplainant =
+      person.id.toUpperCase() === view.victimId.toUpperCase() ||
+      person.role.toLowerCase().includes('complainant')
+    const presentedEvidence = presented.map(id => {
+      const ev = view.evidence.find(x => x.id === id)
+      return ev ? `${id} (${ev.title}): ${ev.description}` : id
+    })
+    // ZERO mind-reading: suspects only see evidence that was ACTUALLY presented to them
+    // (complainants also know evidence sourced directly from their own statements).
+    const firstNameUpper = person.name.split(/\s+/)[0].toUpperCase()
+    const ownReportedFacts = isComplainant
+      ? view.evidence
+          .filter(ev => {
+            const src = ev.source.toUpperCase()
+            return src === person.id.toUpperCase() || src === firstNameUpper
+          })
+          .map(ev => `You already reported ${ev.id} (${ev.title}): ${ev.description}`)
+      : []
     const knownFacts = [
       `Character: ${person.name} (${person.role})`,
-      ...(!isComplainant
-        ? [`Important identity rule: You are NOT the complainant/victim. The missing item/phone is NOT yours; answer strictly as ${person.name} (${person.role}).`]
-        : []),
       ...person.aiFacts,
-      ...(presented.length > 0
-        ? [`Evidence ALREADY presented to you by Inspector: ${presented.map(id => {
-            const ev = view.evidence.find(x => x.id === id)
-            return ev ? `${id} (${ev.title}): ${ev.description}` : id
-          }).join(' | ')}`]
-        : []),
-      ...(answer ? [`Your very last spoken line to Inspector: "${answer}"`] : []),
+      ...ownReportedFacts,
       ...(canSurrender || (activeChain && (presented.includes(m.photoEvidence) || presented.includes(m.recoveryEvidence) || view.state.evidence.includes(m.confessionEvidence)))
-        ? ['CONFRONTATION STATE: Decisive proof has already been shown to you! Do NOT deny the evidence. Stay nervous/remorseful, stay consistent with your very last spoken line, and admit what happened honestly.']
+        ? ['CONFRONTATION STATE: Decisive proof has already been presented directly to you. Do NOT deny it; respond nervously/honestly consistent with what has been proven.']
         : []),
-      ...view.evidence
-        .filter(ev => ev.characters.includes(person.id))
-        .map(ev => `${ev.id}: ${ev.description}`),
-      ...view.state.dialogue
-        .filter(d => d.character === person.id)
-        .slice(-4)
-        .map(d => `Previously told: ${d.answer}`),
     ]
-    const recentHistory = view.state.dialogue
+    // Merge BOTH free-text AI turns (qaLog) AND preset ASK turns (view.state.dialogue) into true multi-turn memory!
+    const historyFromQa = qaLog
+      .filter(entry => entry.characterId.toUpperCase() === person.id.toUpperCase())
+      .map(entry => ({ q: entry.question, a: entry.answer }))
+    const historyFromPreset = view.state.dialogue
       .filter(d => d.character === person.id)
-      .slice(-4)
       .map(d => ({ q: d.question, a: d.answer }))
+    const mergedHistory: { q: string; a: string }[] = []
+    const seenPair = new Set<string>()
+    for (const item of [...historyFromPreset.slice(-4), ...historyFromQa.slice(-6)]) {
+      const key = `${item.q.toLowerCase()}||${item.a.toLowerCase().slice(0, 40)}`
+      if (seenPair.has(key)) continue
+      seenPair.add(key)
+      mergedHistory.push(item)
+    }
+    const recentHistory = mergedHistory.slice(-8)
+
+    const introStyle = view.intro?.style || 'walk_in'
+    const howReportedMap: Record<string, string> = {
+      walk_in: 'You personally walked into the Police Station to file this complaint.',
+      station_call: 'You called the Police Station landline to report this incident.',
+      direct_call: 'You called Inspector Vikram Singh directly on his mobile phone to report this incident.',
+      constable_brief: 'You submitted a written complaint (likhit darkhwast) to the Police Station.',
+    }
+    const openingReport = isComplainant
+      ? {
+          howReported: howReportedMap[introStyle] || howReportedMap.walk_in,
+          summary: view.case.complaint,
+          whatYouSaid: view.intro?.complainantLine || undefined,
+        }
+      : undefined
+
     const ai = await askNpcWithAi({
       investigationId: view.state.investigationId,
       input: raw,
-      speaker: { id: person.id, name: person.name, role: person.role },
+      speaker: { id: person.id, name: person.name, role: person.role, persona: person.persona },
       unlockedQuestions: person.questions,
-      unlockedTours: availableTours.map(t => ({ id: t.id, label: t.label })),
+      unlockedTours: availableTours.map(t => ({
+        id: t.id,
+        label: t.label,
+        topics: t.triggerKeywords,
+        preview: t.stops?.[0]?.line,
+      })),
+      publicFacts: person.publicFacts,
+      coverStory: person.coverStory,
+      unlockedGuardedFacts: person.unlockedGuardedFacts,
       knownFacts,
+      presentedEvidence,
+      caseContext: {
+        title: view.case.title,
+        location: view.case.location,
+        ...(openingReport ? { openingReport } : {}),
+      },
+      liveContext,
       recentHistory,
       allowDismiss: !!onDismiss,
+      aiFirst: true,
     })
     setAiThinking(false)
 
@@ -1243,16 +1411,30 @@ export function DialogueOverlay({
         return
       }
       if (ai.reply) {
+        // Silently unlock evidence/clue in the engine when the natural AI conversation extracted it,
+        // while keeping the crisp natural AI reply on screen (NO canned dump overwrite or duplicate Q&A row!).
+        if (ai.unlockQuestionId && person.questions.some(q => q.id === ai.unlockQuestionId)) {
+          onAction({ type: 'ASK', character: person.id, question: ai.unlockQuestionId }, { silent: true })
+        }
         onCustomReply?.(ai.reply, person.id, raw)
         return
       }
     } else if (ai?.source === 'cap_reached') {
       setAiStatus('AI limit reached')
+    } else if (ai?.source === 'unconfigured') {
+      setAiStatus('Local')
+    } else if (ai === null || ai?.source === 'network_error') {
+      setAiStatus('Offline')
     }
 
-    // Layer 3 fallback: safe local reply if server offline / cap hit
+    // Layer 3 offline/error fallback: fall back to hybrid local matcher (persona-aware, zero menu hints!)
+    const fallback = matchNpcFreeText(raw, person, { allowDismiss: !!onDismiss, tours: availableTours, mode: 'hybrid' })
+    if (fallback.kind === 'ask') {
+      onAction({ type: 'ASK', character: person.id, question: fallback.questionId })
+      return
+    }
     onCustomReply?.(
-      match.kind === 'reply' ? match.text : 'Sir, aap clearly batayenge ki aap kya chahte hain?',
+      fallback.kind === 'reply' ? fallback.text : 'Sir, mujhe is baare me nahi pata.',
       person.id,
       raw,
     )
@@ -1292,8 +1474,8 @@ export function DialogueOverlay({
           value={typedQuestion}
           onChange={e => setTypedQuestion(e.target.value)}
           placeholder={
-            person.id === 'RAHUL'
-              ? 'Apna sawaal ya order likhein… (e.g. kya hua?, bill hai?, ghar jao)'
+            person.id.toUpperCase() === view.victimId.toUpperCase()
+              ? 'Apna sawaal ya order likhein… (e.g. kya hua?, ghar jao)'
               : `${person.name.split(' ')[0]} se apna sawaal likhein…`
           }
           aria-label={`Ask ${person.name} a question`}
@@ -1350,7 +1532,7 @@ export function DialogueOverlay({
                 onAction({ type: 'RECOVER', target: person.id, method: 'surrender' })
               }}
             >
-              Ask surrender &amp; Recover Phone
+              {view.case.id === 'KHOJ-001' ? 'Ask surrender & Recover Phone' : 'Ask surrender & Record Confession'}
             </button>
           )}
         </div>
@@ -1370,16 +1552,21 @@ export function DialogueOverlay({
               className="proof-card dialogue-cta-pulse"
               onClick={() => {
                 sound.playShutter()
-                onAction({ type: 'CAPTURE_CCTV', frame: 2 })
-                onCustomReply?.('CCTV frame 10:24:10 capture ho gaya! Ab E04 card click karke dikhaiye.', person.id)
+                onAction({ type: 'CAPTURE_CCTV', frame: m.pickupFrame })
+                onCustomReply?.(
+                  view.case.id === 'KHOJ-001'
+                    ? `CCTV frame 10:24:10 capture ho gaya! Ab ${m.cctvEvidence} card click karke dikhaiye.`
+                    : `Record capture ho gaya! Ab ${m.cctvEvidence} card click karke dikhaiye.`,
+                  person.id,
+                )
               }}
             >
               <div className="proof-card-thumb">
-                <CctvArt frame={2} />
+                {view.case.id === 'KHOJ-001' ? <CctvArt frame={2} /> : <span style={{ fontSize: 22 }}>📷</span>}
               </div>
               <div className="proof-card-meta">
-                <strong>CAPTURE E04</strong>
-                <span>10:24:10 CCTV Frame</span>
+                <strong>CAPTURE {m.cctvEvidence}</strong>
+                <span>{view.case.id === 'KHOJ-001' ? '10:24:10 CCTV Frame' : 'Capture Record Frame'}</span>
                 <em className="proof-shown-tag" style={{ color: '#f0c96c' }}>CLICK TO CAPTURE</em>
               </div>
             </button>
@@ -1404,11 +1591,13 @@ export function DialogueOverlay({
                         onAction({ type: 'DEDUCE', deduction: activeChain.deductionId, evidence: activeChain.requiredEvidence })
                       }
                       if (activeChain.breakdownLine) onCustomReply?.(activeChain.breakdownLine, person.id)
-                    } else if (ev.id === m.cctvEvidence) {
+                    } else if (view.case.id === 'KHOJ-001' && ev.id === m.cctvEvidence) {
                       onCustomReply?.('Sir, is CCTV frame me chehra toh blur hai… koi bhi pehen sakta tha.', person.id)
-                    } else if (ev.id === m.photoEvidence || ev.id === m.recoveryEvidence) {
+                    } else if (view.case.id === 'KHOJ-001' && (ev.id === m.photoEvidence || ev.id === m.recoveryEvidence)) {
                       onAction({ type: 'ASK', character: person.id, question: m.confessionQuestion })
                       onCustomReply?.('Sir… ab main jhoot nahi bol sakta.', person.id)
+                    } else if (ev.id === m.recoveryEvidence && canSurrender) {
+                      onAction({ type: 'ASK', character: person.id, question: m.confessionQuestion })
                     }
                   } else if (ev.id === m.photoEvidence || ev.id === m.recoveryEvidence) {
                     if (canSurrender) onAction({ type: 'ASK', character: person.id, question: m.confessionQuestion })

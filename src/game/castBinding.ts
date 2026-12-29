@@ -161,7 +161,7 @@ export function buildCastBinding({
     firstName: firstWord(complainantRaw.name, complainantRaw.id),
     role: complainantRaw.role,
     model: isDefaultCase1 ? '/assets/models/rahul.glb' : modelByPersonId[complainantRaw.id] || '/assets/models/rahul.glb',
-    position: [-3, 0, 4],
+    position: [-3.2, 0, 2.6],
     rotationY: Math.PI,
   }
 

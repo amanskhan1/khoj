@@ -106,62 +106,113 @@ function extractJsonObject(raw) {
 function sanitizeReply(text, speakerName = '') {
   if (typeof text !== 'string') return ''
   let clean = text.replace(/\s+/g, ' ').trim()
-  clean = clean.replace(/^(constable\s+)?(ramesh|inspector|rahul|amit|kabir|mohan|mahesh|coach|photographer)(\s+kumar|\s+saini|\s+sharma|\s+khan|\s+joshi)?\s*:\s*/i, '')
+  clean = clean.replace(/^(constable|inspector|sub-?inspector|sho|witness|suspect|complainant|officer|mr\.?|mrs\.?|ms\.?)\s+([a-z]+(?:\s+[a-z]+)?)\s*:\s*/i, '')
   if (speakerName) {
+    const escapedFull = speakerName.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    if (escapedFull.length >= 3) {
+      clean = clean.replace(new RegExp(`^${escapedFull}\\s*:\\s*`, 'i'), '')
+    }
     const first = speakerName.split(/\s+/)[0]
     if (first && first.length >= 3) {
-      clean = clean.replace(new RegExp(`^${first}\\s*:\\s*`, 'i'), '')
+      const escapedFirst = first.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+      clean = clean.replace(new RegExp(`^${escapedFirst}\\s*:\\s*`, 'i'), '')
     }
   }
-  return clean.trim().slice(0, 320)
+  return clean.trim().slice(0, 360)
 }
 
 function buildNpcPrompt(body) {
   const speaker = body.speaker || {}
+  const persona = speaker.persona && typeof speaker.persona === 'object' ? speaker.persona : null
   const unlockedQuestions = Array.isArray(body.unlockedQuestions) ? body.unlockedQuestions.slice(0, 30) : []
-  const unlockedTours = Array.isArray(body.unlockedTours) ? body.unlockedTours.slice(0, 10) : []
-  const knownFacts = Array.isArray(body.knownFacts) ? body.knownFacts.slice(0, 20) : []
-  const recentHistory = Array.isArray(body.recentHistory) ? body.recentHistory.slice(-4) : []
+  const unlockedTours = Array.isArray(body.unlockedTours) ? body.unlockedTours.slice(0, 18) : []
+  const knownFacts = Array.isArray(body.knownFacts) ? body.knownFacts.slice(0, 24) : []
+  const publicFacts = Array.isArray(body.publicFacts) ? body.publicFacts.slice(0, 16) : []
+  const coverStory = Array.isArray(body.coverStory) ? body.coverStory.slice(0, 10) : []
+  const unlockedGuardedFacts = Array.isArray(body.unlockedGuardedFacts) ? body.unlockedGuardedFacts.slice(0, 14) : []
+  const knowsNothingAbout = Array.isArray(persona?.knowsNothingAbout) ? persona.knowsNothingAbout.slice(0, 12) : []
+  const presentedEvidence = Array.isArray(body.presentedEvidence) ? body.presentedEvidence.slice(0, 12) : []
+  const recentHistory = Array.isArray(body.recentHistory) ? body.recentHistory.slice(-8) : []
+  const caseContext = body.caseContext && typeof body.caseContext === 'object' ? body.caseContext : null
+  const liveContext = body.liveContext && typeof body.liveContext === 'object' ? body.liveContext : null
   const allowDismiss = !!body.allowDismiss
+  const aiFirst = body.aiFirst !== false
 
-  const isComplainant = String(speaker.role || '').toLowerCase().includes('complainant')
+  const name = String(speaker.name || 'Witness')
+  const role = String(speaker.role || 'Witness')
+  const isComplainant = role.toLowerCase().includes('complainant')
+  const toneLine = persona?.tone ? `Speaking tone/personality: ${persona.tone}` : 'Speaking tone: natural, grounded Indian conversational Hinglish.'
   const sys = [
-    'You are roleplaying a character talking directly to Inspector Vikram Singh in an Indian police investigation game.',
-    `Your character: ${String(speaker.name || 'Witness')} (${String(speaker.role || 'Witness')}).`,
-    `Address the player respectfully as "Sir". Write ONLY the spoken reply (no speaker label prefix like "${String(speaker.name || 'Witness').split(/\s+/)[0]}:").`,
-    'Reply in natural, direct Hinglish (1-2 short sentences, Roman script) that ACTUALLY answers what the Inspector just asked.',
-    'STRICT IDENTITY, PRECISION, OUT-OF-CONTEXT & ANTI-SPOILER RULES:',
+    'You are roleplaying a REAL human being being questioned by Inspector Vikram Singh in an Indian police investigation game.',
+    `Your character: ${name} (${role}).`,
+    toneLine,
+    `Always address the Inspector politely/naturally as "Sir" (matching your character tone). Write ONLY the spoken reply (no speaker label prefix like "${name.split(/\s+/)[0]}:").`,
+    'Reply in crisp, natural Roman Hinglish (1-2 short sentences max). Speak like a real person talking face-to-face — NOT like a scripted FAQ bot!',
+    '',
+    '=== CORE CONVERSATION RULES (ALL CASES) ===',
     isComplainant
-      ? '- You ARE the complainant who reported this case.'
-      : `- You are NOT the complainant/victim! NEVER say "mera phone", "apna phone wapas chahiye", or act like the stolen/missing item belongs to you — speak strictly as ${String(speaker.name || 'Witness')} (${String(speaker.role || 'Witness')}).`,
-    '- NEVER invent new case clues, suspects, names, times, evidence, serial numbers, or motives.',
-    '- ANSWER ONLY WHAT WAS SPECIFICALLY ASKED in 1 short, crisp sentence whenever possible. NEVER append unrequested extra facts, hints, serial numbers, invoice reminders, alibis, or follow-up clues.',
-    '- OUT-OF-CONTEXT / CASUAL QUESTIONS: If the Inspector asks something unrelated to the case (food, favorite player, movies, hobbies, mood, sleep, jokes, personal life, casual weather chat, general talk), answer THAT EXACT topic naturally and briefly in-character as a real Indian young person/shopkeeper/coach. NEVER dodge with "mujhe sirf case ke baare mein pata hai" and NEVER drag the reply back to the case!',
-    '- NEVER mention your contact/phone number, age, or address UNLESS the Inspector explicitly asks for your phone/contact number, age, or address!',
-    '- When the Inspector presses you to think harder or recall exact timing (e.g. "sahi se soch kar batao", "dhyan se yaad karo"), share the most relevant time/event fact from KNOWN_FACTS directly.',
-    isComplainant
-      ? '- Use common sense: losing a physical phone/item does NOT mean you forgot your own phone number! If a contact number is listed in KNOWN_FACTS, share it directly; if not listed, say you wrote it at the reception desk register.'
-      : '- If asked for your contact number and it is listed in KNOWN_FACTS, share it directly; otherwise say you can give it at the office register.',
-    '- Only state case facts from KNOWN_FACTS; if asked something open-ended like "kuch batana chahte ho?", reply concisely from your own perspective without inventing facts or claiming to be the victim.',
-    '- If the Inspector clearly asks one of UNLOCKED_QUESTIONS, set action="ask" and put its exact questionId. Do NOT set action="ask" if the question is casual/out-of-context or asks something narrower that would cause the preset answer to dump extra unrequested details.',
+      ? '- You ARE the complainant who reported this case. OPENING_REPORT tells you HOW you reported it and what you already told the police — never claim you forgot how you contacted police or reported your own complaint!'
+      : `- You are NOT the complainant/victim! NEVER claim the stolen/missing item or crime happened to you — speak strictly from ${name}'s own perspective (${role}).`,
+    '- PRECISION FIRST: Answer ONLY the exact question the Inspector just asked. Do NOT dump your entire story, timeline, alibi, invoice reminders, contact numbers, or unrequested clues!',
+    '- PERSONAL / LIFE / SMALL-TALK QUESTIONS (e.g. "tum kon ho", "yahan kab se kaam kar rahe ho", "kahan rehte ho", "family me kaun hai", "hobbies/mood/food/cricket/weather"): Answer warmly and naturally using PERSONA. If a harmless everyday personal detail (like favorite tea, how many years working here, daily commute) is not explicitly listed in PERSONA, you may improvise ONE small, realistic, consistent detail matching your role & setting — WITHOUT contradicting PERSONA and WITHOUT inventing any case clue!',
+    '- CASE FACTS & BOUNDARIES: For ANY crime/case fact (names, times, clues, motives, weapons, serials, locations, sightings), rely STRICTLY on PUBLIC_FACTS, KNOWN_FACTS, COVER_STORY, UNLOCKED_GUARDED_FACTS, and PRESENTED_EVIDENCE. NEVER invent new suspects, clues, times, motives, or serial numbers.',
+    '- HONEST UNKNOWNS: If the Inspector asks about a case detail that is NOT in your facts or falls in KNOWS_NOTHING_ABOUT (or asks something unrelated you genuinely would not know), naturally say you do not know (e.g. "Sir, mujhe is baare me koi jaankari nahi hai."). Never pretend to have read police files you were NOT shown!',
+    '- MULTI-TURN MEMORY & ANTI-REPETITION (CRITICAL): Read RECENT_DIALOGUE carefully! NEVER repeat or parrot a sentence/claim you ALREADY gave in your previous reply. Every follow-up question ("kyun?", "kaise?", "kab?", "kiske saath?", "kahan?", "kisne?") MUST answer THAT SPECIFIC new angle directly using PERSONA (residence, routine, background, relationships) — e.g. if you already said you went home to your village and the Inspector asks "kyun gaye?", explain the natural everyday reason (like your house is there / duty ended) WITHOUT repeating the previous line!',
+    '- LIVE PHYSICAL PRESENCE (CRITICAL): CURRENT_SCENE tells you EXACTLY where YOU and the Inspector are standing RIGHT NOW! Never deny being at CURRENT_SCENE or say you are still at your home/flat if CURRENT_SCENE is somewhere else (e.g. if you came along with the Inspector to a forest or police station, acknowledge "Haan sir, abhi aapke saath yahin hoon..." while keeping past timeline facts from the night of the crime separate from right now!).',
+    '- COVER STORY vs TRUTH: If COVER_STORY is present and NO decisive evidence has been shown against it in PRESENTED_EVIDENCE, stay consistent with COVER_STORY (do not confess early), BUT answer each new follow-up naturally in fresh words grounded in your PERSONA instead of robotically repeating one canned line. Once PRESENTED_EVIDENCE or UNLOCKED_GUARDED_FACTS directly contradicts your story, react nervously/defensively and admit only what the unlocked facts allow.',
+    '- NEVER mention your phone/contact number, age, or home address UNLESS the Inspector explicitly asks for it.',
+    aiFirst
+      ? '- Use action="reply" for EVERY question so the Inspector hears your natural, scoped answer (NEVER dump a canned preset paragraph!). If your reply genuinely reveals information matching one of UNLOCKED_QUESTIONS (because the Inspector specifically asked about it), set "unlockQuestionId" to that exact id so the game quietly logs the clue — otherwise leave "unlockQuestionId":"".'
+      : '- If the Inspector clearly asks one of UNLOCKED_QUESTIONS, you may set action="ask" and put its exact questionId.',
     unlockedTours.length > 0
-      ? '- Only set action="start_tour" when the Inspector asks YOU to show THEM a spot/item/person matching UNLOCKED_TOURS (e.g. "dikhao", "kahan hai", "le chalo") OR agrees ("ok", "haan", "yes", "chalo") to a tour YOU just offered. NEVER set action="start_tour" when the Inspector says THEY want to show YOU something/proof ("mujhe tumhe/aapko kuch dikhana hai", "I want to show you") — instead reply politely asking them to show it!'
+      ? '- WALKTHROUGHS (SEMANTIC, NOT JUST KEYWORDS): UNLOCKED_TOURS lists physical spots/items/people YOU can personally walk the Inspector to and show in 3D (check each tour label, topics, and preview). Whenever the Inspector asks where that spot/item/person is, asks to be shown/taken/walked there (even indirectly without exact keywords, e.g. "wo jagah kidhar hai", "jahan phone rakha tha wahan chalo", "take me there", "show me"), OR agrees ("ok", "haan", "yes", "chalo") after you offered to show it, set action="start_tour" and the exact tourId with a short line like "Ji sir, aaiye — main dikhata hoon." NEVER set action="start_tour" when the Inspector says THEY want to show YOU proof!'
       : '- Do NOT use action="start_tour".',
-    '- If the Inspector asks/orders you to come along, stand up and go together to the canteen/academy/jeep/outside/crime scene, set action="follow".',
-    '- If the Inspector tells you to wait here / stop following / stay put, set action="stop_follow".',
+    '- If the Inspector orders/asks you to come along together to a scene/jeep/outside, set action="follow".',
+    '- If the Inspector tells you to wait here / stay put / stop following, set action="stop_follow".',
     allowDismiss
       ? '- Only set action="dismiss" if the Inspector explicitly tells you to go home / leave.'
       : '- Never set action="dismiss".',
+    '',
     'Output STRICT JSON only:',
-    '{"action":"ask"|"start_tour"|"follow"|"stop_follow"|"dismiss"|"reply","questionId":"","tourId":"","reply":"1-2 short Hinglish sentences"}',
+    '{"action":"reply"|"ask"|"start_tour"|"follow"|"stop_follow"|"dismiss","questionId":"","unlockQuestionId":"","tourId":"","reply":"1-2 natural Hinglish sentences answering ONLY what was asked"}',
   ].join('\n')
 
   const user = JSON.stringify({
-    KNOWN_FACTS: knownFacts,
+    CASE_SETTING: caseContext ? { title: caseContext.title, location: caseContext.location } : undefined,
+    OPENING_REPORT:
+      isComplainant && caseContext?.openingReport && typeof caseContext.openingReport === 'object'
+        ? caseContext.openingReport
+        : undefined,
+    CURRENT_SCENE: liveContext
+      ? {
+          standingAtRightNow: String(liveContext.currentSceneName || liveContext.currentSceneId || ''),
+          ...(liveContext.atmosphere ? { currentWeatherOrMood: String(liveContext.atmosphere) } : {}),
+          ...(liveContext.speakerSituation ? { yourCurrentSituation: String(liveContext.speakerSituation) } : {}),
+          accompanyingInspector: !!liveContext.isFollowing,
+          ...(Array.isArray(liveContext.presentPeople) && liveContext.presentPeople.length
+            ? { othersPresentHere: liveContext.presentPeople.slice(0, 8) }
+            : {}),
+          ...(Array.isArray(liveContext.visitedLocations) && liveContext.visitedLocations.length
+            ? { inspectorAlreadyVisited: liveContext.visitedLocations.slice(0, 8) }
+            : {}),
+        }
+      : undefined,
+    PERSONA: persona || undefined,
+    PUBLIC_FACTS: publicFacts.length ? publicFacts : undefined,
+    COVER_STORY: coverStory.length ? coverStory : undefined,
+    UNLOCKED_GUARDED_FACTS: unlockedGuardedFacts.length ? unlockedGuardedFacts : undefined,
+    KNOWS_NOTHING_ABOUT: knowsNothingAbout.length ? knowsNothingAbout : undefined,
+    KNOWN_FACTS: knownFacts.length ? knownFacts : undefined,
+    PRESENTED_EVIDENCE: presentedEvidence.length ? presentedEvidence : undefined,
     RECENT_DIALOGUE: recentHistory,
     UNLOCKED_QUESTIONS: unlockedQuestions.map(q => ({ id: String(q.id || ''), label: String(q.label || '') })),
-    UNLOCKED_TOURS: unlockedTours.map(t => ({ id: String(t.id || ''), label: String(t.label || '') })),
-    INSPECTOR_SAID: String(body.input || '').slice(0, 240),
+    UNLOCKED_TOURS: unlockedTours.map(t => ({
+      id: String(t.id || ''),
+      label: String(t.label || ''),
+      ...(Array.isArray(t.topics) && t.topics.length ? { topics: t.topics.slice(0, 12) } : {}),
+      ...(t.preview ? { preview: String(t.preview).slice(0, 140) } : {}),
+    })),
+    INSPECTOR_SAID: String(body.input || '').slice(0, 260),
   })
 
   return { sys, user, unlockedQuestions, unlockedTours, allowDismiss }
@@ -171,30 +222,52 @@ function buildConstablePrompt(body) {
   const ctx = body.context || {}
   const unlockedRecords = Array.isArray(ctx.records) ? ctx.records.slice(0, 20) : []
   const unlockedCommands = Array.isArray(ctx.commands) ? ctx.commands.slice(0, 20) : []
-  const knownFacts = Array.isArray(ctx.knownFacts) ? ctx.knownFacts.slice(0, 12) : []
+  const unlockedTours = Array.isArray(ctx.unlockedTours) ? ctx.unlockedTours.slice(0, 14) : []
+  const knownFacts = Array.isArray(ctx.knownFacts) ? ctx.knownFacts.slice(0, 14) : []
+  const recentHistory = Array.isArray(ctx.recentHistory) ? ctx.recentHistory.slice(-6) : []
+  const caseTitle = String(ctx.caseTitle || '')
+  const caseLocation = String(ctx.caseLocation || '')
 
   const sys = [
-    'You are Constable Ramesh Kumar reporting directly to Inspector Vikram Singh in an Indian police station.',
+    'You are Constable Ramesh Kumar reporting directly to Inspector Vikram Singh in an Indian police station (Dehradun Thana).',
     'ALWAYS address the player as "Sir". Write ONLY your spoken reply (never prefix with "Ramesh:").',
-    'Reply in crisp, natural, honest Hinglish (1-2 short sentences, Roman script) directly answering the Inspector.',
+    'Reply in crisp, natural, loyal Hinglish (1-2 short sentences, Roman script) directly answering ONLY what the Inspector just asked.',
     'STRICT RULES:',
-    '- You ONLY know KNOWN_FACTS. NEVER guess, invent, or reveal any name, color, serial, invoice, or detail not in KNOWN_FACTS.',
-    '- ANSWER ONLY WHAT WAS SPECIFICALLY ASKED in 1 crisp sentence whenever possible — NEVER append unrequested extra case hints or reminders.',
-    '- OUT-OF-CONTEXT / CASUAL QUESTIONS: If the Inspector chats casually (chai, food, mood, duty hours, cricket, weather, jokes), reply naturally and briefly on THAT exact topic in-character as a loyal Indian police constable ("Ji sir..."). NEVER dodge with "mujhe sirf case pata hai" or drag the topic back to the missing phone.',
+    '- You ONLY know KNOWN_FACTS for the ACTIVE case. NEVER guess, invent, or reveal any name, color, serial, invoice, weapon, or detail not in KNOWN_FACTS, and NEVER mention unrelated cases (e.g. a phone theft or cricket academy unless THIS active case is about one!).',
+    '- LIVE PHYSICAL PRESENCE (CRITICAL): CURRENT_SCENE tells you EXACTLY where YOU and the Inspector are standing RIGHT NOW, who else is here, and the current weather/mood. Never say you are still at the police station if CURRENT_SCENE is a field location (and vice versa).',
+    '- PERSONAL / STATION / SMALL-TALK QUESTIONS (e.g. "tum kon ho", "yahan kitne saal se ho", "chai pee?", "duty kaisi hai", cricket, weather): Answer warmly & naturally in-character as a grounded Indian constable ("Ji sir..."). Harmless personal details (years in service, favorite tea) are fine as long as they stay realistic and do not invent case clues.',
+    '- ANTI-REPETITION: Read RECENT_DIALOGUE — NEVER repeat the same sentence you already gave; answer the exact new angle of the Inspector\'s follow-up.',
     '- Use action="reply" for ALL questions! Only pick a movement/command action when the Inspector explicitly ORDERS you to act:',
-    '  "send_complainant" = explicit order to send complainant inside cabin (only when rahulState==="reception")',
-    '  "prep_details" = explicit order to check/prepare bill or details first (only when rahulState==="reception")',
-    '  "recall_complainant" = explicit order to call complainant back (only when rahulState==="home")',
+    '  "send_complainant" = explicit order to send complainant inside cabin (only when complainantState==="reception")',
+    '  "prep_details" = explicit order to check/prepare bill or details first (only when complainantState==="reception")',
+    '  "recall_complainant" = explicit order to call complainant back (only when complainantState==="home")',
     '  "stay_reception" = explicit order to go wait at reception (only when rameshLocation==="cabin")',
-    '  "follow" = explicit order to come along / follow Inspector to canteen, academy, jeep, or field',
+    '  "follow" = explicit order to come along / follow Inspector to the crime scene, jeep, or field',
     '  "stop_follow" = explicit order to stop following / stay here / return to station desk',
-    '  "dispatch_task" = explicit order to do a realistic police desk/telecom task (e.g. trace phone number/location, request CDR/IMEI, file FIR, verify with cyber cell) — acknowledge clearly with realistic ETA (e.g. 15-20 minute) and you will leave the cabin to do it',
+    '  "dispatch_task" = explicit order to do a realistic police desk/telecom task (e.g. trace phone number/location, request CDR/IMEI, file FIR, verify with cyber cell) — acknowledge clearly with realistic ETA (e.g. 15-20 minute)',
     '  "command" = explicit order matching exact UNLOCKED_RECORDS or UNLOCKED_COMMANDS',
+    unlockedTours.length > 0
+      ? '  "start_tour" = when the Inspector asks you to show/take them to a spot, clue, or known person listed in UNLOCKED_TOURS (set exact tourId!)'
+      : '  (do not use start_tour)',
     'Output STRICT JSON only:',
-    '{"action":"reply"|"follow"|"stop_follow"|"send_complainant"|"prep_details"|"recall_complainant"|"stay_reception"|"dispatch_task"|"command","command":"","target":"","taskLabel":"short 3-5 word label if dispatch_task","reply":"1-2 short Hinglish sentences"}',
+    '{"action":"reply"|"follow"|"stop_follow"|"send_complainant"|"prep_details"|"recall_complainant"|"stay_reception"|"dispatch_task"|"command"|"start_tour","command":"","target":"","tourId":"","taskLabel":"short 3-5 word label if dispatch_task","reply":"1-2 short Hinglish sentences"}',
   ].join('\n')
 
   const user = JSON.stringify({
+    ACTIVE_CASE: caseTitle || caseLocation ? { title: caseTitle, location: caseLocation } : undefined,
+    CURRENT_SCENE: ctx.currentSceneName
+      ? {
+          standingAtRightNow: String(ctx.currentSceneName),
+          ...(ctx.atmosphere ? { currentWeatherOrMood: String(ctx.atmosphere) } : {}),
+          accompanyingInspector: !!ctx.isFollowing,
+          ...(Array.isArray(ctx.presentPeople) && ctx.presentPeople.length
+            ? { othersPresentHere: ctx.presentPeople.slice(0, 8) }
+            : {}),
+          ...(Array.isArray(ctx.visitedLocations) && ctx.visitedLocations.length
+            ? { inspectorAlreadyVisited: ctx.visitedLocations.slice(0, 8) }
+            : {}),
+        }
+      : undefined,
     STATE: {
       rameshLocation: ctx.rameshLocation,
       complainantState: ctx.complainantState || ctx.rahulState,
@@ -203,12 +276,18 @@ function buildConstablePrompt(body) {
       complainantTalked: !!ctx.complainantTalked,
     },
     KNOWN_FACTS: knownFacts,
+    RECENT_DIALOGUE: recentHistory,
     UNLOCKED_RECORDS: unlockedRecords.map(r => ({ id: String(r.id || ''), label: String(r.label || '') })),
     UNLOCKED_COMMANDS: unlockedCommands.map(c => ({ kind: String(c.kind || ''), target: String(c.target || ''), label: String(c.label || '') })),
-    INSPECTOR_SAID: String(body.input || '').slice(0, 240),
+    UNLOCKED_TOURS: unlockedTours.map(t => ({
+      id: String(t.id || ''),
+      label: String(t.label || ''),
+      ...(Array.isArray(t.topics) && t.topics.length ? { topics: t.topics.slice(0, 10) } : {}),
+    })),
+    INSPECTOR_SAID: String(body.input || '').slice(0, 260),
   })
 
-  return { sys, user, ctx, unlockedRecords, unlockedCommands }
+  return { sys, user, ctx, unlockedRecords, unlockedCommands, unlockedTours }
 }
 
 export async function handleDialogueRequest(body, clientKey = 'local', fetchImpl = fetch) {
@@ -226,29 +305,46 @@ export async function handleDialogueRequest(body, clientKey = 'local', fetchImpl
   const investigationId = String(body?.investigationId || 'default').slice(0, 120)
   const usedTurns = caseTurnCounts.get(investigationId) || 0
 
-  // Cache key excludes raw whitespace/case so repeated questions cost ₹0!
+  // Cache key includes recent conversation tail + active guarded/presented state so follow-ups stay contextual!
+  const histTail = Array.isArray(mode === 'constable' ? body?.context?.recentHistory : body?.recentHistory)
+    ? (mode === 'constable' ? body.context.recentHistory : body.recentHistory).slice(-2).map(h => `${normalizeForCache(h?.q)}>${normalizeForCache(h?.a).slice(0, 48)}`)
+    : []
   const cacheFingerprint =
     mode === 'constable'
       ? {
-          pv: 2,
+          pv: 7,
           mode,
           norm: normalizeForCache(input),
           rl: body?.context?.rameshLocation,
           rs: body?.context?.rahulState,
+          sc: body?.context?.currentSceneName || '',
+          fl: !!body?.context?.isFollowing,
+          at: body?.context?.atmosphere || '',
           hi: !!body?.context?.hasInvoice,
           ct: !!body?.context?.complainantTalked,
+          caseT: body?.context?.caseTitle || '',
+          hist: histTail,
           recs: (body?.context?.records || []).map(r => r.id).sort(),
           cmds: (body?.context?.commands || []).map(c => `${c.kind}:${c.target}`).sort(),
+          ts: (body?.context?.unlockedTours || []).map(t => t.id).sort(),
         }
       : {
-          pv: 4,
+          pv: 10,
           mode,
           norm: normalizeForCache(input),
           speaker: body?.speaker?.id || '',
+          sc: body?.liveContext?.currentSceneId || '',
+          ss: body?.liveContext?.speakerSituation || '',
+          fl: !!body?.liveContext?.isFollowing,
+          at: body?.liveContext?.atmosphere || '',
           qs: (body?.unlockedQuestions || []).map(q => q.id).sort(),
           ts: (body?.unlockedTours || []).map(t => t.id).sort(),
           ad: !!body?.allowDismiss,
-          facts: (body?.knownFacts || []).slice(0, 10),
+          af: body?.aiFirst !== false,
+          hist: histTail,
+          gf: (body?.unlockedGuardedFacts || []).length,
+          pe: (body?.presentedEvidence || []).length,
+          facts: (body?.knownFacts || []).slice(0, 12),
         }
 
   const cacheKey = makeCacheKey(cacheFingerprint)
@@ -304,8 +400,8 @@ export async function handleDialogueRequest(body, clientKey = 'local', fetchImpl
           { role: 'user', content: built.user },
         ],
         stream: false,
-        temperature: 0.3,
-        max_tokens: 160,
+        temperature: 0.58,
+        max_tokens: 220,
         chat_template_kwargs: { thinking: false },
       }),
       signal: AbortSignal.timeout(cfg.timeoutMs),
@@ -353,13 +449,14 @@ export async function handleDialogueRequest(body, clientKey = 'local', fetchImpl
         const inspectorShowingProof =
           /\b(mujhe|mujhko|main|mein)\s+(?:abhi\s+)?(tmhe|tumhe|tumhein|tujhe|aapko|apko)\b.*\b(dikhana|dikhaana|dikhane|proof|saboot|evidence)\b/i.test(input) ||
           /\b(i\s+want\s+to\s+show\s+you|let\s+me\s+show\s+you)\b/i.test(input)
-        const promisesShow = !inspectorShowingProof && /\b(dikhata\s+hoon|dikhati\s+hoon|dikha\s+deta\s+hoon|le\s+chalta\s+hoon|chal\s+kar\s+dikha|aaiye.*dikha)/i.test(reply)
+        const promisesShow = !inspectorShowingProof && /\b(dikhata\s+hoon|dikhati\s+hoon|dikha\s+deta\s+hoon|le\s+chalta\s+hoon|le\s+chalti\s+hoon|chal\s+kar\s+dikha|aaiye.*dikha|aaiye.*chal|mere\s+saath\s+aaiye)\b/i.test(reply)
         if (promisesShow && built.unlockedTours?.length) {
           const replyLower = `${reply} ${input}`.toLowerCase()
           let bestHits = 0
           for (const t of built.unlockedTours) {
-            const words = `${t.id} ${t.label}`.toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length >= 3 && !['tour', 'walkthrough', 'screen', 'office', 'academy'].includes(w))
-            const hits = words.filter(w => replyLower.includes(w)).length
+            const topicText = Array.isArray(t.topics) ? t.topics.join(' ') : ''
+            const words = `${t.id} ${t.label} ${topicText}`.toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length >= 3 && !['tour', 'walkthrough', 'screen', 'office', 'academy'].includes(w))
+            const hits = [...new Set(words)].filter(w => replyLower.includes(w)).length
             if (hits > bestHits) {
               bestHits = hits
               matchedTourId = t.id
@@ -377,10 +474,15 @@ export async function handleDialogueRequest(body, clientKey = 'local', fetchImpl
             reply: reply || 'Ji sir, aaiye main dikhata hoon.',
           }
         } else {
+          const unlockQuestionId =
+            typeof parsed?.unlockQuestionId === 'string' && validIds.has(parsed.unlockQuestionId)
+              ? parsed.unlockQuestionId
+              : ''
           validated = {
             ok: true,
             action: 'reply',
-            reply: reply || 'Sir, mujhe is baare me aur kuch yaad nahi aa raha.',
+            ...(unlockQuestionId ? { unlockQuestionId } : {}),
+            reply: reply || 'Sir, mujhe is baare me koi pakki jaankari nahi hai.',
           }
         }
       }
@@ -388,9 +490,12 @@ export async function handleDialogueRequest(body, clientKey = 'local', fetchImpl
       const ctx = built.ctx
       const validRecIds = new Set(built.unlockedRecords.map(r => r.id))
       const validCmdKeys = new Set(built.unlockedCommands.map(c => `${c.kind}:${c.target}`))
+      const validTourIds = new Set((built.unlockedTours || []).map(t => t.id))
       const a = parsed?.action
-      const isOrderLike = !/\?$/.test(input) || /\b(bhej|bula|jao|ruko|lao|laao|check|mangwa|karwao|nikal|nikalo|trace|track|send|call|go|wait)\b/i.test(input)
-      if (isOrderLike && a === 'send_complainant' && ctx.rahulState === 'reception') {
+      const isOrderLike = !/\?$/.test(input) || /\b(bhej|bula|jao|ruko|lao|laao|check|mangwa|karwao|nikal|nikalo|trace|track|send|call|go|wait|dikhao|le\s*chalo|kahan\s+hai|kidhar\s+hai)\b/i.test(input)
+      if (a === 'start_tour' && typeof parsed?.tourId === 'string' && validTourIds.has(parsed.tourId)) {
+        validated = { ok: true, action: 'start_tour', tourId: parsed.tourId, reply: reply || 'Ji sir, aaiye — main dikhata hoon.' }
+      } else if (isOrderLike && a === 'send_complainant' && ctx.rahulState === 'reception') {
         validated = { ok: true, action: a, reply }
       } else if (isOrderLike && a === 'prep_details' && ctx.rahulState === 'reception') {
         validated = { ok: true, action: a, reply }

@@ -124,7 +124,8 @@ export function EvidenceVisual({ visual }: { visual: EvidenceVisualData }) {
         <div style={{ fontWeight: 800, marginBottom: 6, borderBottom: '1px solid #9c8858', paddingBottom: 3 }}>
           {visual.header}
         </div>
-        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
+        <div style={{ width: '100%', overflowX: 'auto' }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
           <thead>
             <tr>
               {visual.columns.map((c, i) => (
@@ -152,6 +153,7 @@ export function EvidenceVisual({ visual }: { visual: EvidenceVisualData }) {
             ))}
           </tbody>
         </table>
+        </div>
         {visual.note && <div style={{ marginTop: 5, fontSize: 11, opacity: 0.7 }}>{visual.note}</div>}
       </div>
     )

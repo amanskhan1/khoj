@@ -140,7 +140,7 @@ export function createNoticeBoardTexture() {
   return finalize(c, 1, 1)
 }
 
-export function createMonitorTexture() {
+export function createMonitorTexture(caseId = 'KHOJ-001') {
   const { c, ctx } = makeCanvas(256, 160)
   ctx.fillStyle = '#0f201d'
   ctx.fillRect(0, 0, 256, 160)
@@ -148,7 +148,7 @@ export function createMonitorTexture() {
   ctx.fillRect(8, 8, 240, 24)
   ctx.fillStyle = '#e5c874'
   ctx.font = 'bold 13px monospace'
-  ctx.fillText('KHOJ · CASE FILE 001', 16, 25)
+  ctx.fillText(`KHOJ · CASE ${caseId}`, 16, 25)
   ctx.fillStyle = '#335b4e'
   ctx.fillRect(12, 42, 110, 56)
   ctx.fillStyle = '#2c4c43'

@@ -44,6 +44,7 @@ export function Player({
   circles,
   bounds,
   liveActorsRef,
+  phoneHoldRef,
 }: {
   reset: number
   playing: boolean
@@ -64,6 +65,7 @@ export function Player({
   circles?: CircleObstacle[]
   bounds?: SceneBounds
   liveActorsRef?: React.RefObject<Map<string, CircleObstacle>>
+  phoneHoldRef?: React.RefObject<number>
   spawn?: [number, number, number]
   facingYaw?: number
   seated?: boolean
@@ -437,6 +439,7 @@ export function Player({
             cap={cap}
             outfit={outfit}
             garment={garment}
+            phoneHoldRef={phoneHoldRef}
           />
         </Suspense>
       </group>

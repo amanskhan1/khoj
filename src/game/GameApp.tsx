@@ -14,7 +14,7 @@ import { BrowserRepository } from '../investigation/persistence'
 import { cases } from '../investigation/cases'
 import { matchConstableFreeText } from '../investigation/askFreeText'
 import { askConstableWithAi } from './aiDialogueClient'
-import type { Action, GuidedTour, Outcome } from '../investigation/types'
+import type { Action, CaseIntroStyle, GuidedTour, Outcome } from '../investigation/types'
 import {
   Station,
   Npcs,
@@ -33,6 +33,7 @@ import { designCaseWorld } from '../designer/caseDesigner'
 import { buildCastBinding } from './castBinding'
 import { COMPANION_LABELS, COMPANION_PANEL } from './FollowerActor'
 import { TourDirector } from './TourDirector'
+import { buildDynamicTours, findClearTourStart } from './dynamicTours'
 import {
   academyTargets,
   CHARACTER_RADIUS,
@@ -43,6 +44,7 @@ import {
   getSceneObstacles,
   getSceneStaticCircles,
   type CircleObstacle,
+  type Rect2D,
   type SceneId,
   type Target,
 } from './floorplan'
@@ -149,7 +151,7 @@ function computeObjective(
         text: en
           ? 'Ask Ramesh to recall Rahul if you need his statement or bill'
           : 'Bill ya statement ke liye Ramesh se Rahul ko wapas bula sakte hain',
-        waypoint: rameshLocation === 'cabin' ? [-7.05, 0.2, -2.5] : [1.35, 0.2, 2.2],
+        waypoint: rameshLocation === 'cabin' ? [-7.05, 0.2, -2.5] : [-1.5, 0.2, 1.4],
       }
     }
     if (rahulState === 'cabin') {
@@ -172,7 +174,7 @@ function computeObjective(
       text: en
         ? 'Speak to Rahul Saini in reception (invoice & complaint)'
         : 'Reception me Rahul Saini se baat karein (invoice & complaint)',
-      waypoint: [-3, 0.2, 4],
+      waypoint: [-3.2, 0.2, 2.6],
     }
   }
   if (scene === 'station') {
@@ -189,7 +191,7 @@ function computeObjective(
         text: en
           ? 'Exit the station → Board Police Jeep to Cricket Academy'
           : 'Station se bahar niklein → Police Jeep se Cricket Academy jayein',
-        waypoint: [0, 0.6, 13.5],
+        waypoint: [5.2, 0.6, 11.2],
       }
     }
     if (ev.has('E01') && ev.has('E11') && !ev.has('E12')) {
@@ -556,6 +558,7 @@ function Game() {
   const companionsRef = useRef<string[]>([])
   companionsRef.current = companions
   const liveActorsRef = useRef<Map<string, CircleObstacle>>(new Map())
+  const vikramPhoneHoldRef = useRef(0)
   const [activeTour, setActiveTour] = useState<GuidedTour | null>(null)
   const [tourStartPos, setTourStartPos] = useState<Point>([0, 0, 0])
   const [tourSubtitle, setTourSubtitle] = useState('')
@@ -922,6 +925,8 @@ function Game() {
           localStorage.removeItem(worldKey)
           localStorage.removeItem(qaJournalKey)
           setQaLog([])
+          setCompanions([])
+          companionsRef.current = []
           history.replaceState(null, '', cleanUrl)
         }
         if (cancelled) return
@@ -988,9 +993,10 @@ function Game() {
         setRahulState(
           world.rahulState === 'cabin' || world.rahulState === 'home' ? world.rahulState : 'reception',
         )
-        const restoredCompanions = Array.isArray(world.companions)
-          ? world.companions.filter((id): id is string => typeof id === 'string' && id in COMPANION_LABELS)
-          : []
+        const restoredCompanions =
+          world.investigationId === e.snapshot().investigationId && Array.isArray(world.companions)
+            ? world.companions.filter((id): id is string => typeof id === 'string' && id.length > 0)
+            : []
         setCompanions(restoredCompanions)
         companionsRef.current = restoredCompanions
         setIntro(world.introDone ? 0 : 1)
@@ -1037,20 +1043,37 @@ function Game() {
     }
   }, [doors, scene, saveWorld])
 
+  const introConfigRef = useRef(view?.intro)
+  introConfigRef.current = view?.intro
+
   const endIntro = useCallback(() => {
+    vikramPhoneHoldRef.current = 0
+    const cfg = introConfigRef.current
+    const style: CaseIntroStyle = cfg?.style || 'walk_in'
+    const nextRamesh: RameshLocation = style === 'direct_call' ? 'reception' : 'cabin'
+    const nextComplainant: RahulState =
+      cfg?.complainantAtStationAfterIntro ?? (style === 'walk_in') ? 'reception' : 'home'
     setIntro(0)
-    setRameshLocation('cabin')
-    setRahulState('reception')
+    setRameshLocation(nextRamesh)
+    setRahulState(nextComplainant)
     setSpawn(inspectorSeat)
     setFacingYaw(0)
     setSeat(true)
     setSeatPhase('Sitting_Idle_Loop')
     setReset(n => n + 1)
-    setNotice('Press E to talk to Ramesh · Press F to stand up')
+    setNotice(
+      style === 'direct_call'
+        ? 'Direct call received — Press F to stand up · Board Police Jeep (M) or ring Bell (G) for Ramesh'
+        : style === 'constable_brief'
+          ? 'Written report briefed — Press E to ask Ramesh · Press F to stand up'
+          : style === 'station_call'
+            ? 'Call briefing complete — Press E to talk to Ramesh · Press F to stand up'
+            : 'Press E to talk to Ramesh · Press F to stand up',
+    )
     if (worldRef.current) {
       worldRef.current.introDone = true
-      worldRef.current.rameshLocation = 'cabin'
-      worldRef.current.rahulState = 'reception'
+      worldRef.current.rameshLocation = nextRamesh
+      worldRef.current.rahulState = nextComplainant
       worldRef.current.position = [...inspectorSeat]
       worldRef.current.seated = true
       seatRef.current = true
@@ -1084,15 +1107,16 @@ function Game() {
     setIntro(phase)
   }, [])
 
-  const act = useCallback((action: Action): Outcome | undefined => {
+  const act = useCallback((action: Action, options?: { silent?: boolean }): Outcome | undefined => {
     const e = engine.current
     if (!e) return undefined
+    const silent = !!options?.silent
     const before = e.snapshot().evidence.length
     const result = e.dispatch(action)
     setView(e.publicView())
-    setAnswer(result.message)
+    if (!silent) setAnswer(result.message)
     if (result.ok) {
-      if (action.type === 'ASK' || action.type === 'PRESENT' || action.type === 'CHALLENGE') {
+      if (!silent && (action.type === 'ASK' || action.type === 'PRESENT' || action.type === 'CHALLENGE')) {
         playConversationTurn(action.character)
         const pv = e.publicView()
         const personObj = pv.people.find(p => p.id === action.character)
@@ -1103,14 +1127,14 @@ function Game() {
               ? `Showed proof: ${action.evidence}`
               : 'Challenged suspect with collected proof'
         recordQa(action.character, qLabel, result.message)
-      } else if (action.type === 'COMMAND' || action.type === 'START_COMMAND' || action.type === 'COMPLETE_COMMAND') {
+      } else if (!silent && (action.type === 'COMMAND' || action.type === 'START_COMMAND' || action.type === 'COMPLETE_COMMAND')) {
         playConversationTurn('RAMESH')
       }
       void repo.save(e.snapshot()).catch(err => setError(`Could not save investigation: ${String(err)}`))
       if (e.snapshot().evidence.length > before) {
         sound.playClue()
         setNotice('New evidence added! (Press B)')
-      } else if (action.type === 'ASK') setNotice('Statement recorded')
+      } else if (!silent && action.type === 'ASK') setNotice('Statement recorded')
       else if (action.type === 'COMMAND') setNotice('Constable assigned')
       else if (action.type === 'DEDUCE') {
         sound.playStamp()
@@ -1125,6 +1149,10 @@ function Game() {
     }
     return result
   }, [playConversationTurn])
+
+  useEffect(() => {
+    if (!intro) vikramPhoneHoldRef.current = 0
+  }, [intro])
 
   useEffect(() => {
     if (!notice) return
@@ -1354,9 +1382,71 @@ function Game() {
     [activeTour, openCaseTab],
   )
 
+  const resolveToursForGuide = useCallback(
+    (guideId: string): GuidedTour[] => {
+      if (!view) return []
+      const npcScenePositions: { personId: string; scene: string; position: Point }[] = []
+      if (cast?.academyBindings?.length) {
+        for (const b of cast.academyBindings) {
+          if (b.personId === broughtPersonId) continue
+          npcScenePositions.push({ personId: b.personId, scene: 'academy', position: b.position })
+        }
+      }
+      return buildDynamicTours({
+        guideId,
+        manualTours: view.tours,
+        people: view.people,
+        knownPeople: view.knownPeople,
+        victimId: view.victimId,
+        discoveredEvidence: view.evidence,
+        discoveredEvidenceIds: view.state.evidence,
+        canSurrender: view.canSurrender,
+        mechanics: {
+          confessionEvidence: view.mechanics.confessionEvidence,
+          recoveryEvidence: view.mechanics.recoveryEvidence,
+        },
+        confrontationTargets: (view.confrontationChains || []).map(ch => ch.target),
+        worldPlan,
+        worldObjects: view.worldObjects,
+        npcScenePositions,
+      })
+    },
+    [view, cast, broughtPersonId, worldPlan],
+  )
+
+  const dialogueTours = useMemo(() => {
+    const id = dialogueMap[panel] || ''
+    return id ? resolveToursForGuide(id) : []
+  }, [panel, dialogueMap, resolveToursForGuide])
+  const rameshTours = useMemo(
+    () => (panel === 'ramesh' ? resolveToursForGuide('RAMESH') : []),
+    [panel, resolveToursForGuide],
+  )
+
+  const sceneNavRef = useRef<{ obstacles: Rect2D[]; circles: CircleObstacle[]; bounds: ReturnType<typeof getSceneBounds> }>({
+    obstacles: [],
+    circles: [],
+    bounds: { minX: -12, maxX: 12, minZ: -12, maxZ: 12 },
+  })
+
   const startTour = useCallback(
     (tourId: string, reply?: string) => {
-      const tour = view?.tours.find(t => t.id === tourId)
+      if (!view) return
+      let tour = view.tours.find(t => t.id === tourId)
+      if (!tour) {
+        const candidateGuides = new Set([
+          'RAMESH',
+          ...(dialogueMap[panel] ? [dialogueMap[panel]] : []),
+          ...view.people.map(p => p.id),
+        ])
+        for (const gid of candidateGuides) {
+          const found = resolveToursForGuide(gid).find(t => t.id === tourId)
+          if (found) {
+            tour = found
+            break
+          }
+        }
+      }
       if (!tour) return
       const guideId = tour.guide.toUpperCase()
       playConversationTurn(guideId)
@@ -1364,7 +1454,13 @@ function Game() {
       const launch = () => {
         setPanel('')
         setRameshAsked('')
-        const start: Point = [position.current.x + 0.9, 0, position.current.z - 0.8]
+        const nav = sceneNavRef.current
+        const start: Point = findClearTourStart(
+          [position.current.x, 0, position.current.z],
+          nav.obstacles,
+          nav.circles,
+          nav.bounds,
+        )
         setTourStartPos(start)
         setTourSubtitle(tour.stops[0]?.line || '')
         setTourPlayerWalking(false)
@@ -1396,7 +1492,7 @@ function Game() {
         }
       }, 750)
     },
-    [view, scene, customScenePlan, worldPlan, playConversationTurn, travelTo],
+    [view, panel, dialogueMap, resolveToursForGuide, scene, customScenePlan, worldPlan, playConversationTurn, travelTo],
   )
 
   const ringBell = useCallback(() => {
@@ -1485,14 +1581,21 @@ function Game() {
       const propId = target.slice(8)
       const prop = customScenePlan?.props.find(p => p.id === propId)
       if (prop) {
+        sound.unlock()
+        const alreadyHad = !!(prop.revealsEvidence && view?.state.evidence.includes(prop.revealsEvidence))
         const res = act({
           type: 'OBSERVE',
           observation: prop.observation || `inspected:${prop.id}`,
           label: prop.label,
           evidence: prop.revealsEvidence,
         })
-        setNotice(res?.message || `Inspected ${prop.label}`)
-        if (prop.revealsEvidence) openCaseTab('evidence')
+        if (prop.revealsEvidence) {
+          if (alreadyHad) sound.playClue()
+          setNotice(`Evidence collected: ${prop.label} (${prop.revealsEvidence}) · Press B to view`)
+        } else {
+          sound.playShutter()
+          setNotice(res?.message || `Inspected ${prop.label}`)
+        }
       }
       return
     }
@@ -1500,14 +1603,21 @@ function Game() {
       const markerId = target.slice(7)
       const marker = view?.sceneConfig?.evidenceMarkers?.find(m => m.id === markerId)
       if (marker) {
+        sound.unlock()
+        const alreadyHad = !!(marker.revealsEvidence && view?.state.evidence.includes(marker.revealsEvidence))
         const res = act({
           type: 'OBSERVE',
           observation: marker.observation || `inspected:${marker.id}`,
           label: marker.label,
           evidence: marker.revealsEvidence,
         })
-        setNotice(res?.message || marker.label)
-        if (marker.revealsEvidence) openCaseTab('evidence')
+        if (marker.revealsEvidence) {
+          if (alreadyHad) sound.playClue()
+          setNotice(`Evidence collected: ${marker.label} (${marker.revealsEvidence}) · Press B to view`)
+        } else {
+          sound.playShutter()
+          setNotice(res?.message || marker.label)
+        }
       }
       return
     }
@@ -1515,7 +1625,7 @@ function Game() {
     setPanel(target)
     if (target === 'ramesh') playNpcGreeting('RAMESH')
     else if (dialogueMap[target]) playNpcGreeting(dialogueMap[target])
-  }, [target, intro, panel, travelling, confirmNew, seat, seatedTalkTarget, act, openCaseTab, playNpcGreeting, dialogueMap, customScenePlan, view?.sceneConfig])
+  }, [target, intro, panel, travelling, confirmNew, seat, seatedTalkTarget, act, openCaseTab, playNpcGreeting, dialogueMap, customScenePlan, view?.sceneConfig, view?.state.evidence])
 
   useEffect(() => {
     if (seatPhase === 'Sitting_Enter') {
@@ -1605,12 +1715,23 @@ function Game() {
         })
     }
     if (customScenePlan && worldPlan) {
-      const propTargets: Target[] = customScenePlan.props.map(cp => ({
-        id: `bp-prop:${cp.id}`,
-        label: `Inspect ${cp.label}`,
-        position: [cp.position[0], Math.max(0.6, cp.position[1]), cp.position[2]] as Point,
-        range: 2.5,
-      }))
+      const collectedSet = new Set(view?.state.evidence || [])
+      const observedSet = new Set(view?.state.observations || [])
+      const propTargets: Target[] = customScenePlan.props
+        .filter(cp => !(cp.revealsEvidence && collectedSet.has(cp.revealsEvidence)))
+        .map(cp => {
+          const seen = !!cp.observation && observedSet.has(cp.observation) && !cp.revealsEvidence
+          return {
+            id: `bp-prop:${cp.id}`,
+            label: cp.revealsEvidence
+              ? `Collect ${cp.label}`
+              : seen
+                ? `✓ ${cp.label} (Inspected)`
+                : `Inspect ${cp.label}`,
+            position: [cp.position[0], Math.max(0.6, cp.position[1]), cp.position[2]] as Point,
+            range: 2.5,
+          }
+        })
       const npcTargets: Target[] = worldPlan.characters
         .filter(c => c.location === customScenePlan.id && c.personId !== broughtPersonId && !companions.includes(c.personId))
         .map(c => ({
@@ -1634,12 +1755,15 @@ function Game() {
           position: [b.position[0], 1, b.position[2]] as Point,
           range: 2.4,
         }))
-      const markerTargets: Target[] = (view?.sceneConfig?.evidenceMarkers || []).map(m => ({
-        id: `marker:${m.id}`,
-        label: m.label,
-        position: m.position,
-        range: 2.2,
-      }))
+      const collectedSet = new Set(view?.state.evidence || [])
+      const markerTargets: Target[] = (view?.sceneConfig?.evidenceMarkers || [])
+        .filter(m => !(m.revealsEvidence && collectedSet.has(m.revealsEvidence)))
+        .map(m => ({
+          id: `marker:${m.id}`,
+          label: m.revealsEvidence ? `Collect ${m.label}` : m.label,
+          position: m.position,
+          range: 2.2,
+        }))
       return [...flatTargets, ...npcTargets, ...markerTargets]
     }
     // Academy dynamic binding
@@ -1672,7 +1796,7 @@ function Game() {
       out.push(t)
     }
     return out
-  }, [scene, sceneTemplate, customScenePlan, worldPlan, cast, amitAtStation, broughtPersonId, stationInterrogationPerson, complainantId, complainantFirst, rahulState, rameshLocation, companions, view?.sceneConfig])
+  }, [scene, sceneTemplate, customScenePlan, worldPlan, cast, amitAtStation, broughtPersonId, stationInterrogationPerson, complainantId, complainantFirst, rahulState, rameshLocation, companions, view?.sceneConfig, view?.state.evidence, view?.state.observations])
 
   const objective = useMemo(
     () =>
@@ -1689,14 +1813,14 @@ function Game() {
         {
           id: 'RAMESH',
           label: 'Ramesh',
-          position: rameshLocation === 'cabin' ? [-7.05, 0, -2.5] : [1.35, 0, 2.2],
+          position: rameshLocation === 'cabin' ? [-7.05, 0, -2.5] : [-1.5, 0, 1.4],
         },
       ]
       if (rahulState === 'cabin' || rahulState === 'reception') {
         list.push({
           id: complainantId,
           label: complainantFirst,
-          position: rahulState === 'cabin' ? [-8.2, 0, -3.55] : [-3, 0, 4],
+          position: rahulState === 'cabin' ? [-8.2, 0, -3.55] : [-3.2, 0, 2.6],
         })
       }
       if (stationInterrogationPerson) {
@@ -1758,11 +1882,11 @@ function Game() {
     if (activeTour?.guide) hiddenIds.add(activeTour.guide.toUpperCase())
     if (scene === 'station') {
       if (!hiddenIds.has('RAMESH')) {
-        const pos = rameshLocation === 'cabin' ? [-7.05, -2.5] : [1.35, 2.2]
+        const pos = rameshLocation === 'cabin' ? [-7.05, -2.5] : [-1.5, 1.4]
         list.push({ x: pos[0], z: pos[1], r: CHARACTER_RADIUS })
       }
       if (!hiddenIds.has(complainantId) && rahulState === 'reception') {
-        list.push({ x: -3, z: 4, r: CHARACTER_RADIUS })
+        list.push({ x: -3.2, z: 2.6, r: CHARACTER_RADIUS })
       }
       if (stationInterrogationPerson && !hiddenIds.has(stationInterrogationPerson.personId)) {
         list.push({ x: 6.5, z: -6.2, r: CHARACTER_RADIUS })
@@ -1801,6 +1925,58 @@ function Game() {
     return list
   }, [scene, sceneTemplate, customScenePlan, worldPlan, cast, companions, activeTour?.guide, rameshLocation, rahulState, amitAtStation, broughtPersonId, complainantId, stationInterrogationPerson])
 
+  sceneNavRef.current = { obstacles: sceneObstacles, circles: sceneCircles, bounds: sceneBounds }
+
+  const introStyle: CaseIntroStyle = view?.intro?.style || 'walk_in'
+  const introCard = useMemo(() => {
+    if (!intro) return null
+    const cfg = view?.intro
+    const compLine = cfg?.complainantLine || cast?.introLineComplainant || view?.case.complaint || ''
+    const rameshLine =
+      cfg?.rameshLine ||
+      (introStyle === 'station_call'
+        ? 'Ji samajh gaya, aap ghabraiye mat — main abhi Inspector sahab ko batata hoon.'
+        : 'Aaram se baitho, paani piyo… main Inspector sahab ko batata hoon.')
+    const briefLine =
+      cfg?.briefLine ||
+      (introStyle === 'station_call'
+        ? `Sir, abhi thane ke landline par ${complainantFirst} ka phone aaya tha — maamla gambhir lag raha hai.`
+        : cast?.introLineRameshBrief || `Sir, ${complainantFirst} ek complaint lekar aaya hai — maine use reception mein baitha diya hai.`)
+    const inspectorLine =
+      cfg?.inspectorLine || 'Thik hai, aap ghabraiye mat — main abhi team lekar nikalta hoon.'
+    const callerLabel =
+      cfg?.callerLabel || `${complainantName.toUpperCase()} · ${(cast?.complainant.role || 'CALLER').toUpperCase()}`
+
+    if (introStyle === 'station_call') {
+      if (intro === 1) return { badge: 'INCOMING LANDLINE CALL', id: complainantId, name: complainantName, role: 'Landline · Reception', text: `${callerLabel} is calling the Police Station…` }
+      if (intro === 2) return { badge: 'CALL CONNECTED · LANDLINE', id: complainantId, name: complainantName, role: cast?.complainant.role || 'Caller', text: compLine }
+      if (intro === 3) return { badge: '', id: 'RAMESH', name: 'Ramesh Kumar', role: 'Constable', text: rameshLine }
+      if (intro === 5) return { badge: '', id: 'RAMESH', name: 'Ramesh Kumar', role: 'Constable', text: briefLine }
+      return null
+    }
+    if (introStyle === 'direct_call') {
+      if (intro === 1) return { badge: 'INCOMING MOBILE CALL', id: complainantId, name: complainantName, role: 'Direct Line · Inspector Vikram', text: `${callerLabel} is calling Inspector Vikram directly…` }
+      if (intro === 2) return { badge: 'VIP CALL CONNECTED', id: complainantId, name: complainantName, role: cast?.complainant.role || 'Caller', text: compLine }
+      if (intro === 3) return { badge: '', id: 'VIKRAM', name: 'Inspector Vikram Singh', role: 'SHO · Dehradun Thana', text: inspectorLine }
+      return null
+    }
+    if (introStyle === 'constable_brief') {
+      if (intro === 2) return { badge: 'URGENT WRITTEN REPORT', id: 'RAMESH', name: 'Ramesh Kumar', role: 'Constable', text: briefLine }
+      return null
+    }
+    if (intro === 2) return { badge: '', id: complainantId, name: complainantName, role: cast?.complainant.role || 'Complainant', text: compLine }
+    if (intro === 3) return { badge: '', id: 'RAMESH', name: 'Ramesh Kumar', role: 'Constable', text: rameshLine }
+    if (intro === 5) return { badge: '', id: 'RAMESH', name: 'Ramesh Kumar', role: 'Constable', text: briefLine }
+    return null
+  }, [intro, introStyle, view?.intro, view?.case.complaint, cast, complainantId, complainantName, complainantFirst])
+
+  const ringingMode: 'landline' | 'mobile' | null =
+    intro === 1 && introStyle === 'station_call'
+      ? 'landline'
+      : intro === 1 && introStyle === 'direct_call'
+        ? 'mobile'
+        : null
+
   if (error) {
     return (
       <div className="game-error">
@@ -1826,6 +2002,66 @@ function Game() {
 
   const current = activeCandidates.find(t => t.id === target)
   const dialoguePersonId = dialogueMap[panel]
+  const ATMOSPHERE_LABELS: Record<string, string> = {
+    rain_dusk: 'Rainy dusk (baarish ho rahi hai)',
+    fog_forest: 'Foggy forest (ghana kohra aur baarish/dhuandh)',
+    night_indoor: 'Night indoor (raat ka waqt, andar)',
+    warm_evening: 'Warm evening (shaam ka waqt)',
+    morning_clear: 'Clear morning (saaf subah)',
+  }
+  const buildLiveDialogueContext = (speakerId: string) => {
+    const idUpper = speakerId.toUpperCase()
+    const speakerPerson = view.people.find(p => p.id.toUpperCase() === idUpper)
+    const speakerFirst = (speakerPerson?.name || COMPANION_LABELS[idUpper] || speakerId).trim().split(/\s+/)[0].toLowerCase()
+    const isFollowing = companions.includes(idUpper)
+    const stationSubRoom =
+      miniPos[2] < -1 && miniPos[0] < 0
+        ? 'Inspector Cabin'
+        : miniPos[2] < -1 && miniPos[0] >= 0
+          ? 'Interrogation Room'
+          : 'Reception Hall'
+    const currentSceneId = customScenePlan?.id || scene
+    const currentSceneName =
+      scene === 'station'
+        ? `Police Station — ${stationSubRoom}`
+        : customScenePlan?.name || crimeSceneSubtitle
+    const rawAtm = customScenePlan?.atmosphere || (scene === 'station' ? '' : view.sceneConfig?.atmosphere || 'rain_dusk')
+    const atmosphere = rawAtm ? ATMOSPHERE_LABELS[rawAtm] || rawAtm.replace(/_/g, ' ') : undefined
+    let speakerSituation = `currently at ${currentSceneName}`
+    if (isFollowing) {
+      speakerSituation = `accompanying Inspector Vikram Singh at ${currentSceneName}`
+    } else if (scene === 'station' && idUpper === broughtPersonId) {
+      speakerSituation = 'called into the Police Station Interrogation Room for questioning'
+    } else if (scene === 'station' && idUpper === complainantId) {
+      speakerSituation =
+        rahulState === 'cabin'
+          ? 'seated in the Inspector Cabin giving a complaint'
+          : rahulState === 'reception'
+            ? 'waiting at Police Station reception'
+            : `at ${currentSceneName}`
+    }
+    const presentPeople = [
+      'Inspector Vikram Singh',
+      ...minimapNpcs
+        .filter(n => n.id.toUpperCase() !== idUpper && n.label.toLowerCase() !== speakerFirst)
+        .map(n => n.label),
+      ...companions
+        .filter(cid => cid.toUpperCase() !== idUpper)
+        .map(cid => cast?.labelByPersonId[cid] || COMPANION_LABELS[cid] || cid),
+    ].filter((v, i, a) => v && a.indexOf(v) === i)
+    const visitedLocations = view.state.visited
+      .map(locId => view.locations.find(l => l.id === locId)?.name || locId)
+      .filter((v, i, a) => v && a.indexOf(v) === i)
+    return {
+      currentSceneId,
+      currentSceneName,
+      atmosphere,
+      speakerSituation,
+      isFollowing,
+      presentPeople,
+      visitedLocations,
+    }
+  }
   const paused = !!panel || !!intro || seat || !!travelling || jeepDriving || confirmNew
   const playerSeated = seat || !!intro
   const hasComplaintLead =
@@ -1861,9 +2097,13 @@ function Game() {
                   <>
                     <Station
                       doors={doors}
+                      caseId={view.case.id}
                       jeepDriving={jeepDriving}
                       bellRingCount={bellRingCount}
                       onRingBell={ringBell}
+                      ringingMode={ringingMode}
+                      deskPhoneHidden={introStyle === 'direct_call' && (intro === 2 || intro === 3)}
+                      landlineOffHook={introStyle === 'station_call' && (intro === 2 || intro === 3)}
                     />
                     <Npcs
                       dialogue={activeSpeaker || ''}
@@ -1897,6 +2137,8 @@ function Game() {
                       <MovingConstable
                         ready={ready}
                         complainantModel={cast?.complainant.model}
+                        introStyle={introStyle}
+                        phoneHoldRef={vikramPhoneHoldRef}
                         onPhase={handleIntroPhase}
                         onComplete={endIntro}
                       />
@@ -1904,7 +2146,12 @@ function Game() {
                   </>
                 ) : customScenePlan && worldPlan ? (
                   <>
-                    <ProceduralScene plan={customScenePlan} jeepDriving={jeepDriving} />
+                    <ProceduralScene
+                      plan={customScenePlan}
+                      jeepDriving={jeepDriving}
+                      collectedEvidence={view.state.evidence}
+                      observedKeys={view.state.observations}
+                    />
                     <ProceduralNpcs
                       characters={worldPlan.characters}
                       sceneId={customScenePlan.id}
@@ -2008,6 +2255,7 @@ function Game() {
                   circles={sceneCircles}
                   bounds={sceneBounds}
                   liveActorsRef={liveActorsRef}
+                  phoneHoldRef={intro ? vikramPhoneHoldRef : undefined}
                   animationOverride={
                     activeTour
                       ? tourPlayerWalking
@@ -2338,7 +2586,7 @@ function Game() {
         </div>
       )}
 
-      {!!intro && intro !== 4 && intro !== 5 && intro !== 7 && (
+      {!!intro && !introCard && (
         <button
           onClick={endIntro}
           style={{
@@ -2374,28 +2622,26 @@ function Game() {
         </div>
       )}
 
-      {(intro === 4 || intro === 5 || intro === 7) && (
-        <div className="game-dialogue cinema-dialogue">
+      {introCard && (
+        <div className={`game-dialogue cinema-dialogue${introCard.badge ? ' is-phone-call' : ''}`}>
           <div className="dialogue-head">
             <Portrait
-              id={intro === 4 ? complainantId : 'RAMESH'}
-              name={intro === 4 ? complainantName : 'Ramesh Kumar'}
-              role={intro === 4 ? cast?.complainant.role : 'Constable'}
+              id={introCard.id}
+              name={introCard.name}
+              role={introCard.role}
               size={62}
             />
             <div className="dialogue-body">
+              {introCard.badge && (
+                <div className="call-status-pill">
+                  <span className="call-pulse-dot" />
+                  {introCard.badge}
+                </div>
+              )}
               <small className="speaker-role">
-                {intro === 4
-                  ? `${complainantName.toUpperCase()} · ${(cast?.complainant.role || 'COMPLAINANT').toUpperCase()}`
-                  : 'CONSTABLE RAMESH KUMAR'}
+                {`${introCard.name.toUpperCase()} · ${introCard.role.toUpperCase()}`}
               </small>
-              <p className="dialogue-text">
-                {intro === 4
-                  ? cast?.introLineComplainant || view.case.complaint
-                  : intro === 5
-                    ? 'Aaram se baitho, paani piyo… main Inspector sahab ko batata hoon.'
-                    : cast?.introLineRameshBrief || `Sir, ${complainantFirst} ek complaint lekar aaya hai — maine use reception mein baitha diya hai.`}
-              </p>
+              <p className="dialogue-text">{introCard.text}</p>
             </div>
           </div>
           <div className="row">
@@ -2419,6 +2665,7 @@ function Game() {
           onFollow={(id, reply) => startFollowing(id, reply)}
           onStopFollow={(id, reply) => stopFollowing(id, reply)}
           onStartTour={(tourId, reply) => startTour(tourId, reply)}
+          qaLog={qaLog}
           onSolveAfterSurrender={() => {
             const e = engine.current
             if (!e) return
@@ -2433,7 +2680,8 @@ function Game() {
               setAnswer(res.message)
             }
           }}
-          availableTours={view.tours.filter(t => t.guide === dialoguePersonId)}
+          availableTours={dialogueTours}
+          liveContext={buildLiveDialogueContext(dialoguePersonId)}
           onDismiss={
             dialoguePersonId === complainantId && (rahulState === 'cabin' || rahulState === 'reception')
               ? () => {
@@ -2495,9 +2743,11 @@ function Game() {
 
               const applyRameshAction = (
                 action: string,
-                opts?: { text?: string; command?: 'request' | 'bring' | 'inspect'; target?: string; taskLabel?: string; rawInput?: string },
+                opts?: { text?: string; command?: 'request' | 'bring' | 'inspect'; target?: string; tourId?: string; taskLabel?: string; rawInput?: string },
               ) => {
-                if (action === 'info' && opts?.text) {
+                if (action === 'start_tour' && opts?.tourId) {
+                  startTour(opts.tourId, opts?.text)
+                } else if (action === 'info' && opts?.text) {
                   playConversationTurn('RAMESH')
                   setAnswer(opts.text)
                   recordQa('RAMESH', raw, opts.text)
@@ -2557,7 +2807,7 @@ function Game() {
                   }, 1300)
                   if (isPhoneTrace) {
                     window.setTimeout(() => {
-                      setNotice('Ramesh (Telecom update): Last tower location Cricket Academy area me thi, phone ab off hai.')
+                      setNotice(`Ramesh (Telecom update): Last tower location ${view.case.location} area me thi, phone ab unreachable hai.`)
                     }, 18000)
                   }
                 } else if (action === 'command' && opts?.command && opts?.target) {
@@ -2595,25 +2845,43 @@ function Game() {
                 return
               }
 
-              // Layer 2: backend NVIDIA NIM 30B fallback (cached + capped + honest knowledge)
+              // Layer 2: backend AI (cached + capped + dynamic active-case context + multi-turn memory)
               setRameshThinking(true)
-              const knownFacts = [
-                'Ek complainant police station mein apni report lekar aaya hai.',
-                rahulState === 'reception'
-                  ? 'Woh abhi reception me paani peeke baitha hai.'
+              const rameshLive = buildLiveDialogueContext('RAMESH')
+              const complainantFollowing = companions.includes(complainantId.toUpperCase())
+              const complainantPresenceFact = complainantFollowing
+                ? `${complainantName || 'Complainant'} abhi yahin ${rameshLive.currentSceneName} mein aapke aur hamare saath maujood hain.`
+                : rahulState === 'reception'
+                  ? 'Complainant abhi Police Station reception me baitha/baithi hai.'
                   : rahulState === 'cabin'
-                    ? 'Woh abhi Inspector ke cabin me baitha hai.'
+                    ? 'Complainant abhi Inspector ke cabin me baitha/baithi hai.'
                     : rahulState === 'home'
-                      ? 'Woh abhi ghar ja chuka hai; zaroorat ho to wapas bula sakte hain.'
-                      : 'Woh station ke andar chal raha hai.',
+                      ? 'Complainant abhi station me nahi hai (apne ghar / spot par hai).'
+                      : 'Complainant station ke andar chal raha/rahi hai.'
+              const briefSummary = (view.case.complaint || '').trim()
+              const knownFacts = [
+                `Active case: ${view.case.title} (${view.case.location}).`,
+                `Opening report summary: ${briefSummary || 'A complainant has reported a matter.'}`,
+                complainantPresenceFact,
                 complainantTalked && complainantName
                   ? `Complainant ka naam ${complainantName} hai.`
-                  : 'Complainant ka naam, details ya document abhi Ramesh ne nahi pooche hain.',
+                  : 'Complainant ke detailed sawal-jawab abhi Inspector ne pooche nahi hain.',
               ]
+              const rameshHistory = qaLog
+                .filter(entry => entry.characterId === 'RAMESH')
+                .slice(-6)
+                .map(entry => ({ q: entry.question, a: entry.answer }))
               const ai = await askConstableWithAi({
                 investigationId: view.state.investigationId,
                 input: raw,
                 context: {
+                  caseTitle: view.case.title,
+                  caseLocation: view.case.location,
+                  currentSceneName: rameshLive.currentSceneName,
+                  atmosphere: rameshLive.atmosphere,
+                  isFollowing: rameshLive.isFollowing,
+                  presentPeople: rameshLive.presentPeople,
+                  visitedLocations: rameshLive.visitedLocations,
                   rameshLocation,
                   rahulState,
                   complainantState: rahulState,
@@ -2621,8 +2889,15 @@ function Game() {
                   hasOpeningProof,
                   complainantTalked,
                   knownFacts,
+                  recentHistory: rameshHistory,
                   records: view.records,
                   commands: view.constableCommands,
+                  unlockedTours: rameshTours.map(t => ({
+                    id: t.id,
+                    label: t.label,
+                    topics: t.triggerKeywords,
+                    preview: t.stops?.[0]?.line,
+                  })),
                 },
               })
               setRameshThinking(false)
@@ -2641,6 +2916,7 @@ function Game() {
                   text: ai.reply,
                   command: ai.command,
                   target: ai.target,
+                  tourId: ai.tourId,
                   taskLabel: ai.taskLabel,
                   rawInput: raw,
                 })

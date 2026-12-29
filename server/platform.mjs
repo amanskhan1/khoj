@@ -267,6 +267,27 @@ export function auditCaseDefinition(caseDef) {
       }
     }
   }
+  if (caseDef.intro !== undefined) {
+    const ic = caseDef.intro
+    if (!ic || typeof ic !== 'object' || Array.isArray(ic)) {
+      errors.push('intro must be an object')
+    } else if (!['walk_in', 'station_call', 'direct_call', 'constable_brief'].includes(ic.style)) {
+      errors.push(`intro.style "${ic.style}" must be "walk_in", "station_call", "direct_call", or "constable_brief"`)
+    }
+  }
+  for (const p of caseDef.persons || []) {
+    if (p.persona !== undefined && (!p.persona || typeof p.persona !== 'object' || Array.isArray(p.persona))) {
+      errors.push(`person "${p.id}" persona must be an object`)
+    }
+    if (p.guardedFacts !== undefined && !Array.isArray(p.guardedFacts)) {
+      errors.push(`person "${p.id}" guardedFacts must be an array`)
+    }
+    for (const gf of p.guardedFacts || []) {
+      if (!gf || typeof gf.fact !== 'string') {
+        errors.push(`person "${p.id}" guardedFacts entry must have a string "fact"`)
+      }
+    }
+  }
   let designer = null
   try {
     const plan = designCaseWorld(caseDef)

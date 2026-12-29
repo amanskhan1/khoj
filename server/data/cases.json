@@ -58,10 +58,8 @@
           "role": "Complainant / Senior Player",
           "startsKnown": true,
           "aiFacts": [
-            "He placed his black laptop bag with a red tape strip at the canteen counter at 10:05 PM and last noticed it there at 10:12 PM.",
-            "He argued with Arjun near the nets at 10:15 PM and discovered his bag missing at 10:28 PM.",
-            "The laptop belongs to him; the Rs 50,000 sealed envelope is an academy equipment advance entrusted to him. The original records are independently verifiable.",
-            "He saved messages about an attempt to influence match results; he planned to report them. He does not know who took the bag and may identify only what he personally witnessed."
+            "Senior player at Dehradun Cricket Academy.",
+            "Placed black laptop bag with red tape at the canteen counter at 10:05 PM; noticed it missing at 10:28 PM."
           ],
           "questions": [
             {
@@ -105,6 +103,33 @@
                 "evidence": "E12"
               }
             }
+          ],
+          "persona": {
+            "age": 24,
+            "hometown": "Nainital",
+            "residence": "Indira Nagar, Dehradun",
+            "tenure": "Pichhle 4 saal se Dehradun Cricket Academy ka senior player hoon.",
+            "background": "Team captaincy ki race mein raha hoon; academy equipment purchase ki zimmedari mujhe di gayi hai.",
+            "routine": "Evening practice ke baad academy records aur match notes laptop par update karta hoon.",
+            "tone": "Serious, worried, seedhi baat karne wala senior player.",
+            "relationships": [
+              "Arjun Mehta — junior player; 10:15 PM par nets ke paas usse behas hui thi.",
+              "Priya Sharma — canteen attendant, roz duty par rehti hai.",
+              "Rajesh Gupta — office clerk, vouchers aur bag storage sambhalta hai.",
+              "Sunil Verma — groundsman, blue academy jacket uske paas bhi hai."
+            ],
+            "knowsNothingAbout": [
+              "Bag kisne uthaya ya abhi kahan rakha hai.",
+              "Canteen CCTV mein exact kya dikh raha hai (jab tak police dikhaye nahi).",
+              "Jacket swap ya locker ke andar kya mila hai."
+            ]
+          },
+          "publicFacts": [
+            "Maine apna black laptop bag (jisme laal tape lagi thi) 10:05 PM par canteen counter par rakha tha.",
+            "10:12 PM tak bag wahin tha; 10:28 PM par wapas aaya toh gayab tha.",
+            "Bag mein mera locked laptop aur academy ka Rs 50,000 equipment advance envelope tha.",
+            "10:15 PM par nets ke paas Arjun se match-related messages ko lekar behas hui thi; maine use bag lete hue nahi dekha.",
+            "Academy records mein laptop aur advance voucher ka proof Rajesh ke office mein mil jayega."
           ]
         },
         {
@@ -113,10 +138,8 @@
           "role": "Junior Player / Suspect",
           "startsKnown": false,
           "aiFacts": [
-            "Before evidence is presented, he claims he practiced alone at the nets continuously between 10:00 PM and 10:30 PM and never entered the canteen.",
-            "After CCTV disproves this, he admits buying tea but denies theft. He must not volunteer hidden truth before the confrontation conditions are met.",
-            "He deposited his own tagged kit bag K-17 with Rajesh at 10:27 PM. He claims it contained only sports gear until confronted with recovery evidence.",
-            "After the required verified evidence and deductions are presented, he admits taking the laptop and cash to suppress compromising chats; the cash was taken along with the laptop."
+            "Junior player at Dehradun Cricket Academy.",
+            "Rainy evening practice session."
           ],
           "questions": [
             {
@@ -194,6 +217,103 @@
               },
               "evidence": "E11"
             }
+          ],
+          "persona": {
+            "age": 20,
+            "hometown": "Haridwar",
+            "residence": "Dharampur PG, Dehradun",
+            "tenure": "Lagbhag 1.5 saal se Dehradun Cricket Academy mein junior all-rounder hoon.",
+            "background": "Baarish wali raat ko extra practice kar raha tha. Team mein jagah pakki karne ka bahut pressure rehta hai.",
+            "routine": "Raat ko late nets practice karta hoon aur apna kit bag K-17 office storage mein jama karta hoon.",
+            "tone": "Confident aur slightly cocky shuruat mein; jab saboot samne aate hain toh defensive aur nervous ho jata hai.",
+            "relationships": [
+              "Vikram Rathore — senior player; match messages ko lekar tension thi.",
+              "Rajesh Gupta — office clerk, unke paas raat ko apna kit bag jama karwata hoon.",
+              "Sunil Verma — groundsman."
+            ],
+            "knowsNothingAbout": [
+              "Priya ne police ko kya bayan diya (jab tak dikhaya na jaye).",
+              "Sunil ne locker ya receipt ke baare mein kya bataya (jab tak dikhaya na jaye).",
+              "Police ne K-17 bag search kiya ya nahi (jab tak bataya na jaye)."
+            ]
+          },
+          "publicFacts": [
+            "Main Dehradun Cricket Academy mein junior player hoon aur raat ki practice mein aaya tha.",
+            "Mera apna black kit bag tag K-17 hai (sirf agar bag ya tag ke baare mein poochha jaye)."
+          ],
+          "coverStory": [
+            "Mera pakka daawa hai ki 10:00 PM se 10:30 PM tak main poore time nets par akela practice kar raha tha.",
+            "Main us raat na canteen gaya tha aur na office gaya tha.",
+            "Agar koi mere K-17 bag ke baare mein poochhe, toh main kehta hoon usme sirf sports gear / practice kit thi."
+          ],
+          "guardedFacts": [
+            {
+              "when": {
+                "anyOf": [
+                  {
+                    "deduction": "D_1"
+                  },
+                  {
+                    "presented": {
+                      "character": "ARJUN",
+                      "evidence": "E09"
+                    }
+                  }
+                ]
+              },
+              "fact": "Alibi tootne par main maanta hoon ki 10:19 PM par main canteen mein chai lene gaya tha — par main ab bhi laptop chori se mana karta hoon."
+            },
+            {
+              "when": {
+                "allOf": [
+                  {
+                    "evidence": "E06"
+                  },
+                  {
+                    "deduction": "D_1"
+                  }
+                ]
+              },
+              "fact": "Main maanta hoon ki blue jacket meri hai aur chai girne ke baad maine wet jacket badal li thi, par kehta hoon isse chori prove nahi hoti."
+            },
+            {
+              "when": {
+                "evidence": "E08"
+              },
+              "fact": "Office log samne aane par main maanta hoon ki maine 10:27 PM par apna K-17 bag Rajesh ko diya tha, par kehta hoon usme sirf practice kit thi."
+            },
+            {
+              "when": {
+                "anyOf": [
+                  {
+                    "allOf": [
+                      {
+                        "deduction": "D_1"
+                      },
+                      {
+                        "deduction": "D_2"
+                      },
+                      {
+                        "deduction": "D_3"
+                      },
+                      {
+                        "deduction": "D_4"
+                      },
+                      {
+                        "deduction": "D_5"
+                      },
+                      {
+                        "deduction": "D_6"
+                      }
+                    ]
+                  },
+                  {
+                    "evidence": "E11"
+                  }
+                ]
+              },
+              "fact": "Saare verified saboot aur deductions samne aa chuke hain: ab main toot kar maanta hoon ki maine hi Vikram ka laptop aur cash liya tha taaki coach meri chats na dekh sakein. Maine jacket badli, saaman apne kit bag K-17 mein rakha aur 10:27 PM par office mein jama kar diya."
+            }
           ]
         },
         {
@@ -202,9 +322,7 @@
           "role": "Canteen Attendant / Witness",
           "startsKnown": false,
           "aiFacts": [
-            "She saw Vikram leave the red-taped bag unattended at 10:12 PM.",
-            "At 10:19 PM she served tea to someone in a blue team jacket, but did not see the person's face clearly.",
-            "Two team jackets look alike; Sunil also owns one. The customer collected order T-119. She did not witness the theft because she was in the kitchen from 10:20 PM to 10:24 PM."
+            "Canteen attendant working the evening shift at Dehradun Cricket Academy."
           ],
           "questions": [
             {
@@ -230,6 +348,31 @@
                 "evidence": "E04"
               }
             }
+          ],
+          "persona": {
+            "age": 26,
+            "hometown": "Rishikesh",
+            "residence": "Nehru Colony, Dehradun",
+            "tenure": "Pichhle 3 saal se academy canteen counter par kaam kar rahi hoon.",
+            "background": "Shaam ki shift sambhalti hoon — players ko chai, snacks aur wallet bills deti hoon.",
+            "routine": "Counter aur kitchen ke beech aati-jaati rehti hoon; orders academy wallet app se log hote hain.",
+            "tone": "Polite, careful witness — jo confirm nahi hai usse seedha mana kar deti hai.",
+            "relationships": [
+              "Vikram Rathore — regular senior player.",
+              "Sunil Verma — groundsman; uske paas bhi blue team jacket hai."
+            ],
+            "knowsNothingAbout": [
+              "Blue jacket pehne chai wale customer ka chehra saaf nahi tha.",
+              "10:20 se 10:24 PM ke beech counter par kya hua (main kitchen mein thi).",
+              "Bag kisne uthaya ya kahan rakha hai."
+            ]
+          },
+          "publicFacts": [
+            "10:12 PM par Vikram ka red tape wala black laptop bag counter par rakha tha.",
+            "10:19 PM par ek blue team jacket wale customer ko chai (order T-119) di thi, par chehra clearly nahi dekha.",
+            "Do log ek jaisi blue jacket pehente hain — Sunil ke paas bhi similar jacket hai.",
+            "10:20 se 10:24 PM tak main kitchen mein thi; wapas aayi toh counter khaali tha.",
+            "Chai ka payment academy wallet se hua tha; transaction record check kar sakte hain."
           ]
         },
         {
@@ -238,10 +381,8 @@
           "role": "Groundsman / Initial Suspect and Witness",
           "startsKnown": false,
           "aiFacts": [
-            "He owns a similar blue academy jacket, making him an initial suspect, but his jacket has no repaired sleeve or Arjun initials.",
-            "At 10:19–10:22 PM he was recording maintenance materials with Rajesh in the office; a signed duty entry and independent clerk statement corroborate this.",
-            "At 10:23 PM he saw Arjun change from a blue jacket into a grey sweatshirt at the nets locker. He did not see the theft.",
-            "At 10:25 PM he found discarded receipt T-119 near the nets gate and handed it to Rajesh at 10:26 PM."
+            "Groundsman at Dehradun Cricket Academy.",
+            "Owns a blue academy jacket similar to other team members."
           ],
           "questions": [
             {
@@ -268,6 +409,28 @@
               },
               "evidence": "E16"
             }
+          ],
+          "persona": {
+            "age": 34,
+            "hometown": "Pauri Garhwal",
+            "residence": "Academy staff quarters, Dehradun",
+            "tenure": "Pichhle 5 saal se academy ground aur maintenance ka kaam dekh raha hoon.",
+            "background": "Hardworking staff member; pitch roll karne aur saaman receive karne ki duty karta hoon.",
+            "routine": "Practice ke baad nets gate lock karta hoon aur maintenance supplies Rajesh ji ke saath register mein note karta hoon.",
+            "tone": "Humble, honest aur seedha bolne wala.",
+            "relationships": [
+              "Rajesh Gupta — office clerk, unke saath 10:19 se 10:22 PM tak supplies receive kar raha tha.",
+              "Arjun Mehta — junior player; 10:23 PM par use jacket badalte dekha tha."
+            ],
+            "knowsNothingAbout": [
+              "Bag chori kisne kiya ya bag kahan chhupaya gaya.",
+              "T-119 receipt kis player ke naam par tha."
+            ]
+          },
+          "publicFacts": [
+            "Mere paas bhi blue academy jacket hai — par 10:19 se 10:22 PM tak main Rajesh ke saath office mein supplies receive kar raha tha (signed duty entry hai).",
+            "10:25 PM par nets gate ke paas mujhe chai ke daag wala receipt T-119 mila tha, jo maine 10:26 PM par Rajesh ko de diya.",
+            "10:23 PM par maine Arjun ko assigned nets locker ke paas blue jacket utaar kar grey sweatshirt pehente dekha tha."
           ]
         },
         {
@@ -276,10 +439,7 @@
           "role": "Academy Office Clerk / Independent Witness",
           "startsKnown": false,
           "aiFacts": [
-            "He maintains the academy asset inventory, equipment advance vouchers, duty register, lost-item receipts and bag deposit record.",
-            "He and Sunil checked maintenance supplies together from 10:19 PM to 10:22 PM. At 10:26 PM Sunil handed him receipt T-119.",
-            "At 10:27 PM Arjun, wearing a grey sweatshirt, deposited his own black kit bag tagged K-17 for overnight storage; Rajesh did not inspect its contents. It remained in secured storage.",
-            "He will produce relevant records and assist authorized evidence recovery; he cannot identify the thief solely from the bag log."
+            "Office clerk managing asset records, duty registers and secured bag storage."
           ],
           "questions": [
             {
@@ -321,6 +481,29 @@
                 "evidence": "E07"
               }
             }
+          ],
+          "persona": {
+            "age": 48,
+            "hometown": "Dehradun",
+            "residence": "Subhash Nagar, Dehradun",
+            "tenure": "Pichhle 10 saal se academy office mein clerk aur record-keeper hoon.",
+            "background": "Saare registers, asset records, vouchers aur overnight bag storage meri nigrani mein rehte hain.",
+            "routine": "Desk par receipts, duty logs aur kit-bag tags ki entry maintain karta hoon.",
+            "tone": "Methodical, neutral aur official tone (\"Record ke mutabik sir...\").",
+            "relationships": [
+              "Sunil Verma — 10:19–10:22 PM tak mere saath office mein supplies check ki thin.",
+              "Arjun Mehta — 10:27 PM par grey sweatshirt mein kit bag K-17 jama kiya tha."
+            ],
+            "knowsNothingAbout": [
+              "Kit bag K-17 ke andar kya rakha tha (maine bag khol kar check nahi kiya tha).",
+              "Canteen counter par chori kaise hui."
+            ]
+          },
+          "publicFacts": [
+            "10:19 se 10:22 PM tak Sunil mere saath office mein tha; signed duty register maujood hai.",
+            "10:26 PM par Sunil ne mujhe receipt T-119 diya tha; maine lost-item log mein entry kar di thi.",
+            "10:27 PM par Arjun (grey sweatshirt mein) ne apna black kit bag K-17 overnight storage mein jama karwaya tha; uske baad koi release entry nahi hai.",
+            "Asset aur advance voucher records office mein maujood hain; authorised search par main madad kar sakta hoon."
           ]
         }
       ],
@@ -1737,7 +1920,13 @@
             }
           ]
         }
-      ]
+      ],
+      "intro": {
+        "style": "constable_brief",
+        "callerLabel": "WRITTEN COMPLAINT · CRICKET ACADEMY",
+        "briefLine": "Sir, Cricket Academy se Vikram Rathore ki likhit darkhwast aayi hai — unka locked laptop bag aur Rs 50,000 cash canteen se gayab ho gaya hai. Maine file table par rakh di hai.",
+        "complainantAtStationAfterIntro": false
+      }
     },
     "audit": {
       "errors": [],
@@ -1893,8 +2082,7 @@
           "homeLocation": "society_flat",
           "location": "society_flat",
           "aiFacts": [
-            "Aman was home alone last night.",
-            "Family driver Raju took the white sedan late at night."
+            "Mother of victim Aman Kapoor; resides at Kapoor Society Flat on Rajpur Road."
           ],
           "questions": [
             {
@@ -1915,6 +2103,29 @@
                 "RAJU"
               ]
             }
+          ],
+          "persona": {
+            "age": 52,
+            "hometown": "Dehradun",
+            "residence": "Kapoor Society Flat, Rajpur Road, Dehradun",
+            "tenure": "Pichhle 12 saal se isi society flat mein reh rahi hoon.",
+            "background": "Well-off businessman family se hoon. Bete Aman ki parvarish akeli kar rahi thi — bahut protective maa hoon.",
+            "routine": "Evening functions aur social visits mein jaati hoon; ghar aur gaadi ke kaam driver Raju sambhalta hai.",
+            "tone": "Educated, deeply shocked aur emotional maa — English-Hindi mix karke baat karti hai (\"Please Inspector...\").",
+            "relationships": [
+              "Aman — mera beta, kal raat flat mein akela tha.",
+              "Raju Verma — hamara purana family driver; white sedan uske paas hi rehti hai."
+            ],
+            "knowsNothingAbout": [
+              "Kal raat flat mein Aman se exactly kis baat par jhagda hua.",
+              "Forest trail par body kaun aur kaise lekar gaya."
+            ]
+          },
+          "publicFacts": [
+            "Kal raat main ek shaadi function mein gayi hui thi; Aman flat mein akela tha.",
+            "Subah lautne par mujhe living room mein broken ceramic vase aur blood marks mile.",
+            "White family sedan driver Raju ke paas hi thi; Raju paas ke gaon mein rehta hai.",
+            "Mujhe subah forest range/control room se phone call aaya tha (koi face-to-face nahi aaya tha) ki mere bete Aman ki body Pine Forest mein mili hai; turant baad maine Inspector Vikram ko seedha call kiya."
           ]
         },
         {
@@ -1925,8 +2136,7 @@
           "homeLocation": "village",
           "location": "village",
           "aiFacts": [
-            "I live in the village.",
-            "I drove the sedan last night for an errand."
+            "Family driver for the Kapoor household; lives in a nearby village house."
           ],
           "questions": [
             {
@@ -1943,6 +2153,56 @@
                 "deduction": "D_CONFRONT"
               }
             }
+          ],
+          "persona": {
+            "age": 35,
+            "hometown": "Doiwala Gaon, Dehradun",
+            "residence": "Village House, Doiwala",
+            "tenure": "Pichhle 6 saal se Kapoor family ke yahan white sedan chala raha hoon.",
+            "background": "Gaon mein akela rehta hoon; gaadi ki chabi aksar mere paas hi rehti hai.",
+            "routine": "Raat ko madam ko drop karke gaadi parking mein lagata hoon aur subah washing karta hoon.",
+            "tone": "Respectful aur humble dikhne ki koshish karta hai, par jhooth pakde jaane par paseena chhoot jata hai aur awaaz kaampne lagti hai.",
+            "relationships": [
+              "Sunita Kapoor — maalkin, bahut bharosa karti thin mujh par.",
+              "Aman — madam ka beta."
+            ],
+            "knowsNothingAbout": [
+              "Forest guard Harish Negi ne police ko kya bataya (jab tak bataya/dikhaya na jaye).",
+              "Forensic lab report mein kya match hua (jab tak bataya na jaye)."
+            ]
+          },
+          "publicFacts": [
+            "Main Kapoor family ki white sedan chalata hoon aur gaon wale ghar mein rehta hoon.",
+            "Gaadi meri parking mein khadi rehti hai."
+          ],
+          "coverStory": [
+            "Mera daawa hai ki kal raat main kaam khatam karke seedha gaon chala gaya tha.",
+            "Main forest ki taraf kabhi nahi gaya aur mujhe nahi pata flat mein vase kaise toota."
+          ],
+          "guardedFacts": [
+            {
+              "when": {
+                "anyOf": [
+                  {
+                    "deduction": "D_CONFRONT"
+                  },
+                  {
+                    "allOf": [
+                      {
+                        "evidence": "E02"
+                      },
+                      {
+                        "evidence": "E04"
+                      }
+                    ]
+                  },
+                  {
+                    "evidence": "E08"
+                  }
+                ]
+              },
+              "fact": "Tyre marks aur bloodstained cloth samne aane par main toot kar maanta hoon: kal raat flat mein Aman se jhagda ho gaya tha aur vase toot gaya. Dar kar main unhe sedan mein rakhkar Pine Forest trail par chhod aaya tha; main aapko spot dikha sakta hoon."
+            }
           ]
         },
         {
@@ -1953,7 +2213,7 @@
           "homeLocation": "forest",
           "location": "forest",
           "aiFacts": [
-            "Saw sedan headlights entering Trail 4 after midnight."
+            "Forest guard patrolling Trail 4 of Pine Reserve Forest."
           ],
           "questions": [
             {
@@ -1965,6 +2225,26 @@
                 "RAJU"
               ]
             }
+          ],
+          "persona": {
+            "age": 44,
+            "hometown": "Uttarkashi",
+            "residence": "Forest Range Quarter, Dehradun",
+            "tenure": "Pichhle 9 saal se Pine Reserve Forest mein forest guard ki duty kar raha hoon.",
+            "background": "Raat ko timber smuggling aur unauthorized vehicles rokne ke liye patrol karta hoon.",
+            "routine": "12:00 baje ke baad Trail 4 check-post ke paas torch lekar round lagata hoon.",
+            "tone": "Alert, seedha, practical pahadi forest guard (\"Ji sahab...\").",
+            "relationships": [
+              "Kapoor family ya unke driver Raju ko personally nahi jaanta."
+            ],
+            "knowsNothingAbout": [
+              "White sedan ke andar kaun baitha tha ya kiska flat tha.",
+              "Kapoor flat ke andar kya hua."
+            ]
+          },
+          "publicFacts": [
+            "Raat lagbhag 12:30 AM par maine ek white sedan ki headlights Trail 4 ke andar jaate hue dekhi thin.",
+            "Andhera aur dhund zyada thi isliye driver ka chehra ya number plate saaf nahi dikh paya."
           ]
         }
       ],
@@ -2067,7 +2347,26 @@
           "location": "society_flat",
           "characters": [
             "RAJU"
-          ]
+          ],
+          "visual": {
+            "kind": "register",
+            "header": "SOCIETY GATE · VEHICLE EXIT LOG",
+            "columns": [
+              "Time",
+              "Vehicle",
+              "Driver",
+              "Direction"
+            ],
+            "rows": [
+              [
+                "12:05 AM",
+                "White Sedan (Kapoor)",
+                "Raju Verma",
+                "Exit"
+              ]
+            ],
+            "note": "Logged by night gate register."
+          }
         },
         {
           "id": "E10",
@@ -2078,7 +2377,14 @@
           "location": "desk",
           "characters": [
             "RAJU"
-          ]
+          ],
+          "visual": {
+            "kind": "serial_compare",
+            "leftTitle": "VASE BLOOD (E03)",
+            "leftCode": "PR-8821",
+            "rightTitle": "SEDAN CLOTH (E04)",
+            "rightCode": "PR-8821"
+          }
         },
         {
           "id": "E11",
@@ -2089,7 +2395,34 @@
           "location": "society_flat",
           "characters": [
             "RAJU"
-          ]
+          ],
+          "visual": {
+            "kind": "document",
+            "header": "SOCIETY GATE · CAMERA SNAPSHOT LOG",
+            "fields": [
+              {
+                "label": "Location",
+                "value": "Kapoor Society Main Gate",
+                "highlight": false
+              },
+              {
+                "label": "Time",
+                "value": "12:05 AM",
+                "highlight": true
+              },
+              {
+                "label": "Vehicle",
+                "value": "White Sedan (Kapoor family)",
+                "highlight": true
+              },
+              {
+                "label": "Status",
+                "value": "Leaving society towards main road",
+                "highlight": false
+              }
+            ],
+            "footer": "Captured from Society Gate Archive"
+          }
         }
       ],
       "records": [
@@ -2221,7 +2554,7 @@
             "E04"
           ],
           "deductionId": "D_CONFRONT",
-          "breakdownLine": "Raju टूट gaya — confess karke forest spot dikhane ko taiyaar hai."
+          "breakdownLine": "Bas sir… ab saboot jhooth nahi bolte. Flat mein jhagda hua tha aur maine hi Aman ko forest trail par chhoda tha — main aapko spot dikha sakta hoon."
         }
       ],
       "objectives": [
@@ -2258,7 +2591,7 @@
         "photoRecord": "photographs",
         "photoEvidence": "E11",
         "recoveryEvidence": "E04",
-        "invoiceEvidence": "E05",
+        "invoiceEvidence": "E03",
         "verifiedEvidence": "E10",
         "searchLocation": "village",
         "challengeCharacter": "RAJU",
@@ -2313,7 +2646,14 @@
             }
           ]
         }
-      ]
+      ],
+      "intro": {
+        "style": "direct_call",
+        "callerLabel": "SUNITA KAPOOR · RAJPUR ROAD",
+        "complainantLine": "Inspector Vikram, main Sunita Kapoor bol rahi hoon… mere bete Aman ki body Pine Forest mein mili hai. Please turant aaiye!",
+        "inspectorLine": "Mrs. Kapoor, aap bilkul mat ghabraiye — main aur meri team abhi spot par nikal rahe hain.",
+        "complainantAtStationAfterIntro": false
+      }
     },
     "audit": {
       "errors": [],
@@ -2492,7 +2832,7 @@
           "homeLocation": "chawl",
           "location": "chawl",
           "aiFacts": [
-            "Meera argued with Suresh about unpaid rent ledger."
+            "Neighbour of missing tenant Meera in Shanti Chawl (Room 102)."
           ],
           "questions": [
             {
@@ -2504,6 +2844,28 @@
                 "SURESH"
               ]
             }
+          ],
+          "persona": {
+            "age": 38,
+            "hometown": "Satara",
+            "residence": "Room 102, Shanti Chawl",
+            "tenure": "Pichhle 7 saal se Shanti Chawl mein reh rahi hoon — Room 101 wali Meera meri padosi hai.",
+            "background": "Ghar chalati hoon aur mohalle ke sabhi kirayedaaron ko achhe se jaanti hoon.",
+            "routine": "Subah 6 baje hand-pump par paani bharne aur corridor saaf karne nikalti hoon.",
+            "tone": "Chintit, tezz nazar wali padosi aur bharosemand gawah.",
+            "relationships": [
+              "Meera — Room 101 ki tenant; kaafi shaant ladki hai.",
+              "Suresh Joshi — rental broker; unpaid rent ledger ko lekar Meera se behas hui thi."
+            ],
+            "knowsNothingAbout": [
+              "Meera abhi kahan hai.",
+              "Suresh ke ghar ke andar kya chhupaya gaya hai."
+            ]
+          },
+          "publicFacts": [
+            "Subah corridor mein Meera ka phone aur gira hua chai cup pada mila; Room 101 se woh raat se gayab hai. Yeh dekhte hi maine Police Station ke landline par call karke report di.",
+            "Meera aur broker Suresh ke beech unpaid rent ledger ko lekar behas hui thi.",
+            "Raat lagbhag 9 baje maine Suresh ko Room 101 ke bahar khada dekha tha."
           ]
         },
         {
@@ -2514,7 +2876,7 @@
           "homeLocation": "simple_home",
           "location": "simple_home",
           "aiFacts": [
-            "I run a small rental brokerage from my home."
+            "Local rental broker managing rooms in Shanti Chawl."
           ],
           "questions": [
             {
@@ -2525,6 +2887,54 @@
               "requires": {
                 "deduction": "D_BAG"
               }
+            }
+          ],
+          "persona": {
+            "age": 41,
+            "hometown": "Nashik",
+            "residence": "Modest Family Home, near Shanti Chawl",
+            "tenure": "Pichhle 5 saal se is ilake mein chhoti rental brokerage chala raha hoon.",
+            "background": "Kiraya aur commission collect karta hoon; paison ke maamle mein thoda sakht aur ghabra jaane wala aadmi hoon.",
+            "routine": "Apne ghar se ledger aur tenants ka hisaab sambhalta hoon.",
+            "tone": "Tez bolne wala, defensive aur nervous broker.",
+            "relationships": [
+              "Meera — Shanti Chawl Room 101 ki tenant; rent baki tha uska.",
+              "Kiran Patil — padosi, har baat par nazar rakhti hai."
+            ],
+            "knowsNothingAbout": [
+              "Corridor mein Meera ka phone kisne ya kaise toda (sirf itna ki 9:22 PM par landline call kiya tha agar poocha jaye)."
+            ]
+          },
+          "publicFacts": [
+            "Main apne ghar se chhoti rental brokerage chalata hoon aur Shanti Chawl ke rooms manage karta hoon."
+          ],
+          "coverStory": [
+            "Mera daawa hai ki mujhe nahi pata Meera kahan gayi hai.",
+            "Main bas kiraya maangne gaya tha; maine uska koi saaman ya bag nahi liya."
+          ],
+          "guardedFacts": [
+            {
+              "when": {
+                "anyOf": [
+                  {
+                    "deduction": "D_BAG"
+                  },
+                  {
+                    "allOf": [
+                      {
+                        "evidence": "E01"
+                      },
+                      {
+                        "evidence": "E03"
+                      }
+                    ]
+                  },
+                  {
+                    "evidence": "E06"
+                  }
+                ]
+              },
+              "fact": "Note aur duffel bag samne aane par main darr kar sach bolta hoon: unpaid rent ke chakkar mein maine uska bag apne ghar rakh liya tha aur use station ke paas bhej diya tha — Meera zinda hai sir!"
             }
           ]
         }
@@ -2746,6 +3156,14 @@
         "recoveryTarget": "SURESH",
         "crimeCode": "missing_person",
         "optionalScores": []
+      },
+      "intro": {
+        "style": "station_call",
+        "callerLabel": "SHANTI CHAWL · ROOM 101",
+        "complainantLine": "Hello Thana? Main Shanti Chawl se Kiran bol rahi hoon — Room 101 ki Meera raat se gayab hai, phone corridor mein pada hai!",
+        "rameshLine": "Ji naam note kar liya… aap corridor mein kisi cheez ko chhuyiyega mat. Inspector sahab ko abhi batata hoon.",
+        "briefLine": "Sir, abhi landline par Shanti Chawl se call aaya tha — ek tenant raat se gayab hai, corridor mein phone aur chai cup mile hain.",
+        "complainantAtStationAfterIntro": false
       }
     },
     "audit": {

@@ -17,6 +17,16 @@ export type BuiltinPropKind =
  | 'tree_pine'|'tree_leafy'|'bush'|'rock'|'log'|'campfire'|'tent'
 export type LocationBlueprintId = 'society_flat'|'rich_house'|'simple_home'|'chawl'|'village'|'forest'
 export type AtmosphereId = 'rain_dusk'|'fog_forest'|'night_indoor'|'warm_evening'|'morning_clear'
+export type CaseIntroStyle = 'walk_in'|'station_call'|'direct_call'|'constable_brief'
+export type CaseIntroConfig = {
+ style:CaseIntroStyle
+ callerLabel?:string
+ complainantLine?:string
+ rameshLine?:string
+ inspectorLine?:string
+ briefLine?:string
+ complainantAtStationAfterIntro?:boolean
+}
 export type WorldObject = {
  id:string;label:string;scene:string;position:[number,number,number];range?:number;
  prop:BuiltinPropKind|string;modelUrl?:string;fallbackProp?:BuiltinPropKind;
@@ -35,8 +45,21 @@ export type WorldBlueprint = {
 }
 export type Evidence = {id:string;title:string;description:string;category:string;source:string;time?:string;location:string;characters:string[];prerequisite?:Rule;detail?:{requires:Rule;description:string};visual?:EvidenceVisual}
 export type Question = {id:string;label:string;answer:string;evidence?:string;observation?:string;revealPeople?:string[];requires?:Rule;showWhen?:Rule;alternate?:{requires:Rule;answer:string}[]}
+export type ConditionalFact = {fact:string;when?:Rule}
+export type CharacterPersona = {
+ age?:number
+ hometown?:string
+ residence?:string
+ tenure?:string
+ background?:string
+ routine?:string
+ tone?:string
+ relationships?:string[]
+ knowsNothingAbout?:string[]
+}
 export type Person = {
  id:string;name:string;role:string;model?:string;portrait?:string;startsKnown?:boolean;aiFacts?:string[];
+ persona?:CharacterPersona;publicFacts?:string[];coverStory?:string[];guardedFacts?:ConditionalFact[];
  homeLocation?:string;location?:string;locationShifts?:{when:Rule;location:string}[];
  questions:Question[]
 }
@@ -75,6 +98,7 @@ export type CaseDefinition = {
  tours?:GuidedTour[];
  sceneConfig?:SceneConfig;
  worldBlueprint?:WorldBlueprint;
+ intro?:CaseIntroConfig;
  assets?:{allowedHosts?:string[]};
 }
 export type DialogueEntry={character:string;question:string;answer:string;sequence:number}

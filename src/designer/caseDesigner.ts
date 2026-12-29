@@ -116,17 +116,38 @@ function firstWord(name: string, fallback: string): string {
   return (name || fallback).trim().split(/\s+/)[0] || fallback
 }
 
-function guessModel(personId: string, role: string, name: string, explicitModel: string | undefined, idx: number): string {
-  if (explicitModel) return explicitModel
+function guessModel(
+  personId: string,
+  role: string,
+  name: string,
+  explicitModel: string | undefined,
+  idx: number,
+  usedModels?: Set<string>,
+): string {
+  if (explicitModel) {
+    usedModels?.add(explicitModel)
+    return explicitModel
+  }
   if (isFemalePerson(personId, name, role)) return pickFemalePreset(personId, role)
   const text = `${personId} ${role} ${name}`.toLowerCase()
-  if (/constable|ramesh|police/.test(text)) return '/assets/models/constable_ramesh.glb'
-  if (/driver|guard|watchman|security|raju/.test(text)) return '/assets/models/kabir.glb'
-  if (/mother|father|parent|owner|maid|servant|cook|sunita|kamla|priya/.test(text)) return '/assets/models/mahesh.glb'
-  if (/witness|forest|ranger|villager|chai|tea/.test(text)) return '/assets/models/mohan.glb'
-  if (/clerk|manager|doctor|officer|admin|inspector/.test(text)) return '/assets/models/photographer.glb'
-  if (/senior|businessman|rich|boss/.test(text)) return '/assets/models/coach.glb'
-  return FALLBACK_MODELS[idx % FALLBACK_MODELS.length]
+  let preferred = FALLBACK_MODELS[idx % FALLBACK_MODELS.length]
+  if (/constable|ramesh|police/.test(text)) preferred = '/assets/models/constable_ramesh.glb'
+  else if (/forest|ranger|villager|chai|tea/.test(text)) preferred = '/assets/models/mohan.glb'
+  else if (/driver|watchman|security|raju/.test(text)) preferred = '/assets/models/kabir.glb'
+  else if (/guard/.test(text)) preferred = '/assets/models/kabir.glb'
+  else if (/mother|father|parent|owner|maid|servant|cook|sunita|kamla|priya/.test(text)) preferred = '/assets/models/mahesh.glb'
+  else if (/clerk|manager|doctor|officer|admin|inspector/.test(text)) preferred = '/assets/models/photographer.glb'
+  else if (/senior|businessman|rich|boss/.test(text)) preferred = '/assets/models/coach.glb'
+  else if (/witness/.test(text)) preferred = '/assets/models/mohan.glb'
+
+  if (!usedModels || preferred === '/assets/models/constable_ramesh.glb' || !usedModels.has(preferred)) {
+    usedModels?.add(preferred)
+    return preferred
+  }
+  const unused = FALLBACK_MODELS.find(m => !usedModels.has(m))
+  const chosen = unused || preferred
+  usedModels.add(chosen)
+  return chosen
 }
 
 function boxToRect(p: Vec3, s: Vec3): Rect2D {
@@ -330,13 +351,14 @@ export function designCaseWorld(caseDef: CaseDefinition): CompiledWorldPlan {
 
   // Assign characters to their explicit locations (separating homeLocation vs initial location!)
   const usedNpcSlotsByScene = new Map<string, Set<string>>()
+  const usedModels = new Set<string>()
   const characters: CompiledNpcPlacement[] = []
   const firstSceneId = scenes[0]?.id || 'station'
 
   ;(caseDef.persons || []).forEach((p, idx) => {
     const home = p.homeLocation || p.location || (p.startsKnown ? 'station' : firstSceneId)
     const initialLoc = p.location || (p.startsKnown ? 'station' : home)
-    const model = guessModel(p.id, p.role, p.name, p.model, idx)
+    const model = guessModel(p.id, p.role, p.name, p.model, idx, usedModels)
 
     let pos: Vec3 = [-3, 0, 4]
     let rotY = Math.PI

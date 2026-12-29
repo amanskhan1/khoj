@@ -9,6 +9,13 @@
   "difficulty": "Medium",
   "duration": "35-45 mins",
   "complaint": "Sir, mere bete Aman ki body Pine Forest mein mili hai — raat ko woh hamare society flat mein akela tha.",
+  "intro": {
+    "style": "direct_call",
+    "callerLabel": "SUNITA KAPOOR · RAJPUR ROAD",
+    "complainantLine": "Inspector Vikram, main Sunita Kapoor bol rahi hoon… mere bete Aman ki body Pine Forest mein mili hai. Please turant aaiye!",
+    "inspectorLine": "Mrs. Kapoor, aap bilkul mat ghabraiye — main aur meri team abhi spot par nikal rahe hain.",
+    "complainantAtStationAfterIntro": false
+  },
   "worldBlueprint": {
     "locations": [
       {

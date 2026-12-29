@@ -53,8 +53,7 @@
       "role": "Complainant / Senior Player",
       "startsKnown": true,
       "aiFacts": [
-        "Vikram says he left his locked laptop bag at the canteen counter around 10:05 PM.",
-        "He claims he saw Arjun arguing with him near the nets at 10:15 PM."
+        "Senior player and complainant at Dehradun Cricket Academy."
       ],
       "questions": [
         {
@@ -83,6 +82,31 @@
             "evidence": "E02"
           }
         }
+      ],
+      "persona": {
+        "age": 24,
+        "hometown": "Nainital",
+        "residence": "Indira Nagar, Dehradun",
+        "tenure": "Pichhle 4 saal se Dehradun Cricket Academy ka senior player hoon.",
+        "background": "Team captaincy ki race mein raha hoon; academy equipment purchase ki zimmedari mujhe di gayi hai.",
+        "routine": "Evening practice ke baad academy records aur match notes laptop par update karta hoon.",
+        "tone": "Serious, worried, seedhi baat karne wala senior player.",
+        "relationships": [
+          "Arjun Mehta — junior player; 10:15 PM par nets ke paas usse behas hui thi.",
+          "Priya Sharma — canteen attendant, roz duty par rehti hai.",
+          "Rajesh Gupta — office clerk, vouchers aur bag storage sambhalta hai.",
+          "Sunil Verma — groundsman, blue academy jacket uske paas bhi hai."
+        ],
+        "knowsNothingAbout": [
+          "Bag kisne uthaya ya abhi kahan rakha hai.",
+          "Canteen CCTV mein exact kya dikh raha hai (jab tak police dikhaye nahi).",
+          "Jacket swap ya locker ke andar kya mila hai."
+        ]
+      },
+      "publicFacts": [
+        "10:05 PM par canteen counter par apna locked laptop bag rakha tha; 10:10 PM tak wahin tha.",
+        "10:15 PM par nets ke paas Arjun se behas hui thi; usne mera data leak karne ki dhamki di thi.",
+        "Laptop mein sensitive match-fixing records aur cash list thi."
       ]
     },
     {
@@ -91,8 +115,7 @@
       "role": "Junior Player / Suspect",
       "startsKnown": false,
       "aiFacts": [
-        "Arjun claims he was at the cricket nets practicing alone from 10:00 PM to 10:30 PM.",
-        "He says he never entered the canteen that evening."
+        "Junior player at Dehradun Cricket Academy."
       ],
       "questions": [
         {
@@ -128,6 +151,54 @@
             "evidence": "E04"
           }
         }
+      ],
+      "persona": {
+        "age": 20,
+        "hometown": "Haridwar",
+        "residence": "Dharampur PG, Dehradun",
+        "tenure": "Lagbhag 1.5 saal se Dehradun Cricket Academy mein junior all-rounder hoon.",
+        "background": "Baarish wali raat ko extra practice kar raha tha. Team mein jagah pakki karne ka bahut pressure rehta hai.",
+        "routine": "Raat ko late nets practice karta hoon aur apna kit bag K-17 office storage mein jama karta hoon.",
+        "tone": "Confident aur slightly cocky shuruat mein; jab saboot samne aate hain toh defensive aur nervous ho jata hai.",
+        "relationships": [
+          "Vikram Rathore — senior player; match messages ko lekar tension thi.",
+          "Rajesh Gupta — office clerk, unke paas raat ko apna kit bag jama karwata hoon.",
+          "Sunil Verma — groundsman."
+        ],
+        "knowsNothingAbout": [
+          "Priya ne police ko kya bayan diya (jab tak dikhaya na jaye).",
+          "Sunil ne locker ya receipt ke baare mein kya bataya (jab tak dikhaya na jaye).",
+          "Police ne K-17 bag search kiya ya nahi (jab tak bataya na jaye)."
+        ]
+      },
+      "publicFacts": [
+        "Main Dehradun Cricket Academy ka junior player hoon."
+      ],
+      "coverStory": [
+        "10:00 se 10:30 PM tak main nets par akela practice kar raha tha.",
+        "Main us raat canteen nahi gaya tha.",
+        "Chai ke daag wali jacket meri nahi hai."
+      ],
+      "guardedFacts": [
+        {
+          "when": {
+            "evidence": "E05"
+          },
+          "fact": "Dabaav padne par shayad maanta hoon ki 10:20 PM par chai ke liye canteen gaya tha, par chori se mana karta hoon."
+        },
+        {
+          "when": {
+            "anyOf": [
+              {
+                "deduction": "D_2"
+              },
+              {
+                "evidence": "E10"
+              }
+            ]
+          },
+          "fact": "Saboot samne aane par ab main maanta hoon ki laptop maine liya tha aur office bag mein chhupa diya tha."
+        }
       ]
     },
     {
@@ -136,8 +207,7 @@
       "role": "Canteen Attendant / Witness",
       "startsKnown": false,
       "aiFacts": [
-        "Priya remembers serving tea to a person in a blue jacket at 10:19 PM near the counter.",
-        "She saw Vikram leave his bag unattended at 10:12 PM."
+        "Canteen attendant at Dehradun Cricket Academy."
       ],
       "questions": [
         {
@@ -163,6 +233,29 @@
             "evidence": "E04"
           }
         }
+      ],
+      "persona": {
+        "age": 26,
+        "hometown": "Rishikesh",
+        "residence": "Nehru Colony, Dehradun",
+        "tenure": "Pichhle 3 saal se academy canteen counter par kaam kar rahi hoon.",
+        "background": "Shaam ki shift sambhalti hoon — players ko chai, snacks aur wallet bills deti hoon.",
+        "routine": "Counter aur kitchen ke beech aati-jaati rehti hoon; orders academy wallet app se log hote hain.",
+        "tone": "Polite, careful witness — jo confirm nahi hai usse seedha mana kar deti hai.",
+        "relationships": [
+          "Vikram Rathore — regular senior player.",
+          "Sunil Verma — groundsman; uske paas bhi blue team jacket hai."
+        ],
+        "knowsNothingAbout": [
+          "Blue jacket pehne chai wale customer ka chehra saaf nahi tha.",
+          "10:20 se 10:24 PM ke beech counter par kya hua (main kitchen mein thi).",
+          "Bag kisne uthaya ya kahan rakha hai."
+        ]
+      },
+      "publicFacts": [
+        "10:12 PM par Vikram ka bag counter par akela chhoda gaya tha.",
+        "10:19 PM par ek blue jacket wale aadmi ko chai di thi.",
+        "10:24 PM par main counter se chali gayi thi; kisi ko bag uthate nahi dekha."
       ]
     },
     {
@@ -171,8 +264,7 @@
       "role": "Groundsman / Suspect",
       "startsKnown": false,
       "aiFacts": [
-        "Sunil found a tea-stained receipt near the nets gate at 10:25 PM.",
-        "He says he handed it to the academy office immediately."
+        "Groundsman at Dehradun Cricket Academy."
       ],
       "questions": [
         {
@@ -190,6 +282,27 @@
             "evidence": "E07"
           }
         }
+      ],
+      "persona": {
+        "age": 34,
+        "hometown": "Pauri Garhwal",
+        "residence": "Academy staff quarters, Dehradun",
+        "tenure": "Pichhle 5 saal se academy ground aur maintenance ka kaam dekh raha hoon.",
+        "background": "Hardworking staff member; pitch roll karne aur saaman receive karne ki duty karta hoon.",
+        "routine": "Practice ke baad nets gate lock karta hoon aur maintenance supplies Rajesh ji ke saath register mein note karta hoon.",
+        "tone": "Humble, honest aur seedha bolne wala.",
+        "relationships": [
+          "Rajesh Gupta — office clerk, unke saath 10:19 se 10:22 PM tak supplies receive kar raha tha.",
+          "Arjun Mehta — junior player; 10:23 PM par use jacket badalte dekha tha."
+        ],
+        "knowsNothingAbout": [
+          "Bag chori kisne kiya ya bag kahan chhupaya gaya.",
+          "T-119 receipt kis player ke naam par tha."
+        ]
+      },
+      "publicFacts": [
+        "10:25 PM par nets gate ke paas mujhe ek tea-stained receipt mila tha.",
+        "10:20 PM ke aas-paas maine ek aadmi ko jacket badalte dekha tha."
       ]
     },
     {
@@ -198,8 +311,7 @@
       "role": "Academy Office Clerk",
       "startsKnown": false,
       "aiFacts": [
-        "Rajesh maintains the visitor register and bag log for the office.",
-        "He logged a bag drop at 10:18 PM under Arjun's name."
+        "Office clerk managing the visitor register and bag log."
       ],
       "questions": [
         {
@@ -217,6 +329,27 @@
             "evidence": "E08"
           }
         }
+      ],
+      "persona": {
+        "age": 48,
+        "hometown": "Dehradun",
+        "residence": "Subhash Nagar, Dehradun",
+        "tenure": "Pichhle 10 saal se academy office mein clerk aur record-keeper hoon.",
+        "background": "Saare registers, asset records, vouchers aur overnight bag storage meri nigrani mein rehte hain.",
+        "routine": "Desk par receipts, duty logs aur kit-bag tags ki entry maintain karta hoon.",
+        "tone": "Methodical, neutral aur official tone (\"Record ke mutabik sir...\").",
+        "relationships": [
+          "Sunil Verma — 10:19–10:22 PM tak mere saath office mein supplies check ki thin.",
+          "Arjun Mehta — 10:27 PM par grey sweatshirt mein kit bag K-17 jama kiya tha."
+        ],
+        "knowsNothingAbout": [
+          "Kit bag K-17 ke andar kya rakha tha (maine bag khol kar check nahi kiya tha).",
+          "Canteen counter par chori kaise hui."
+        ]
+      },
+      "publicFacts": [
+        "Office register ke mutabik 10:18 PM par Arjun ne apna bag jama karwaya tha.",
+        "Woh bag lene wapas nahi aaya."
       ]
     }
   ],
@@ -909,5 +1042,11 @@
         }
       ]
     }
-  ]
+  ],
+  "intro": {
+    "style": "constable_brief",
+    "callerLabel": "WRITTEN COMPLAINT · CRICKET ACADEMY",
+    "briefLine": "Sir, Cricket Academy se Vikram Rathore ki likhit darkhwast aayi hai — unka locked laptop bag aur Rs 50,000 cash canteen se gayab ho gaya hai. Maine file table par rakh di hai.",
+    "complainantAtStationAfterIntro": false
+  }
 }

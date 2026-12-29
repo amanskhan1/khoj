@@ -340,20 +340,34 @@ class SoundEngine {
     const ctx = this.ensure()
     if (!ctx) return
     const t = ctx.currentTime
-    const notes = [440, 554.37, 659.25]
+    // Crisp tactile pickup snap so collecting physical evidence feels immediate over rain/BGM.
+    const snap = ctx.createOscillator()
+    const snapGain = ctx.createGain()
+    snap.type = 'triangle'
+    snap.frequency.setValueAtTime(720, t)
+    snap.frequency.exponentialRampToValueAtTime(320, t + 0.055)
+    snapGain.gain.setValueAtTime(0.001, t)
+    snapGain.gain.linearRampToValueAtTime(0.14, t + 0.008)
+    snapGain.gain.exponentialRampToValueAtTime(0.001, t + 0.07)
+    snap.connect(snapGain)
+    snapGain.connect(this.masterGain || ctx.destination)
+    snap.start(t)
+    snap.stop(t + 0.08)
+
+    const notes = [523.25, 659.25, 783.99]
     notes.forEach((freq, i) => {
       const osc = ctx.createOscillator()
       const gain = ctx.createGain()
       osc.type = 'sine'
       osc.frequency.value = freq
-      const st = t + i * 0.075
+      const st = t + 0.03 + i * 0.065
       gain.gain.setValueAtTime(0.001, st)
-      gain.gain.linearRampToValueAtTime(0.07, st + 0.02)
-      gain.gain.exponentialRampToValueAtTime(0.001, st + 0.48)
+      gain.gain.linearRampToValueAtTime(0.13, st + 0.015)
+      gain.gain.exponentialRampToValueAtTime(0.001, st + 0.44)
       osc.connect(gain)
       gain.connect(this.masterGain || ctx.destination)
       osc.start(st)
-      osc.stop(st + 0.52)
+      osc.stop(st + 0.48)
     })
   }
 
@@ -443,6 +457,81 @@ class SoundEngine {
     }
     ring(0)
     ring(0.24)
+  }
+
+  playLandlineRing() {
+    const ctx = this.ensure()
+    if (!ctx) return
+    // Classic twin-bell Indian office landline double trill
+    const burst = (delay: number) => {
+      const t = ctx.currentTime + delay
+      for (const freq of [1180, 1480] as const) {
+        const osc = ctx.createOscillator()
+        const lfo = ctx.createOscillator()
+        const lfoGain = ctx.createGain()
+        const gain = ctx.createGain()
+        osc.type = 'triangle'
+        osc.frequency.setValueAtTime(freq, t)
+        lfo.type = 'square'
+        lfo.frequency.setValueAtTime(22, t)
+        lfoGain.gain.setValueAtTime(0.055, t)
+        gain.gain.setValueAtTime(0.055, t)
+        lfo.connect(lfoGain)
+        lfoGain.connect(gain.gain)
+        osc.connect(gain)
+        gain.connect(this.masterGain || ctx.destination)
+        osc.start(t)
+        lfo.start(t)
+        osc.stop(t + 0.36)
+        lfo.stop(t + 0.36)
+      }
+    }
+    burst(0)
+    burst(0.55)
+  }
+
+  playMobileRing() {
+    const ctx = this.ensure()
+    if (!ctx) return
+    // Clean modern smartphone ring chime
+    const notes: [number, number, number][] = [
+      [587.33, 0, 0.16],
+      [783.99, 0.18, 0.16],
+      [987.77, 0.36, 0.24],
+      [783.99, 0.72, 0.18],
+      [1046.5, 0.92, 0.28],
+    ]
+    for (const [freq, delay, dur] of notes) {
+      const t = ctx.currentTime + delay
+      const osc = ctx.createOscillator()
+      const gain = ctx.createGain()
+      osc.type = 'sine'
+      osc.frequency.setValueAtTime(freq, t)
+      gain.gain.setValueAtTime(0.001, t)
+      gain.gain.linearRampToValueAtTime(0.11, t + 0.015)
+      gain.gain.exponentialRampToValueAtTime(0.001, t + dur)
+      osc.connect(gain)
+      gain.connect(this.masterGain || ctx.destination)
+      osc.start(t)
+      osc.stop(t + dur + 0.03)
+    }
+  }
+
+  playPhoneClick() {
+    const ctx = this.ensure()
+    if (!ctx) return
+    const t = ctx.currentTime
+    const osc = ctx.createOscillator()
+    const gain = ctx.createGain()
+    osc.type = 'square'
+    osc.frequency.setValueAtTime(640, t)
+    osc.frequency.exponentialRampToValueAtTime(220, t + 0.045)
+    gain.gain.setValueAtTime(0.06, t)
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.055)
+    osc.connect(gain)
+    gain.connect(this.masterGain || ctx.destination)
+    osc.start(t)
+    osc.stop(t + 0.06)
   }
 
   playStep(surface: 'indoor' | 'outdoor') {

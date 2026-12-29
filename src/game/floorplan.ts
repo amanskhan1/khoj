@@ -3,7 +3,7 @@ import type { SceneTemplateId } from '../investigation/types'
 export type Point = [number,number,number]
 export type SceneId = 'station' | 'academy'
 export type Target = {id:string; label:string; position:Point; range:number}
-export const stationJeepPos: Point = [0, 0, 13.5]
+export const stationJeepPos: Point = [5.2, 0, 11.2]
 export const academyJeepPos: Point = [0, 0, 9.5]
 export const flatJeepPos: Point = [0, 0, 10.4]
 export const flatDefaultSpawn: Point = [0, 0.85, 6.9]
@@ -41,8 +41,8 @@ export const flatTargets: Target[] = [
 export const targets:Target[]=[
  {id:'cabin-door',label:'Cabin door',position:[-7,1,-1],range:2.1},
  {id:'interview-door',label:'Interrogation room door',position:[7,1,-1],range:2.1},
- {id:'ramesh',label:'Talk to Ramesh',position:[1.35,1,2.2],range:2.3},
- {id:'rahul',label:'Talk to Rahul',position:[-3,1,4],range:2.2},
+ {id:'ramesh',label:'Talk to Ramesh',position:[-1.5,1,1.4],range:2.3},
+ {id:'rahul',label:'Talk to Rahul',position:[-3.2,1,2.6],range:2.2},
  {id:'amit-station',label:'Question Amit',position:[6.5,1,-6.2],range:2.2},
  {id:'case',label:'Examine case file',position:[-7.9,1,-4.5],range:2.2},
  {id:'chair',label:'Sit at inspector desk',position:[-8.2,1,-6.05],range:2.0},
@@ -51,7 +51,7 @@ export const targets:Target[]=[
  {id:'computer',label:'Use case computer',position:[-9.35,1,-4.9],range:2.2},
  {id:'bell',label:'Ring desk bell (Call Ramesh)',position:[-8.32,1,-5.04],range:2.2},
  {id:'telephone',label:'Use telephone',position:[-7.2,1,-4.6],range:2.1},
- {id:'police-jeep',label:'Board Police Jeep (Travel)',position:[0,1.6,13.5],range:3.8},
+ {id:'police-jeep',label:'Board Police Jeep (Travel)',position:[5.2,1.6,11.2],range:3.8},
 ]
 export const academyTargets:Target[]=[
  {id:'academy-jeep',label:'Board Police Jeep (Travel)',position:[0,1.6,9.5],range:3.8},
@@ -69,8 +69,9 @@ export const academyTargets:Target[]=[
 ]
 // Plan coordinates are metres: x east, z south. Openings have explicit door leaves.
 export const walls:{p:Point;s:Point}[]=[
- {p:[-12,1.6,0],s:[.25,3.2,18]},{p:[12,1.6,0],s:[.25,3.2,18]},{p:[0,1.6,-9],s:[24,3.2,.25]},
- {p:[-7,1.6,9],s:[10,3.2,.25]},{p:[7,1.6,9],s:[10,3.2,.25]},
+ {p:[-12,1.6,-1.4],s:[.25,3.2,15.2]},{p:[12,1.6,-1.4],s:[.25,3.2,15.2]},{p:[0,1.6,-9],s:[24,3.2,.25]},
+ // Compact south exterior wall (main gate pulled in from z=9 to z=6.2!)
+ {p:[-7,1.6,6.2],s:[10,3.2,.25]},{p:[7,1.6,6.2],s:[10,3.2,.25]},
  {p:[-10,1.6,-1],s:[4,3.2,.25]},{p:[0,1.6,-1],s:[12,3.2,.25]},{p:[10,1.6,-1],s:[4,3.2,.25]},
  {p:[0,1.6,-5],s:[.25,3.2,8]},
  // Evidence room partition with an open 2.5 m passage.
@@ -124,20 +125,40 @@ function wallBoxesToRects(boxes: WallBox[], minBlockTopY = 0.25, maxBlockBottomY
 const STATION_FURNITURE: WallBox[] = [
   // Inspector, Reception, Interrogation & Evidence desks
   { p: [-8.5, 0.44, -4.8], s: [3.08, 0.88, 0.92] },
-  { p: [2.5, 0.44, 4.5], s: [3.08, 0.88, 0.92] },
+  { p: [0.5, 0.44, 2.2], s: [2.88, 0.88, 0.92] },
   { p: [7, 0.44, -5.7], s: [2.08, 0.88, 0.92] },
   { p: [9, 0.44, -7.7], s: [1.58, 0.88, 0.92] },
   // Waiting bench & lockup wall/bars + exterior courtyard boundary
-  { p: [-4, 0.45, 5.8], s: [2.64, 0.9, 0.68] },
-  { p: [9, 1.5, 7], s: [0.18, 3, 3.04] },
-  { p: [10.5, 1.5, 5.5], s: [3.04, 3, 0.18] },
-  { p: [0, 1.5, 17.5], s: [28, 3, 0.3] },
-  // Steel almirahs
+  { p: [-4.4, 0.45, 3.9], s: [2.64, 0.9, 0.68] },
+  { p: [9, 1.5, 4.5], s: [0.18, 3, 3.44] },
+  { p: [10.5, 1.5, 2.8], s: [3.04, 3, 0.18] },
+  { p: [0, 1.5, 14.7], s: [28, 3, 0.3] },
+  // Steel almirahs & reception back-wall file racks (centered behind Ramesh)
   { p: [10.9, 1.0, -6.8], s: [0.7, 2.0, 1.35] },
-  { p: [-10.8, 1.0, -7.5], s: [0.7, 2.0, 1.35] },
+  { p: [-10.8, 1.0, -7.5], s: [0.82, 2.0, 1.35] },
+  // Inspector cabin north, east, west & south wall file racks / almirahs
+  { p: [-4.5, 1.02, -8.48], s: [1.14, 2.04, 0.72] },
+  { p: [-3.18, 1.02, -8.52], s: [1.34, 2.04, 0.56] },
+  { p: [-1.72, 1.02, -8.52], s: [1.34, 2.04, 0.56] },
+  { p: [-0.62, 1.02, -5.5], s: [0.72, 2.04, 1.14] },
+  { p: [-0.58, 1.02, -3.9], s: [0.56, 2.04, 1.34] },
+  { p: [-11.42, 1.02, -5.0], s: [0.56, 2.04, 1.34] },
+  { p: [-11.38, 1.02, -3.55], s: [0.72, 2.04, 1.14] },
+  { p: [-9.65, 1.02, -1.52], s: [1.34, 2.04, 0.56] },
+  { p: [-4.05, 1.02, -1.52], s: [1.34, 2.04, 0.56] },
+  { p: [-2.6, 1.02, -1.56], s: [1.14, 2.04, 0.72] },
+  { p: [-0.8, 1.02, -0.52], s: [1.14, 2.04, 0.72] },
+  { p: [0.5, 1.02, -0.56], s: [1.34, 2.04, 0.56] },
+  { p: [1.95, 1.02, -0.56], s: [1.34, 2.04, 0.56] },
+  { p: [3.25, 1.0, -0.56], s: [1.1, 2.0, 0.62] },
+  // Compact single-person holding cell (west corner near water cooler)
+  { p: [-9.7, 1.5, 4.85], s: [0.16, 3, 2.55] },
+  { p: [-10.8, 1.5, 3.6], s: [2.25, 3, 0.16] },
+  // Extra open almirah beside water cooler
+  { p: [-11.38, 1.02, 0.25], s: [0.72, 2.04, 1.14] },
   // Side exterior wing walls
-  { p: [-11.5, 2, 12], s: [0.3, 4, 5.1] },
-  { p: [11.5, 2, 12], s: [0.3, 4, 5.1] },
+  { p: [-11.5, 2, 9.2], s: [0.3, 4, 5.1] },
+  { p: [11.5, 2, 9.2], s: [0.3, 4, 5.1] },
   // Parked Police Jeep (rotated 90°)
   { p: [stationJeepPos[0], 0.72, stationJeepPos[2]], s: [4.25, 1.4, 2.0] },
 ]
@@ -164,17 +185,17 @@ const ACADEMY_FURNITURE: WallBox[] = [
 const STATION_CIRCLES: CircleObstacle[] = [
   // Water cooler & potted plants
   { x: -10.9, z: 1.6, r: 0.36 },
-  { x: -2.6, z: 8.2, r: 0.32 },
-  { x: 2.6, z: 8.2, r: 0.32 },
+  { x: -2.6, z: 5.4, r: 0.32 },
+  { x: 2.6, z: 5.4, r: 0.32 },
   { x: -5.4, z: -2.0, r: 0.3 },
   // Trees & street lamps outside
-  { x: -9.5, z: 11.2, r: 0.48 },
-  { x: 9.5, z: 11.2, r: 0.48 },
-  { x: -5.2, z: 11.6, r: 0.22 },
-  { x: 5.2, z: 11.6, r: 0.22 },
+  { x: -9.5, z: 8.4, r: 0.48 },
+  { x: 9.5, z: 8.4, r: 0.48 },
+  { x: -5.2, z: 8.8, r: 0.22 },
+  { x: 5.2, z: 8.8, r: 0.22 },
   // Non-player desk chairs
-  { x: 2.5, z: 3.0, r: 0.32 },
-  { x: 2.5, z: 6.0, r: 0.32 },
+  { x: 0.5, z: 0.95, r: 0.32 },
+  { x: 0.5, z: 3.45, r: 0.32 },
   { x: 8.0, z: -7.0, r: 0.32 },
   { x: -8.2, z: -3.55, r: 0.3 },
 ]

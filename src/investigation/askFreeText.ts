@@ -172,7 +172,61 @@ function isIdentityQuestion(raw: string): boolean {
   if (/\b(papa|mummy|father|mother|bhai|behen|dost|friend|movie|film|song|gaana|khana|dish|cricketer|player|team|school|college|city|shehar|company|shop|dukan|academy)\s+ka\s+naam\b/i.test(raw)) {
     return false
   }
-  return /\b(who are you|what(?:'s| is)? your name|your name|tum kaun|aap kaun|apna naam|tumhara naam|aapka naam|tera naam|naam bata|naam batao|kya naam hai|naam kya hai|naam kya)\b/i.test(raw)
+  return /\b(who are you|what(?:'s| is)? your name|your name|tum kaun|tum kon|aap kaun|aap kon|kon ho|kaun ho|apna naam|tumhara naam|aapka naam|tera naam|naam bata|naam batao|kya naam hai|naam kya hai|naam kya)\b/i.test(raw)
+}
+
+type FreeTextPersona = {
+  age?: number
+  hometown?: string
+  residence?: string
+  tenure?: string
+  background?: string
+  routine?: string
+  tone?: string
+  relationships?: string[]
+  knowsNothingAbout?: string[]
+}
+
+/** Answers direct personal/backstory questions from the character's JSON persona (works for ALL cases offline). */
+function answerFromPersona(
+  raw: string,
+  person: { name: string; role: string; persona?: FreeTextPersona },
+): string | null {
+  const lower = raw.toLowerCase()
+  const p = person.persona
+  if (!p) return null
+  // Don't hijack unrelated casual trivia about parents/favorites.
+  if (/\b(papa|mummy|father|mother|favorite|favourite|pasand|khana|movie|film|song|gaana|cricketer)\b/i.test(lower)) {
+    return null
+  }
+  // Tenure: "yahan kab se ho", "kitne saal se kaam/practice kar rahe ho"
+  if (/\b(kab\s*se|kitne\s+saal\s+se|kitne\s+din\s+se|since\s+when|how\s+long)\b/i.test(lower)) {
+    return p.tenure ? `Sir, ${p.tenure.replace(/^[a-z]/, c => c.toLowerCase())}` : null
+  }
+  // Residence / hometown: "kahan rehte ho", "ghar kahan hai", "kahan se ho"
+  if (/\b(kahan\s+rehte|kaha\s+rehte|kahan\s+rehti|kaha\s+rehti|address|ghar\s+kahan|ghar\s+kaha|kahan\s+se\s+ho|where\s+do\s+you\s+live|hometown)\b/i.test(lower)) {
+    if (p.residence && p.hometown && !p.residence.toLowerCase().includes(p.hometown.toLowerCase())) {
+      return `Sir, main ${p.residence} mein rehta hoon (mool roop se ${p.hometown} se).`
+    }
+    if (p.residence) return `Sir, mera address ${p.residence} hai.`
+    if (p.hometown) return `Sir, main ${p.hometown} se hoon.`
+    return null
+  }
+  // Age: "umar kya hai", "kitne saal ke ho", "age"
+  if (/\b(umar|age|kitne\s+saal\s+ke|kitni\s+umar)\b/i.test(lower)) {
+    return typeof p.age === 'number' ? `Sir, meri umar ${p.age} saal hai.` : null
+  }
+  // Occupation / what do you do: "acha kya karte ho", "kya kaam karte ho", "padhai", "what do you do"
+  if (/\b(kya\s+karte|kya\s+karti|kya\s+kaam|kaam\s+kya|what\s+do\s+you\s+do|profession|occupation|job|padhai|study|student|kya\s+kar\s+rahe|kya\s+kar\s+rahi)\b/i.test(lower)) {
+    if (p.background) return `Sir, ${p.background}`
+    if (p.tenure) return `Sir, ${p.tenure}`
+    return `Sir, main ${person.role} hoon.`
+  }
+  // Routine: "roz kya karte ho", "routine", "timing"
+  if (/\b(routine|roz\s+kya|daily|schedule|timing)\b/i.test(lower)) {
+    return p.routine ? `Sir, ${p.routine}` : null
+  }
+  return null
 }
 
 function isDismissIntent(raw: string): boolean {
@@ -205,11 +259,12 @@ function isStopFollowIntent(raw: string): boolean {
  */
 export function matchNpcFreeText(
   input: string,
-  person: { id: string; name: string; role: string; questions: FreeTextQuestion[] },
-  options?: { allowDismiss?: boolean; tours?: FreeTextTour[]; allPersonNames?: string[]; knownPeople?: string[] },
+  person: { id: string; name: string; role: string; questions: FreeTextQuestion[]; persona?: FreeTextPersona },
+  options?: { allowDismiss?: boolean; tours?: FreeTextTour[]; allPersonNames?: string[]; knownPeople?: string[]; mode?: 'ai_first' | 'hybrid' },
 ): NpcFreeTextMatch {
   const raw = input.trim()
   if (!raw) return { kind: 'reply', text: 'Ji sir, boliye — kya poochna chahte hain?' }
+  const aiFirst = options?.mode === 'ai_first'
 
   if (options?.allowDismiss && isDismissIntent(raw)) {
     return { kind: 'dismiss' }
@@ -229,7 +284,7 @@ export function matchNpcFreeText(
   // Dynamic guided walkthrough trigger (works for ANY character & ANY case!).
   if (options?.tours?.length) {
     const lower = raw.toLowerCase()
-    const wantsShowMatch = /\b(dikhao|dikha\s*do|dikhaye|show|le\s*chalo|lead|chal\s*kar\s*dikh|chal\s*dikha|spot\s*dikha|table\s*dikha|kahan\s+baith|kahan\s+hai|kahan\s+laga|kahan\s+milega|walkthrough)\b/i.exec(lower)
+    const wantsShowMatch = /\b(dikhao|dikha\s*do|dikhaye|show|le\s*chalo|take\s+me|walk\s+me|lead|chal\s*kar\s*dikh|chal\s*dikha|spot\s*dikha|table\s*dikha|kahan\s+baith|kahan\s+hai|kaha\s+hai|kidhar\s+hai|kahan\s+laga|kahan\s+milega|wahan\s+chalo|waha\s+chalo|walkthrough)\b/i.exec(lower)
     if (wantsShowMatch) {
       const intentPos = wantsShowMatch.index
       let bestTour = ''
@@ -260,19 +315,28 @@ export function matchNpcFreeText(
     return { kind: 'follow' }
   }
 
-  if (!isCasualOutOfContext(raw) && isIdentityQuestion(raw)) {
+  if (!aiFirst && !isCasualOutOfContext(raw) && isIdentityQuestion(raw)) {
     return { kind: 'reply', text: `Sir, mera naam ${person.name} hai (${person.role}).` }
+  }
+
+  // In offline/hybrid fallback, answer direct personal/backstory questions from the character's JSON persona
+  // BEFORE fuzzy question matching so "academy me kab se ho" never hijacks onto "Academy mein kisko jaante ho?".
+  if (!aiFirst) {
+    const personaReply = answerFromPersona(raw, person)
+    if (personaReply) {
+      return { kind: 'reply', needsAi: true, text: personaReply }
+    }
   }
 
   const queryTokens = normalizeTokens(raw)
   const queryGroups = expandGroups(queryTokens)
 
-  // Always hand meta/clarification/subject-sensitive questions (e.g. "mene pucha tum kahan the tb")
-  // or long multi-clause CCTV/photo confrontations directly to Layer 2 AI instead of riskily hijacking.
+  // In ai_first mode (live gameplay), all real questions go straight to Layer 2 AI
+  // so suspects answer ONLY what was asked using their dossier & conversation memory!
   const isComplexConfrontation =
     queryTokens.length >= 8 &&
     /\b(cctv|footage|recording|photo|photograph|tasveer|tasvir|proof|saboot|evidence|pakde|jhoot|lie|lying|dikh\s+rahi|dikhra)\b/i.test(raw)
-  const bypassLocalQuestionMatch = CLARIFY_OR_META_RE.test(raw) || isComplexConfrontation || isCasualOutOfContext(raw)
+  const bypassLocalQuestionMatch = aiFirst || CLARIFY_OR_META_RE.test(raw) || isComplexConfrontation || isCasualOutOfContext(raw)
 
   // Score only currently visible/unlocked questions with strict high-precision gating.
   if (!bypassLocalQuestionMatch) {
@@ -337,26 +401,11 @@ export function matchNpcFreeText(
     return { kind: 'reply', text: `Namaste sir, ji boliye — kya jaanna chahte hain?` }
   }
 
-  // Natural safe fallback — marks needsAi so Layer 2 (NVIDIA NIM) handles open-ended phrasing.
-  const roleHint = person.role.toLowerCase()
-  if (roleHint.includes('complainant')) {
-    return {
-      kind: 'reply',
-      needsAi: true,
-      text: 'Sir, mujhe is baare me aur kuch yaad nahi aa raha — aap incident, phone details, invoice ya kisi disagreement ke baare me pooch sakte hain.',
-    }
-  }
-  if (roleHint.includes('owner') || roleHint.includes('coach') || roleHint.includes('photo')) {
-    return {
-      kind: 'reply',
-      needsAi: true,
-      text: 'Sir, is sawaal ka mere paas direct jawab nahi hai — jo maine dekha ya jo records yahan hain, uske baare me poochiye.',
-    }
-  }
+  // Natural honest fallback — never dictate menu topics to the player!
   return {
     kind: 'reply',
     needsAi: true,
-    text: 'Sir, mujhe samajh nahi aaya aap kya poochna chahte hain. Thoda clearly ya specific poochhenge?',
+    text: 'Sir, mujhe is baare me nahi pata.',
   }
 }
 
@@ -498,11 +547,22 @@ export function matchConstableFreeText(
     }
   }
   if (isShortSimpleQuestion && /\b(kya hua|what happened|complaint|report)\b/i.test(lower)) {
+    const brief = (ctx.complaintSummary || '').trim()
+    const isCase1AcademyPhone = /cricket academy.*phone|neela phone/i.test(brief)
+    if (isCase1AcademyPhone) {
+      return {
+        kind: 'info',
+        text: ctx.rahulState === 'reception'
+          ? 'Sir, usne bas itna bataya hai ki cricket academy canteen se uska phone chori ho gaya hai. Baaki details maine abhi nahi poochi — bolo toh andar bhej doon?'
+          : 'Sir, mujhe bas itna hi pata tha ki cricket academy canteen se uska phone chori hua hai. Baaki aap usse khud pooch lein.',
+      }
+    }
+    const shortBrief = brief.length > 130 ? `${brief.slice(0, 130).replace(/\s+\S*$/, '')}…` : brief
     return {
       kind: 'info',
       text: ctx.rahulState === 'reception'
-        ? 'Sir, usne bas itna bataya hai ki cricket academy canteen se uska phone chori ho gaya hai. Baaki details maine abhi nahi poochi — bolo toh andar bhej doon?'
-        : 'Sir, mujhe bas itna hi pata tha ki cricket academy canteen se uska phone chori hua hai. Baaki aap usse khud pooch lein.',
+        ? `Sir, complaint me itna bataya gaya hai: "${shortBrief || 'ek zaroori maamla hai.'}" Baaki aap khud pooch sakte hain.`
+        : `Sir, mujhe bas itna hi pata hai: "${shortBrief || 'ek zaroori maamla hai.'}" Baaki details complainant se ya spot par confirm kar lein.`,
     }
   }
 
